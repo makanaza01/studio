@@ -1,5 +1,5 @@
 
-import type { Movie } from '@/types';
+import type { Movie, Episode } from '@/types';
 
 // Categories are removed from navigation but can still be used for data filtering if needed later.
 export const CATEGORIES: string[] = [];
@@ -17,6 +17,19 @@ export const slugify = (text: string): string => {
 
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
+  {
+    id: 'roblox-secret-santa',
+    title: 'A Roblox Original Holiday Movie: The Secret Santa',
+    description: 'A festive Roblox adventure about the magic of giving. Can they solve the mystery of the secret santa in time for Christmas?',
+    thumbnailUrl: 'https://img.youtube.com/vi/rTXqeCHakf4/maxresdefault.jpg',
+    rating: 7.2,
+    category: ['Family', 'Holiday', 'Animation'],
+    year: 2023,
+    duration: '30m',
+    type: 'Movie',
+    isFeatured: true,
+    videoId: 'rTXqeCHakf4',
+  },
   {
     id: 'frenemies',
     title: 'Frenemies',
