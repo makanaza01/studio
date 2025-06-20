@@ -48,24 +48,26 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
   const handleAdminFormSubmit = (data: Movie) => {
     console.log("Admin form submitted with movie data:", data);
     
+    // Add to the beginning of the MOVIES array for more immediate visibility on relevant pages
     MOVIES.unshift(data); 
 
     toast({
       title: "Content Added (Locally)",
-      description: `${data.title} has been added to the movie list for this session. Refresh or navigate to see changes.`,
+      description: `${data.title} has been added to the movie list for this session.`,
     });
     
     handleCloseAndReset();
-    router.refresh(); // Attempt to refresh current route's data
+    router.refresh(); // Refresh current route's data to reflect the new movie
   };
 
   const handleCloseAndReset = () => {
     onOpenChange(false);
+    // Delay reset to allow dialog close animation
     setTimeout(() => {
       setCode('');
       setAccessGranted(false);
       setError('');
-    }, 300);
+    }, 300); 
   };
 
 
