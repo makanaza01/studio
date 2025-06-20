@@ -1,8 +1,11 @@
 
 import type { Movie, Episode } from '@/types';
 
-// Categories are removed from navigation but can still be used for data filtering if needed later.
-export const CATEGORIES: string[] = [];
+// Categories are now populated to ensure all category pages can be generated.
+export const CATEGORIES: string[] = [
+  'Action', 'Adventure', 'Animation', 'Comedy', 'Drama', 'Family', 'High School', 
+  'Holidays', 'Horror', 'Podcast', 'Sci-Fi', 'Thriller', 'Top Rated', 'Coming Soon'
+];
 
 export const slugify = (text: string): string => {
   if (!text) return '';
@@ -68,7 +71,7 @@ export let MOVIES: Movie[] = [
     description: 'A festive Roblox adventure about the magic of giving. Can they solve the mystery of the secret santa in time for Christmas?',
     thumbnailUrl: 'https://img.youtube.com/vi/rTXqeCHakf4/maxresdefault.jpg',
     rating: 7.2,
-    category: ['Family', 'Holiday', 'Animation'],
+    category: ['Family', 'Holidays', 'Animation'],
     year: 2023,
     duration: '30m',
     type: 'Movie',
@@ -82,7 +85,7 @@ export let MOVIES: Movie[] = [
     description: 'The complete saga of the Frenemies podcast, a cultural phenomenon starring Trisha Paytas and Ethan Klein.',
     thumbnailUrl: 'https://img.youtube.com/vi/_6BoMhSvW4w/sddefault.jpg',
     rating: 9.5,
-    category: ['Podcast', 'Comedy'],
+    category: ['Podcast', 'Comedy', 'High School'],
     year: 2021,
     duration: '1 Season',
     type: 'Show',
@@ -130,7 +133,7 @@ export let MOVIES: Movie[] = [
     year: 2025,
     duration: '18m',
     type: 'Movie',
-    isFeatured: true,
+    isFeatured: false,
     videoId: 'h5RzNy5QxKg',
     trailerId: 'GrWkbS_nNuU',
     creator: 'Slashhousproduction',
