@@ -13,20 +13,17 @@ interface CategoryPageProps {
   };
 }
 
-// This function tells Next.js which dynamic segments to pre-render
 export async function generateStaticParams() {
   return CATEGORIES.map((categoryName) => ({
-    category: slugify(categoryName), // Ensure this key matches the folder name `[category]`
+    category: slugify(categoryName),
   }));
 }
 
-// Helper function to get the display name of the category from its slug
 function getCategoryDisplayName(slug: string): string {
   const foundCategory = CATEGORIES.find(cat => slugify(cat) === slug);
   if (foundCategory) {
     return foundCategory;
   }
-  // Fallback to de-slugifying if not found
   return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
@@ -41,7 +38,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-8 flex items-center">
-        <Link href="/" legacyBehavior>
+        <Link href="/" asChild>
           <Button variant="outline" size="icon" className="mr-4">
             <ChevronLeft className="h-5 w-5" />
           </Button>

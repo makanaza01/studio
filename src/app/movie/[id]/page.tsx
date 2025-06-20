@@ -53,7 +53,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6">
-        <Link href="/" legacyBehavior>
+        <Link href="/" asChild>
           <Button variant="outline">
             <ChevronLeft className="mr-2 h-4 w-4" /> Back to Home
           </Button>
