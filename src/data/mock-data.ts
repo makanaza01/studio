@@ -1,3 +1,4 @@
+
 import type { Movie } from '@/types';
 
 // Categories are removed from navigation but can still be used for data filtering if needed later.
@@ -51,8 +52,8 @@ export let MOVIES: Movie[] = [
     thumbnailUrl: 'https://media.discordapp.net/attachments/1221280897446318222/1355844846631522355/IMG_20250330_094004-1.jpg?ex=68568369&is=685531e9&hm=79943dd6010d401451ec0d3283d6c8dc91a06c47d4b7ec754d3404b188d06aa9&=&format=webp&width=1215&height=621',
     rating: 7.5,
     category: ['Horror'],
-    year: 2013,
-    duration: '1h 31m',
+    year: 2025,
+    duration: '43m',
     type: 'Movie',
     isFeatured: true,
     videoId: 'Bef29pd3Flw',
