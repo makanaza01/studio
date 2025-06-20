@@ -18,6 +18,20 @@ export const slugify = (text: string): string => {
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
+    id: 'm3gan',
+    title: 'M3GAN',
+    description: 'A robotics engineer at a toy company builds a life-like doll that begins to take on a life of its own.',
+    thumbnailUrl: 'https://media.discordapp.net/attachments/1363506576178151504/1385740975191883821/unnamed.webp?ex=68572b5a&is=6855d9da&hm=b31a98c302a9ff9a9b43435832ca6168e3cfc5ba0085d34a8f263dfb6a354c0b&=&format=webp&width=480&height=480',
+    rating: 6.4,
+    category: ['Sci-Fi', 'Horror', 'Thriller'],
+    year: 2023,
+    duration: '1h 42m',
+    type: 'Movie',
+    isFeatured: true,
+    videoId: 'ar8a8NNBVLs',
+    trailerId: 'FG2YRbs2xcI',
+  },
+  {
     id: 'blue-beetle',
     title: 'Blue Beetle',
     description: 'An alien scarab chooses a teenager to be its symbiotic host, bestowing him with a suit of armor that\'s capable of extraordinary and unpredictable powers.',
