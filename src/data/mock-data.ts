@@ -253,7 +253,7 @@ export let MOVIES: Movie[] = [
     rating: 6.7,
     category: ['Horror', 'Thriller', 'Sci-Fi'],
     year: 2024,
-    duration: '1h 28m',
+    duration: '6m',
     type: 'Movie',
     isFeatured: false,
     videoId: 's8xwvGdg_iU'
@@ -266,7 +266,7 @@ export let MOVIES: Movie[] = [
     rating: 6.5,
     category: ['Horror', 'Thriller', 'Sci-Fi'],
     year: 2024,
-    duration: '1h 35m',
+    duration: '9m',
     type: 'Movie',
     isFeatured: false,
     videoId: 'agXOH_aLAjI'
