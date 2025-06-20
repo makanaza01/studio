@@ -34,7 +34,7 @@ export let MOVIES: Movie[] = [
     id: 'inside-out',
     title: 'Inside Out',
     description: 'After a young girl is uprooted from her Midwest life and moves to San Francisco, her emotions - Joy, Fear, Anger, Disgust and Sadness - conflict on how to best navigate a new city, house, and school.',
-    thumbnailUrl: 'https://i.imgur.com/gCqJ0YF.jpeg',
+    thumbnailUrl: 'https://img.youtube.com/vi/h5RzNy5QxKg/maxresdefault.jpg',
     rating: 8.1,
     category: ['Animation', 'Comedy', 'Family'],
     year: 2025,
