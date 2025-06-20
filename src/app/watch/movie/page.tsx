@@ -1,20 +1,34 @@
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft } from 'lucide-react';
-import type { Metadata } from 'next';
+import { ChevronLeft, Download, MonitorSmartphone } from 'lucide-react';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-export const metadata: Metadata = {
-  title: 'Watch Movie - Roflix',
-  description: 'Now playing on Roflix.',
-};
+// Note: Metadata export is removed as this is now a Client Component.
+// For SEO in a real app, you might fetch data in a parent server component and pass it down.
 
 export default function WatchMoviePage() {
   const videoId = '_kDrZlN2tLo'; // The YouTube video ID from the user's link
 
+  const handleDownload = () => {
+    alert("Simulating movie download...\n\nIn a real app, this would start the file download process.");
+  };
+
+  const handleQualityChange = (quality: string) => {
+    alert(`Video quality changed to ${quality}.\n\nIn a real app, this would switch the video source if available.`);
+  };
+
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6">
-        <Link href="/" legacyBehavior={false} asChild>
+        <Link href="/" asChild>
           <Button variant="outline">
             <ChevronLeft className="mr-2 h-4 w-4" /> Back to Home
           </Button>
@@ -25,16 +39,40 @@ export default function WatchMoviePage() {
         Now Playing
       </h1>
 
-      <div className="aspect-video w-full">
+      <div className="aspect-video w-full rounded-lg overflow-hidden shadow-xl mb-6">
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
           title="YouTube video player"
           frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
-          className="w-full h-full rounded-lg shadow-xl"
+          className="w-full h-full"
         ></iframe>
       </div>
+
+      {/* Controls Section */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 p-4 bg-card rounded-lg border border-border">
+          <div className="flex items-center gap-3">
+             <label htmlFor="quality-select" className="text-sm font-medium text-muted-foreground whitespace-nowrap">Video Quality:</label>
+             <Select onValueChange={handleQualityChange} defaultValue="1080p">
+                <SelectTrigger className="w-[180px]" id="quality-select">
+                    <MonitorSmartphone className="mr-2 h-4 w-4 text-primary" />
+                    <SelectValue placeholder="Select quality" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="1080p">1080p (Full HD)</SelectItem>
+                    <SelectItem value="720p">720p (HD)</SelectItem>
+                    <SelectItem value="480p">480p (Standard)</SelectItem>
+                </SelectContent>
+             </Select>
+          </div>
+          
+          <Button onClick={handleDownload} variant="default" size="lg">
+            <Download className="mr-2 h-5 w-5" />
+            Download Movie
+          </Button>
+      </div>
+
     </div>
   );
 }
