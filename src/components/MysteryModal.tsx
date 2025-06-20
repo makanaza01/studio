@@ -11,9 +11,10 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { AdminForm, type AdminFormValues } from '@/components/admin/AdminForm';
+import { AdminForm } from '@/components/admin/AdminForm';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import type { Movie } from '@/types'; // Import Movie type
 
 interface MysteryModalProps {
   isOpen: boolean;
@@ -39,9 +40,11 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
     }
   };
 
-  const handleAdminFormSubmit = (data: AdminFormValues) => {
+  const handleAdminFormSubmit = (data: Movie) => {
     // In a real app, you'd add 'data' to your movie list, likely via API
-    console.log("Admin form submitted with data:", data);
+    // For this prototype, we are logging to console in AdminForm and could
+    // potentially update a client-side state if MOVIES were managed by React state.
+    console.log("Admin form submitted with movie data:", data); 
     // Potentially close modal or reset form after submission
     // onOpenChange(false); // Optionally close modal
     // setAccessGranted(false); // Reset access

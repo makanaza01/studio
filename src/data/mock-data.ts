@@ -28,6 +28,8 @@ export const MOVIES: Movie[] = [
     duration: '2h 28m',
     type: 'Movie',
     isFeatured: true,
+    movieFileName: 'inception_point_final.mp4',
+    movieFileUrl: 'simulated/path/inception_point_final.mp4',
   },
   {
     id: '2',
@@ -51,6 +53,8 @@ export const MOVIES: Movie[] = [
     year: 2023,
     type: 'Show',
     isFeatured: true,
+    movieFileName: 'cyber_city_s01e01.mkv',
+    movieFileUrl: 'simulated/path/cyber_city_s01e01.mkv',
   },
   {
     id: '4',

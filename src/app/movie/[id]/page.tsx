@@ -4,8 +4,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft } from 'lucide-react';
+import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 
 interface MovieDetailsPageProps {
   params: {
@@ -37,6 +39,17 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
     m => m.id !== movie.id && m.category.some(cat => movie.category.includes(cat))
   ).slice(0, 5);
 
+  const handleWatchNow = () => {
+    if (movie.movieFileUrl) {
+      // In a real app, this would navigate to a player or initiate download/streaming.
+      // For prototype, we can log or alert.
+      alert(`Simulating watch now for: ${movie.title}\nFile: ${movie.movieFileName}\nURL: ${movie.movieFileUrl}\n\nNote: Actual video playback from local file paths is restricted in browsers and not implemented in this prototype.`);
+      console.log("Watch Now clicked for:", movie.title, "| File:", movie.movieFileName, "| URL:", movie.movieFileUrl);
+    } else {
+      alert("Video file not available for this title yet.");
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6">
@@ -51,7 +64,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
         <div className="md:w-1/3 mb-6 md:mb-0">
           <div className="aspect-[2/3] relative rounded-lg overflow-hidden shadow-xl">
             <Image
-              src={movie.thumbnailUrl}
+              src={movie.thumbnailUrl} // This can be a placeholder, URL, or data URI
               alt={movie.title}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
@@ -94,12 +107,24 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             </div>
           </div>
 
-          <Button size="lg" className="w-full sm:w-auto">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6 mr-2">
-              <path fillRule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clipRule="evenodd" />
-            </svg>
-            Watch Now
-          </Button>
+          {movie.movieFileName && movie.movieFileUrl ? (
+            <Button size="lg" className="w-full sm:w-auto" onClick={handleWatchNow}>
+              <PlayCircle className="w-6 h-6 mr-2" />
+              Watch Now
+            </Button>
+          ) : (
+             <Alert variant="default" className="mt-4">
+              <Film className="h-5 w-5" />
+              <AlertTitle>Coming Soon!</AlertTitle>
+              <AlertDescription>
+                The video for this title is not yet available. Check back later!
+              </AlertDescription>
+            </Alert>
+          )}
+          {movie.movieFileName && (
+            <p className="text-xs text-muted-foreground mt-2">Filename (simulated): {movie.movieFileName}</p>
+          )}
+
         </div>
       </div>
 
