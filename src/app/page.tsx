@@ -12,7 +12,10 @@ import { useState, useEffect } from 'react';
 export default function Home() {
   const featuredMovies = MOVIES.filter(movie => movie.isFeatured).slice(0, 5); 
   const newReleases = MOVIES.filter(movie => movie.category.includes('New')).slice(0, 10);
-  const topRated = MOVIES.filter(movie => movie.category.includes('Top Rated')).slice(0, 10);
+  // Update Top Rated definition
+  const topRated = MOVIES.filter(movie => movie.rating >= 6.8)
+                         .sort((a, b) => b.rating - a.rating)
+                         .slice(0, 10);
 
   const [heroImageUrl, setHeroImageUrl] = useState('https://placehold.co/1920x1080.png');
 
@@ -70,11 +73,14 @@ export default function Home() {
         <section className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-6 md:mb-8">
             <h2 className="text-2xl md:text-3xl font-semibold text-foreground">Featured Content</h2>
-            <Link href={`/category/${slugify("Top Rated")}`}>
-              <Button variant="link" className="text-primary hover:text-primary/80">
-                View All <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-            </Link>
+            {/* Assuming "Top Rated" slug is 'top-rated' or similar. Link to it if it exists. */}
+            {CATEGORIES.includes("Top Rated") && (
+                <Link href={`/category/${slugify("Top Rated")}`}>
+                <Button variant="link" className="text-primary hover:text-primary/80">
+                    View All <ArrowRight className="ml-1 h-4 w-4" />
+                </Button>
+                </Link>
+            )}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
             {featuredMovies.map((movie) => (

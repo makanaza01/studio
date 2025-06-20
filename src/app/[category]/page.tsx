@@ -24,6 +24,8 @@ function getCategoryDisplayName(slug: string): string {
   if (foundCategory) {
     return foundCategory;
   }
+  // Fallback for slugs that might not perfectly match CATEGORIES array,
+  // e.g. if a slug was manually entered or from an old link.
   return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
@@ -31,9 +33,16 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   const categorySlug = params.category;
   const categoryDisplayName = getCategoryDisplayName(categorySlug);
 
-  const filteredMovies = MOVIES.filter(movie => 
-    movie.category.some(cat => slugify(cat) === categorySlug)
-  );
+  let filteredMovies: Movie[];
+
+  if (categoryDisplayName === "Top Rated") {
+    filteredMovies = MOVIES.filter(movie => movie.rating >= 6.8)
+                           .sort((a, b) => b.rating - a.rating);
+  } else {
+    filteredMovies = MOVIES.filter(movie => 
+      movie.category.some(cat => slugify(cat) === categorySlug)
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
