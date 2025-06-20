@@ -1,22 +1,47 @@
 
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { MovieCard } from '@/components/MovieCard';
 import { Button } from '@/components/ui/button';
 import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
 import { ArrowRight, Film } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 export default function Home() {
   const featuredMovies = MOVIES.filter(movie => movie.isFeatured).slice(0, 5); 
   const newReleases = MOVIES.filter(movie => movie.category.includes('New')).slice(0, 10);
   const topRated = MOVIES.filter(movie => movie.category.includes('Top Rated')).slice(0, 10);
 
+  const [heroImageUrl, setHeroImageUrl] = useState('https://placehold.co/1920x1080.png');
+
+  useEffect(() => {
+    const handleHeroImageUpdate = () => {
+      const storedHeroImage = localStorage.getItem('roflixHeroImageUrl');
+      if (storedHeroImage) {
+        setHeroImageUrl(storedHeroImage);
+      }
+    };
+
+    // Initial load
+    handleHeroImageUpdate();
+
+    // Listen for the custom event triggered by MysteryModal
+    window.addEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
+
+    return () => {
+      window.removeEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
+    };
+  }, []);
+
+
   return (
     <div className="space-y-12 md:space-y-16">
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[70vh] lg:h-[80vh] w-full flex items-center justify-center text-center">
         <Image
-          src="https://placehold.co/1920x1080.png" 
+          src={heroImageUrl} 
           alt="Roflix Hero Banner"
           fill
           priority

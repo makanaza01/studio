@@ -25,89 +25,148 @@ interface MysteryModalProps {
 }
 
 const ADMIN_CODE = "010101";
+const HERO_IMAGE_CODE = "030201";
+
+type UnlockStep = 'codeEntry' | 'adminForm' | 'heroImageForm';
 
 export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
   const [code, setCode] = useState('');
-  const [accessGranted, setAccessGranted] = useState(false);
-  const [error, setError] = useState('');
+  const [unlockStep, setUnlockStep] = useState<UnlockStep>('codeEntry');
+  const [codeError, setCodeError] = useState('');
+  const [newHeroImageUrl, setNewHeroImageUrl] = useState('');
   const { toast } = useToast();
   const router = useRouter();
-
-
-  const handleCodeSubmit = () => {
-    if (code === ADMIN_CODE) {
-      setAccessGranted(true);
-      setError('');
-      toast({ title: "Access Granted", description: "Welcome, Administrator!" });
-    } else {
-      setError('Invalid code. Access denied.');
-      toast({ title: "Access Denied", description: "Invalid code entered.", variant: "destructive" });
-    }
-  };
-
-  const handleAdminFormSubmit = (data: Movie) => {
-    console.log("Admin form submitted with movie data:", data);
-    
-    // Add to the beginning of the MOVIES array for more immediate visibility on relevant pages
-    MOVIES.unshift(data); 
-
-    toast({
-      title: "Content Added (Locally)",
-      description: `${data.title} has been added to the movie list for this session.`,
-    });
-    
-    handleCloseAndReset();
-    router.refresh(); // Refresh current route's data to reflect the new movie
-  };
 
   const handleCloseAndReset = () => {
     onOpenChange(false);
     // Delay reset to allow dialog close animation
     setTimeout(() => {
       setCode('');
-      setAccessGranted(false);
-      setError('');
+      setUnlockStep('codeEntry');
+      setCodeError('');
+      setNewHeroImageUrl('');
     }, 300); 
   };
 
+  const handleCodeSubmit = () => {
+    setCodeError(''); 
+    if (code === ADMIN_CODE) {
+      setUnlockStep('adminForm');
+      toast({ title: "Access Granted", description: "Welcome, Administrator!" });
+    } else if (code === HERO_IMAGE_CODE) {
+      setUnlockStep('heroImageForm');
+      toast({ title: "Hero Image Editor Unlocked", description: "You can now change the homepage hero image." });
+    } else {
+      setCodeError('Invalid code. Access denied.');
+      toast({ title: "Access Denied", description: "Invalid code entered.", variant: "destructive" });
+    }
+  };
+
+  const handleAdminFormSubmit = (data: Movie) => {
+    console.log("Admin form submitted with movie data:", data);
+    MOVIES.unshift(data); 
+    toast({
+      title: "Content Added (Locally)",
+      description: `${data.title} has been added for this session.`,
+    });
+    handleCloseAndReset();
+    router.refresh(); 
+  };
+
+  const handleHeroImageSubmit = () => {
+    if (newHeroImageUrl.trim()) {
+      try {
+        // Validate if it's a plausible URL (simple check)
+        new URL(newHeroImageUrl.trim());
+        localStorage.setItem('roflixHeroImageUrl', newHeroImageUrl.trim());
+        toast({
+          title: "Hero Image Updated",
+          description: "The homepage hero image will be updated. Refresh homepage if not immediate.",
+        });
+        window.dispatchEvent(new Event('roflixHeroImageChanged'));
+        handleCloseAndReset();
+      } catch (e) {
+         toast({
+          title: "Invalid URL",
+          description: "Please enter a valid image URL (e.g., https://example.com/image.png).",
+          variant: "destructive",
+        });
+      }
+    } else {
+      toast({
+        title: "Error",
+        description: "Please enter an image URL.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={handleCloseAndReset}>
       <DialogContent className="sm:max-w-[425px] md:max-w-[600px] lg:max-w-[800px] max-h-[90vh]">
-        {!accessGranted ? (
+        {unlockStep === 'codeEntry' && (
           <>
             <DialogHeader>
-              <DialogTitle>Unlock Admin Panel</DialogTitle>
+              <DialogTitle>Unlock Special Features</DialogTitle>
               <DialogDescription>
-                Enter the secret code to access the content management panel.
+                Enter a secret code to access content management or other features.
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <Input
-                id="admin-code"
+                id="secret-code"
                 type="password"
                 placeholder="Enter code"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                className={error ? "border-destructive" : ""}
+                className={codeError ? "border-destructive" : ""}
               />
-              {error && <p className="text-sm text-destructive">{error}</p>}
+              {codeError && <p className="text-sm text-destructive">{codeError}</p>}
             </div>
             <DialogFooter>
               <Button type="button" onClick={handleCodeSubmit}>Unlock</Button>
             </DialogFooter>
           </>
-        ) : (
+        )}
+
+        {unlockStep === 'adminForm' && (
           <>
             <DialogHeader>
               <DialogTitle>Admin Panel - Add New Content</DialogTitle>
               <DialogDescription>
-                Fill in the details below to add a new movie or show to Roflix.
+                Fill in the details below to add a new movie or show.
               </DialogDescription>
             </DialogHeader>
-            <ScrollArea className="max-h-[calc(90vh-150px)] p-1 pr-3">
+            <ScrollArea className="max-h-[calc(90vh-180px)] p-1 pr-3"> {/* Adjusted max-h */}
               <AdminForm onFormSubmit={handleAdminFormSubmit} />
             </ScrollArea>
+             <DialogFooter className="mt-4">
+                <Button variant="outline" onClick={handleCloseAndReset}>Close</Button>
+            </DialogFooter>
+          </>
+        )}
+
+        {unlockStep === 'heroImageForm' && (
+          <>
+            <DialogHeader>
+              <DialogTitle>Change Homepage Hero Image</DialogTitle>
+              <DialogDescription>
+                Enter the URL for the new hero image. The change will be saved locally in your browser.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <Input
+                id="hero-image-url"
+                type="url"
+                placeholder="https://example.com/new-hero-image.png"
+                value={newHeroImageUrl}
+                onChange={(e) => setNewHeroImageUrl(e.target.value)}
+              />
+            </div>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={handleCloseAndReset}>Cancel</Button>
+              <Button type="button" onClick={handleHeroImageSubmit}>Save Image URL</Button>
+            </DialogFooter>
           </>
         )}
       </DialogContent>
