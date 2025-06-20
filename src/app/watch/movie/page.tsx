@@ -42,22 +42,29 @@ function WatchMovieContent() {
   }
 
   const handleDownload = () => {
-    // This logic handles downloading for a movie. The current data model doesn't support
-    // per-episode downloads for shows. The button will be disabled for episodes.
     if (movie && movie.movieFileUrl) {
-      // In a real application, this URL would point to a file in cloud storage.
-      // Here, we're simulating the download. The link will likely result in a 404,
-      // but it demonstrates the download-triggering mechanism.
+      // Create a dummy text file to simulate the download
+      const dummyContent = `This is a placeholder for the movie "${movie.title}". In a real app, this would be the video file.`;
+      const blob = new Blob([dummyContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+
       const link = document.createElement('a');
-      link.href = movie.movieFileUrl;
-      link.download = movie.movieFileName || `${movie.title.replace(/\s+/g, '_')}.mp4`;
+      link.href = url;
+      
+      // Use the intended filename, but replace the extension with .txt to show it's a placeholder
+      const baseName = movie.movieFileName || `${movie.title.replace(/\s+/g, '_')}.mp4`;
+      link.download = baseName.replace(/\.(mp4|mkv|mov|webm)$/i, '.txt');
+
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+
+      // Clean up the object URL
+      URL.revokeObjectURL(url);
       
       toast({
         title: "Download Started (Simulated)",
-        description: `Your download for "${movie.title}" has begun.`,
+        description: `A placeholder file for "${movie.title}" is downloading.`,
       });
     } else {
       toast({
