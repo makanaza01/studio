@@ -210,7 +210,7 @@ export let MOVIES: Movie[] = [
     id: 'scream-4',
     title: 'Scream 4',
     description: 'Ten years have passed, and Sidney Prescott, who has put herself back together thanks in part to her writing, is visited by the Ghostface Killer.',
-    thumbnailUrl: 'https://img.youtube.com/vi/dWdk9VOK71g/maxresdefault.jpg',
+    thumbnailUrl: 'https://img.youtube.com/vi/dWdk9VOK71g/sddefault.jpg',
     rating: 6.2,
     category: ['Horror', 'Thriller'],
     year: 2023,
