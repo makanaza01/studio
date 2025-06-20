@@ -295,6 +295,7 @@ export let MOVIES: Movie[] = [
     duration: '1h 38m',
     type: 'Movie',
     isFeatured: false,
-    videoId: '5_2TOSiz3yc'
+    videoId: 'qVfNs80aXGU',
+    trailerId: '5_2TOSiz3yc'
   }
 ];
