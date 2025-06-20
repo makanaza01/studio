@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES } from '@/data/mock-data';
-import { Zap, PlayCircle, Film } from 'lucide-react';
+import { Zap, PlayCircle, Film, Rocket } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
 import Link from 'next/link';
@@ -37,6 +37,8 @@ export default function Home() {
       if (b.id === 'jeff-the-killer') return 1;
       return 0;
     });
+
+  const sciFiMovies = movies.filter(movie => movie.category.includes('Sci-Fi'));
 
   return (
     <div className="space-y-12 md:space-y-16 pb-12">
@@ -80,6 +82,21 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
             {trendingMovies.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {sciFiMovies.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-headline font-semibold text-primary flex items-center">
+              <Rocket className="mr-2 h-6 w-6" /> Sci-Fi
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {sciFiMovies.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>
