@@ -37,7 +37,7 @@ export let MOVIES: Movie[] = [
     thumbnailUrl: 'https://i.imgur.com/gCqJ0YF.jpeg',
     rating: 8.1,
     category: ['Animation', 'Comedy', 'Family'],
-    year: 2015,
+    year: 2025,
     duration: '18m',
     type: 'Movie',
     isFeatured: true,
