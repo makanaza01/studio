@@ -275,7 +275,7 @@ export let MOVIES: Movie[] = [
     id: 'a-red-christmas',
     title: 'A Red Christmas',
     description: 'Twas the night before Christmas, and not a creature was stirring... except for a killer on the loose. This holiday season, the slay bells are ringing.',
-    thumbnailUrl: 'https://img.youtube.com/vi/AURbuC9SFXQ/maxresdefault.jpg',
+    thumbnailUrl: 'https://img.youtube.com/vi/AURbuC9SFXQ/sddefault.jpg',
     rating: 7.1,
     category: ['Horror', 'Holidays'],
     year: 2023,
