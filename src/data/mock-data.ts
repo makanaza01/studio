@@ -28,8 +28,8 @@ export let MOVIES: Movie[] = [
     duration: '1h 42m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'FG2YRbs2xcI',
-    trailerId: 'ar8a8NNBVLs',
+    videoId: 'ar8a8NNBVLs',
+    trailerId: 'FG2YRbs2xcI',
   },
   {
     id: 'blue-beetle',
@@ -125,5 +125,19 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'Bef29pd3Flw',
     trailerId: 'NYp9wlAXBI0',
+  },
+  {
+    id: 'rise-of-the-planet-of-the-apes',
+    title: 'Rise of the Planet of the Apes',
+    description: 'A substance designed to help the brain repair itself gives advanced intelligence to a chimpanzee who leads an ape uprising.',
+    thumbnailUrl: 'https://img.youtube.com/vi/WqeXQJ_sDqQ/maxresdefault.jpg',
+    rating: 7.6,
+    category: ['Sci-Fi', 'Action', 'Drama'],
+    year: 2011,
+    duration: '1h 45m',
+    type: 'Movie',
+    isFeatured: true,
+    videoId: 'WqeXQJ_sDqQ',
+    trailerId: 'dBd0G4fDY10',
   }
 ];
