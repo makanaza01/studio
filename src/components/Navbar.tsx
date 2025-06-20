@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -7,8 +6,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Search, LockKeyholeIcon, X } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Menu, Search, LockKeyhole, X } from 'lucide-react';
 import { CATEGORIES, slugify } from '@/data/mock-data';
 import { MysteryModal } from '@/components/MysteryModal';
 import { cn } from '@/lib/utils';
@@ -26,7 +25,7 @@ export function Navbar() {
     if (searchTerm.trim()) {
       router.push(`/search?query=${encodeURIComponent(searchTerm.trim())}`);
       setSearchTerm('');
-      setIsSheetOpen(false); // Close mobile menu on search
+      setIsSheetOpen(false); 
     }
   };
 
@@ -39,7 +38,7 @@ export function Navbar() {
   }, []);
   
   useEffect(() => {
-    setIsSheetOpen(false); // Close sheet on route change
+    setIsSheetOpen(false); 
   }, [pathname]);
 
   const navLinks = CATEGORIES.map(category => ({
@@ -59,52 +58,34 @@ export function Navbar() {
               <Logo />
             </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex md:ml-6 md:items-center md:space-x-1 lg:space-x-2">
-              {navLinks.slice(0, 7).map((link) => ( 
+            <div className="hidden md:flex md:ml-6 md:items-center md:space-x-1 lg:space-x-2 flex-wrap">
+              {navLinks.map((link) => ( 
                 <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "px-2 py-1 rounded-md text-sm font-medium transition-colors",
-                    pathname === link.href || pathname.startsWith(link.href + '/') 
+                    "px-2 py-1 lg:px-3 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
+                    pathname === link.href || (pathname.startsWith(link.href) && link.href !== '/category/')
                       ? "bg-primary text-primary-foreground" 
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/80"
                   )}
                 >
                   {link.label}
                 </Link>
               ))}
-              {navLinks.length > 7 && ( 
-                <div className="overflow-x-auto whitespace-nowrap scrollbar-hide max-w-xs">
-                   {navLinks.slice(7).map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        "px-2 py-1 rounded-md text-sm font-medium transition-colors inline-block",
-                         pathname === link.href || pathname.startsWith(link.href + '/') 
-                          ? "bg-primary text-primary-foreground" 
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
             </div>
             
             <div className="flex items-center space-x-2 md:space-x-3">
               <form onSubmit={handleSearchSubmit} className="hidden sm:block relative">
                 <Input
                   type="search"
-                  placeholder="Search titles..."
+                  placeholder="Search..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="h-9 pr-10 w-40 md:w-56 bg-secondary focus:bg-background"
+                  className="h-9 pr-10 w-32 md:w-48 bg-card focus:bg-background/80 placeholder:text-muted-foreground"
+                  aria-label="Search movies and shows"
                 />
-                <Button type="submit" variant="ghost" size="icon" className="absolute right-0 top-0 h-9 w-9 text-muted-foreground hover:text-foreground">
+                <Button type="submit" variant="ghost" size="icon" className="absolute right-0 top-0 h-9 w-9 text-muted-foreground hover:text-primary" aria-label="Submit search">
                   <Search className="h-4 w-4" />
                 </Button>
               </form>
@@ -116,10 +97,9 @@ export function Navbar() {
                 aria-label="Open Admin Panel"
                 className="text-muted-foreground hover:text-primary"
               >
-                <LockKeyholeIcon className="h-5 w-5" />
+                <LockKeyhole className="h-5 w-5" />
               </Button>
 
-              {/* Mobile Menu Trigger */}
               <div className="md:hidden">
                 <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                   <SheetTrigger asChild>
@@ -130,9 +110,11 @@ export function Navbar() {
                   <SheetContent side="right" className="w-[280px] bg-background p-0">
                     <div className="flex justify-between items-center p-4 border-b">
                        <Logo />
-                       <Button variant="ghost" size="icon" onClick={() => setIsSheetOpen(false)}>
-                         <X className="h-5 w-5" />
-                       </Button>
+                       <SheetClose asChild>
+                         <Button variant="ghost" size="icon">
+                           <X className="h-5 w-5" />
+                         </Button>
+                       </SheetClose>
                     </div>
                     <div className="p-4 space-y-3">
                       <form onSubmit={handleSearchSubmit} className="relative sm:hidden">
@@ -141,9 +123,10 @@ export function Navbar() {
                           placeholder="Search titles..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
-                          className="h-10 pr-10 w-full bg-secondary focus:bg-background"
+                          className="h-10 pr-10 w-full bg-card focus:bg-background/80 placeholder:text-muted-foreground"
+                          aria-label="Search movies and shows"
                         />
-                        <Button type="submit" variant="ghost" size="icon" className="absolute right-0 top-0 h-10 w-10 text-muted-foreground">
+                        <Button type="submit" variant="ghost" size="icon" className="absolute right-0 top-0 h-10 w-10 text-muted-foreground hover:text-primary" aria-label="Submit search">
                           <Search className="h-5 w-5" />
                         </Button>
                       </form>
@@ -155,9 +138,9 @@ export function Navbar() {
                             onClick={() => setIsSheetOpen(false)}
                             className={cn(
                               "block px-3 py-2 rounded-md text-base font-medium transition-colors",
-                              pathname === link.href || pathname.startsWith(link.href + '/')
+                              pathname === link.href || (pathname.startsWith(link.href) && link.href !== '/category/')
                                 ? "bg-primary text-primary-foreground"
-                                : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                                : "text-muted-foreground hover:text-foreground hover:bg-secondary/80"
                             )}
                           >
                             {link.label}
@@ -176,8 +159,3 @@ export function Navbar() {
     </>
   );
 }
-
-// Helper for hiding scrollbar, if needed for category scroll
-// You can add this to your globals.css or use a utility class
-// .scrollbar-hide::-webkit-scrollbar { display: none; }
-// .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }

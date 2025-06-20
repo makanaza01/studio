@@ -1,10 +1,9 @@
-
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, SearchX } from 'lucide-react';
 import type { Metadata } from 'next';
 
 interface CategoryPageProps {
@@ -13,19 +12,20 @@ interface CategoryPageProps {
   };
 }
 
+// This function tells Next.js which dynamic routes to pre-render at build time.
 export async function generateStaticParams() {
   return CATEGORIES.map((categoryName) => ({
     category: slugify(categoryName),
   }));
 }
 
+// Helper function to get the display name of a category from its slug
 function getCategoryDisplayName(slug: string): string {
   const foundCategory = CATEGORIES.find(cat => slugify(cat) === slug);
   if (foundCategory) {
     return foundCategory;
   }
-  // Fallback for slugs that might not perfectly match CATEGORIES array,
-  // e.g. if a slug was manually entered or from an old link.
+  // Fallback for slugs that might not perfectly match CATEGORIES array
   return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
@@ -38,6 +38,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   if (categoryDisplayName === "Top Rated") {
     filteredMovies = MOVIES.filter(movie => movie.rating >= 6.8)
                            .sort((a, b) => b.rating - a.rating);
+  } else if (categoryDisplayName === "Coming Soon") {
+    filteredMovies = MOVIES.filter(movie => movie.category.includes("Coming Soon"))
+                           .sort((a, b) => a.year - b.year); // Or by release date if available
   } else {
     filteredMovies = MOVIES.filter(movie => 
       movie.category.some(cat => slugify(cat) === categorySlug)
@@ -47,12 +50,13 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-8 flex items-center">
-        <Link href="/" asChild>
-          <Button variant="outline" size="icon" className="mr-4">
+        <Link href="/" legacyBehavior={false} asChild>
+          <Button variant="outline" size="icon" className="mr-4 shrink-0">
             <ChevronLeft className="h-5 w-5" />
+            <span className="sr-only">Back to Home</span>
           </Button>
         </Link>
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+        <h1 className="text-3xl md:text-4xl font-headline font-bold text-primary">
           {categoryDisplayName}
         </h1>
       </div>
@@ -64,11 +68,12 @@ export default function CategoryPage({ params }: CategoryPageProps) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-10">
+        <div className="text-center py-10 flex flex-col items-center">
+          <SearchX className="w-16 h-16 text-muted-foreground mb-4" />
           <p className="text-xl text-muted-foreground">
-            No movies or shows found in the "{categoryDisplayName}" category.
+            No movies or shows found in the "{categoryDisplayName}" category yet.
           </p>
-          <Link href="/" className="mt-4 inline-block">
+          <Link href="/" className="mt-6 inline-block">
             <Button variant="default">Back to Home</Button>
           </Link>
         </div>

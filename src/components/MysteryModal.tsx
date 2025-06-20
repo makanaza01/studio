@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -17,7 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import type { Movie } from '@/types'; 
 import { MOVIES } from '@/data/mock-data';
-import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation'; // Import useRouter
 
 interface MysteryModalProps {
   isOpen: boolean;
@@ -35,11 +34,10 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
   const [codeError, setCodeError] = useState('');
   const [newHeroImageUrl, setNewHeroImageUrl] = useState('');
   const { toast } = useToast();
-  const router = useRouter();
+  const router = useRouter(); // Initialize useRouter
 
   const handleCloseAndReset = () => {
     onOpenChange(false);
-    // Delay reset to allow dialog close animation
     setTimeout(() => {
       setCode('');
       setUnlockStep('codeEntry');
@@ -63,26 +61,25 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
   };
 
   const handleAdminFormSubmit = (data: Movie) => {
-    console.log("Admin form submitted with movie data:", data);
     MOVIES.unshift(data); 
     toast({
       title: "Content Added (Locally)",
       description: `${data.title} has been added for this session.`,
     });
+    router.refresh(); // Refresh the current route to reflect changes
     handleCloseAndReset();
-    router.refresh(); 
   };
 
   const handleHeroImageSubmit = () => {
     if (newHeroImageUrl.trim()) {
       try {
-        // Validate if it's a plausible URL (simple check)
-        new URL(newHeroImageUrl.trim());
+        new URL(newHeroImageUrl.trim()); // Simple URL validation
         localStorage.setItem('roflixHeroImageUrl', newHeroImageUrl.trim());
         toast({
           title: "Hero Image Updated",
-          description: "The homepage hero image will be updated. Refresh homepage if not immediate.",
+          description: "The homepage hero image will be updated.",
         });
+        // Dispatch a custom event that the homepage can listen to
         window.dispatchEvent(new Event('roflixHeroImageChanged'));
         handleCloseAndReset();
       } catch (e) {
@@ -107,7 +104,7 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
         {unlockStep === 'codeEntry' && (
           <>
             <DialogHeader>
-              <DialogTitle>Unlock Special Features</DialogTitle>
+              <DialogTitle className="font-headline">Unlock Special Features</DialogTitle>
               <DialogDescription>
                 Enter a secret code to access content management or other features.
               </DialogDescription>
@@ -132,15 +129,15 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
         {unlockStep === 'adminForm' && (
           <>
             <DialogHeader>
-              <DialogTitle>Admin Panel - Add New Content</DialogTitle>
+              <DialogTitle className="font-headline">Admin Panel - Add New Content</DialogTitle>
               <DialogDescription>
                 Fill in the details below to add a new movie or show.
               </DialogDescription>
             </DialogHeader>
-            <ScrollArea className="max-h-[calc(90vh-180px)] p-1 pr-3"> {/* Adjusted max-h */}
+            <ScrollArea className="max-h-[calc(90vh-200px)] p-1 pr-3">
               <AdminForm onFormSubmit={handleAdminFormSubmit} />
             </ScrollArea>
-             <DialogFooter className="mt-4">
+             <DialogFooter className="mt-4 pt-4 border-t">
                 <Button variant="outline" onClick={handleCloseAndReset}>Close</Button>
             </DialogFooter>
           </>
@@ -149,7 +146,7 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
         {unlockStep === 'heroImageForm' && (
           <>
             <DialogHeader>
-              <DialogTitle>Change Homepage Hero Image</DialogTitle>
+              <DialogTitle className="font-headline">Change Homepage Hero Image</DialogTitle>
               <DialogDescription>
                 Enter the URL for the new hero image. The change will be saved locally in your browser.
               </DialogDescription>

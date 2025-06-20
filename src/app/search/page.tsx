@@ -1,4 +1,4 @@
-'use client'; // Required for useSearchParams
+'use client'; 
 
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -7,32 +7,34 @@ import { MOVIES } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { SearchX } from 'lucide-react';
+import { SearchX, Info } from 'lucide-react';
 
-function SearchResults() {
+function SearchResultsContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get('query');
 
   if (!query) {
     return (
-      <div className="text-center py-10">
-        <p className="text-xl text-muted-foreground">Please enter a search term.</p>
-        <Link href="/" className="mt-4 inline-block">
+      <div className="text-center py-10 flex flex-col items-center">
+        <Info className="w-16 h-16 text-primary mb-4" />
+        <p className="text-xl text-muted-foreground font-headline">Please enter a search term.</p>
+        <Link href="/" className="mt-6 inline-block">
             <Button variant="default">Back to Home</Button>
         </Link>
       </div>
     );
   }
 
+  const normalizedQuery = query.toLowerCase();
   const filteredMovies = MOVIES.filter(movie =>
-    movie.title.toLowerCase().includes(query.toLowerCase()) ||
-    movie.description.toLowerCase().includes(query.toLowerCase()) ||
-    movie.category.some(cat => cat.toLowerCase().includes(query.toLowerCase()))
+    movie.title.toLowerCase().includes(normalizedQuery) ||
+    movie.description.toLowerCase().includes(normalizedQuery) ||
+    movie.category.some(cat => cat.toLowerCase().includes(normalizedQuery))
   );
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
+      <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground mb-8">
         Search Results for: <span className="text-primary">{query}</span>
       </h1>
 
@@ -45,9 +47,10 @@ function SearchResults() {
       ) : (
         <div className="text-center py-10 flex flex-col items-center">
           <SearchX className="w-16 h-16 text-muted-foreground mb-4" />
-          <p className="text-xl text-muted-foreground">
+          <p className="text-xl text-muted-foreground font-headline">
             No results found for "{query}".
           </p>
+          <p className="text-sm text-muted-foreground mt-2">Try a different search term or explore our categories.</p>
           <Link href="/" className="mt-6 inline-block">
             <Button variant="default">Back to Home</Button>
           </Link>
@@ -57,11 +60,10 @@ function SearchResults() {
   );
 }
 
-
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="container mx-auto px-4 py-8 text-center">Loading search results...</div>}>
-      <SearchResults />
+    <Suspense fallback={<div className="container mx-auto px-4 py-8 text-center font-headline text-lg">Loading search results...</div>}>
+      <SearchResultsContent />
     </Suspense>
   );
 }

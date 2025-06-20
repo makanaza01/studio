@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -22,17 +21,16 @@ import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState, type ChangeEvent } from 'react';
 import Image from 'next/image';
-import type { Movie } from '@/types'; // Import Movie type
-
+import type { Movie } from '@/types'; 
 
 const adminFormSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  thumbnailUrl: z.string().min(1, { message: 'Thumbnail image data is required.' }), // Storing as data URI
-  rating: z.coerce.number().min(0).max(10),
-  year: z.coerce.number().min(1900).max(new Date().getFullYear() + 5),
+  thumbnailUrl: z.string().min(1, { message: 'Thumbnail image data is required.' }),
+  rating: z.coerce.number().min(0).max(10).default(0),
+  year: z.coerce.number().min(1900).max(new Date().getFullYear() + 5).default(new Date().getFullYear()),
   duration: z.string().optional(),
-  type: z.enum(['Movie', 'Show']),
+  type: z.enum(['Movie', 'Show']).default('Movie'),
   categories: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: 'You have to select at least one category.',
   }),
@@ -43,7 +41,7 @@ const adminFormSchema = z.object({
 export type AdminFormValues = z.infer<typeof adminFormSchema>;
 
 interface AdminFormProps {
-  onFormSubmit: (data: Movie) => void; // Changed to Movie type
+  onFormSubmit: (data: Movie) => void;
 }
 
 export function AdminForm({ onFormSubmit }: AdminFormProps) {
@@ -53,7 +51,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
     defaultValues: {
       title: '',
       description: '',
-      thumbnailUrl: 'https://placehold.co/400x600.png', // Default placeholder
+      thumbnailUrl: 'https://placehold.co/400x600.png',
       rating: 0,
       year: new Date().getFullYear(),
       duration: '',
@@ -95,22 +93,21 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
 
   function onSubmit(data: AdminFormValues) {
     const newMovie: Movie = {
-      id: Date.now().toString(), // Simple ID generation for prototype
+      id: Date.now().toString(), 
       title: data.title,
       description: data.description,
-      thumbnailUrl: data.thumbnailUrl, // This is already a data URI or placeholder
+      thumbnailUrl: data.thumbnailUrl,
       rating: data.rating,
       year: data.year,
       duration: data.duration,
       type: data.type,
-      category: data.categories,
+      category: data.categories.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon"), // Remove dynamic categories
       isFeatured: data.isFeatured,
       movieFileName: data.movieFile?.name,
       movieFileUrl: data.movieFile ? `simulated/local-path/${encodeURIComponent(data.movieFile.name)}` : undefined,
     };
     
-    console.log('New movie/show data:', newMovie);
-    onFormSubmit(newMovie); // Pass the constructed Movie object
+    onFormSubmit(newMovie);
     toast({
       title: "Content Submitted!",
       description: `${newMovie.title} has been added (simulated).`,
@@ -151,21 +148,20 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
         />
         <FormField
           control={form.control}
-          name="thumbnailUrl" // This field now stores the data URI or placeholder
-          render={({ field }) => ( // field.value is the data URI or placeholder string
+          name="thumbnailUrl"
+          render={() => ( 
             <FormItem>
               <FormLabel>Thumbnail Image</FormLabel>
               <FormControl>
                 <Input 
                   type="file" 
                   accept="image/*" 
-                  // value is managed by React Hook Form, onChange updates the data URI
                   onChange={handleThumbnailChange} 
-                  className="file:text-sm file:font-medium file:text-foreground"
+                  className="file:text-sm file:font-medium file:text-primary-foreground"
                 />
               </FormControl>
               <FormDescription>
-                Upload an image for the thumbnail. Current: {field.value && field.value.startsWith('data:image/') ? 'Uploaded image' : 'Placeholder or URL'}
+                Upload an image for the thumbnail. Current: {form.getValues('thumbnailUrl') && form.getValues('thumbnailUrl').startsWith('data:image/') ? 'Uploaded image' : 'Placeholder/URL'}
               </FormDescription>
               {thumbnailPreview && (
                 <div className="mt-2">
@@ -174,7 +170,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
                     alt="Thumbnail preview" 
                     width={100} 
                     height={150} 
-                    className="rounded-md object-cover border" 
+                    className="rounded-md object-cover border"
                     data-ai-hint="thumbnail preview"
                   />
                 </div>
@@ -187,7 +183,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
         <FormField
           control={form.control}
           name="movieFile"
-          render={() => ( // field is not directly used here for value, onChange handles it
+          render={() => (
             <FormItem>
               <FormLabel>Movie File (Optional)</FormLabel>
               <FormControl>
@@ -195,7 +191,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
                   type="file" 
                   accept="video/*,.mkv" 
                   onChange={handleMovieFileChange}
-                  className="file:text-sm file:font-medium file:text-foreground"
+                  className="file:text-sm file:font-medium file:text-primary-foreground"
                 />
               </FormControl>
               <FormDescription>
@@ -262,7 +258,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
             <FormItem>
               <FormLabel>Duration (optional)</FormLabel>
               <FormControl>
-                <Input placeholder="e.g., 2h 15m" {...field} />
+                <Input placeholder="e.g., 2h 15m or 3 Seasons" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -275,10 +271,10 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
             <FormItem>
               <div className="mb-4">
                 <FormLabel className="text-base">Categories</FormLabel>
-                <FormDescription>Select one or more categories.</FormDescription>
+                <FormDescription>Select one or more categories. "Top Rated" and "Coming Soon" are handled dynamically.</FormDescription>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-                {CATEGORIES.map((item) => (
+                {CATEGORIES.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon").map((item) => (
                   <FormField
                     key={item}
                     control={form.control}

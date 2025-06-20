@@ -1,4 +1,3 @@
-
 import type { Movie } from '@/types';
 
 export const CATEGORIES = [
@@ -17,7 +16,6 @@ export const slugify = (text: string): string => {
     .replace(/--+/g, '-');       // Replace multiple hyphens with a single hyphen
 };
 
-
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
@@ -26,7 +24,7 @@ export let MOVIES: Movie[] = [
     description: 'A mind-bending thriller about thieves who steal information by entering people\'s dreams.',
     thumbnailUrl: 'https://placehold.co/400x600.png',
     rating: 9.2,
-    category: ['Sci-Fi', 'Action', 'Top Rated', 'New'],
+    category: ['Sci-Fi', 'Action', 'New'], // Top Rated is dynamic
     year: 2023,
     duration: '2h 28m',
     type: 'Movie',
@@ -75,7 +73,7 @@ export let MOVIES: Movie[] = [
     description: 'Epic fantasy series following the journey of a young hero destined to save the realm.',
     thumbnailUrl: 'https://placehold.co/400x604.png',
     rating: 9.0,
-    category: ['Fantasy', 'Top Rated'],
+    category: ['Fantasy'], // Top Rated is dynamic
     year: 2021,
     type: 'Show',
   },
@@ -105,7 +103,7 @@ export let MOVIES: Movie[] = [
     description: 'A group of friends spends a night in a haunted house with terrifying consequences.',
     thumbnailUrl: 'https://placehold.co/400x607.png',
     rating: 6.9,
-    category: ['Horror'],
+    category: ['Horror'], // Top Rated is dynamic (rating >= 6.8)
     year: 2024,
     type: 'Movie',
     isFeatured: true,
@@ -126,7 +124,7 @@ export let MOVIES: Movie[] = [
     description: 'A cancelled sci-fi show that gained a cult following.',
     thumbnailUrl: 'https://placehold.co/400x609.png',
     rating: 8.8,
-    category: ['Canceled', 'Sci-Fi', 'Top Rated'],
+    category: ['Canceled', 'Sci-Fi'], // Top Rated is dynamic
     year: 2019,
     type: 'Show',
   },
@@ -147,7 +145,7 @@ export let MOVIES: Movie[] = [
     description: 'A gothic romance with a dark secret.',
     thumbnailUrl: 'https://placehold.co/400x611.png',
     rating: 7.2,
-    category: ['Horror', 'Romance', 'Drama'],
+    category: ['Horror', 'Romance', 'Drama'], // Top Rated is dynamic
     year: 2021,
     type: 'Movie',
   },
@@ -157,7 +155,7 @@ export let MOVIES: Movie[] = [
     description: 'An elite team defends Earth from interdimensional threats.',
     thumbnailUrl: 'https://placehold.co/400x612.png',
     rating: 8.9,
-    category: ['Action', 'Sci-Fi', 'Top Rated'],
+    category: ['Action', 'Sci-Fi'], // Top Rated is dynamic
     year: 2023,
     type: 'Show',
   },
