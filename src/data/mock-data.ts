@@ -177,7 +177,7 @@ export let MOVIES: Movie[] = [
     year: 1996,
     duration: '1h 51m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: 'uUfBHTOs7Zw'
   },
   {
@@ -190,7 +190,7 @@ export let MOVIES: Movie[] = [
     year: 1997,
     duration: '2h 0m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: 'G5vLVSSQ34Y'
   },
   {
@@ -203,7 +203,7 @@ export let MOVIES: Movie[] = [
     year: 2000,
     duration: '1h 56m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: '67Gt3CkIrPA'
   },
   {
@@ -216,7 +216,7 @@ export let MOVIES: Movie[] = [
     year: 2011,
     duration: '1h 51m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: 'dWdk9VOK71g'
   },
   {
@@ -229,7 +229,7 @@ export let MOVIES: Movie[] = [
     year: 2022,
     duration: '1h 54m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: 'nxscCZd-bp0'
   },
   {
@@ -242,7 +242,7 @@ export let MOVIES: Movie[] = [
     year: 2023,
     duration: '2h 2m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: '0aZHJ1kK-Fc'
   }
 ];
