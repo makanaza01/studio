@@ -28,8 +28,8 @@ export let MOVIES: Movie[] = [
     duration: '21m',
     type: 'Movie',
     isFeatured: false,
-    videoId: 'FG2YRbs2xcI',
-    trailerId: 'ar8a8NNBVLs',
+    videoId: 'ar8a8NNBVLs',
+    trailerId: 'FG2YRbs2xcI',
   },
   {
     id: 'blue-beetle',
@@ -97,6 +97,8 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'TLIdWuk_qec',
     trailerId: 'cqogF_7vtnk',
+    movieFileUrl: '/downloads/jeff-the-killer.mp4',
+    movieFileName: 'jeff_the_killer_2024.mp4',
   },
   {
     id: 'inside-out',
