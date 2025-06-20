@@ -28,8 +28,8 @@ export let MOVIES: Movie[] = [
     duration: '1h 42m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'ar8a8NNBVLs',
-    trailerId: 'FG2YRbs2xcI',
+    videoId: 'FG2YRbs2xcI',
+    trailerId: 'ar8a8NNBVLs',
   },
   {
     id: 'blue-beetle',
