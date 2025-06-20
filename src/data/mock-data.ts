@@ -18,6 +18,32 @@ export const slugify = (text: string): string => {
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
+    id: 'frenemies',
+    title: 'Frenemies',
+    description: 'The complete saga of the Frenemies podcast, a cultural phenomenon starring Trisha Paytas and Ethan Klein.',
+    thumbnailUrl: 'https://img.youtube.com/vi/_6BoMhSvW4w/sddefault.jpg',
+    rating: 9.5,
+    category: ['Podcast', 'Comedy'],
+    year: 2021,
+    duration: '1 Season',
+    type: 'Show',
+    isFeatured: true,
+    trailerId: '_6BoMhSvW4w',
+    episodes: [
+      { title: 'Episode 1', videoId: 'mf-6w_8llF4' },
+      { title: 'Episode 2', videoId: 'm1IxRAZP6Ac' },
+      { title: 'Episode 3', videoId: 'C6fthcQcATQ' },
+      { title: 'Episode 4', videoId: 'Tl3CV8VmnJ8' },
+      { title: 'Episode 5', videoId: 'Tl3CV8VmnJ8' },
+      { title: 'Episode 6', videoId: 'fCCVFPCOD5E' },
+      { title: 'Episode 7', videoId: '3riFvi5Ow3w' },
+      { title: 'Episode 8', videoId: 'VUCfrF8MYhI' },
+      { title: 'Episode 9', videoId: 'Ly3y57N3Kzc' },
+      { title: 'Episode 10', videoId: 'nx0pwaZanH4' },
+      { title: 'Episode 11', videoId: 'ZboPnx7I0Wk' },
+    ],
+  },
+  {
     id: 'jeff-the-killer',
     title: 'Jeff the Killer',
     description: 'A tormented soul, a horrifying transformation. Witness the chilling origin of a legend.',

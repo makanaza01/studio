@@ -1,3 +1,9 @@
+
+export interface Episode {
+  title: string;
+  videoId: string;
+}
+
 export interface Movie {
   id: string;
   title: string;
@@ -6,11 +12,12 @@ export interface Movie {
   rating: number; // e.g., 8.5
   category: string[]; // Can belong to multiple categories
   year: number;
-  duration?: string; // e.g., "2h 15m"
+  duration?: string; // e.g., "2h 15m" or "1 Season"
   type: 'Movie' | 'Show'; // To distinguish between movies and TV shows
   isFeatured?: boolean;
   movieFileName?: string; // Name of the uploaded movie file
   movieFileUrl?: string;  // Simulated URL for the movie file
   videoId?: string; // YouTube video ID for the full movie
   trailerId?: string; // YouTube video ID for the trailer
+  episodes?: Episode[];
 }

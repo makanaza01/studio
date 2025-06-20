@@ -1,10 +1,11 @@
+
 import { MOVIES, slugify } from '@/data/mock-data'; 
-import type { Movie } from '@/types';
+import type { Movie, Episode } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle } from 'lucide-react';
+import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import type { Metadata } from 'next';
@@ -105,7 +106,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            {movie.videoId && (
+            {movie.type === 'Movie' && movie.videoId && (
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href={`/watch/movie?v=${movie.videoId}`}>
                   <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
@@ -121,7 +122,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             )}
           </div>
           
-          {!(movie.videoId || movie.trailerId || movie.movieFileUrl) && (
+          {!(movie.videoId || movie.trailerId || movie.movieFileUrl || (movie.episodes && movie.episodes.length > 0)) && (
              <Alert variant="default" className="mt-4 bg-card">
               <Film className="h-5 w-5 text-primary" />
               <AlertTitle className="font-headline">Coming Soon!</AlertTitle>
@@ -133,6 +134,30 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
 
         </div>
       </div>
+
+      {/* Episode List */}
+      {movie.type === 'Show' && movie.episodes && movie.episodes.length > 0 && (
+        <div className="mt-10">
+            <h3 className="text-2xl md:text-3xl font-headline font-semibold text-primary mb-6 md:mb-8 flex items-center">
+                <ListVideo className="w-7 h-7 mr-3" /> Episodes
+            </h3>
+            <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-2 bg-card p-4 rounded-lg border border-border">
+                {movie.episodes.map((episode: Episode, index: number) => (
+                    <Link 
+                        href={`/watch/movie?v=${episode.videoId}`} 
+                        key={index} 
+                        className="flex items-center justify-between p-3 rounded-md bg-background hover:bg-secondary/20 transition-colors group"
+                    >
+                        <div className="flex items-center overflow-hidden">
+                            <span className="text-primary font-bold w-10 text-lg text-center shrink-0">{index + 1}</span>
+                            <p className="font-semibold text-foreground group-hover:text-primary ml-4 truncate">{episode.title}</p>
+                        </div>
+                        <PlayCircle className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors shrink-0 ml-4" />
+                    </Link>
+                ))}
+            </div>
+        </div>
+      )}
 
       {relatedMovies.length > 0 && (
         <div className="mt-12 md:mt-16">
