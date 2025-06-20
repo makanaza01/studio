@@ -60,7 +60,7 @@ export let MOVIES: Movie[] = [
     year: 2025,
     duration: '11m',
     type: 'Movie',
-    isFeatured: true,
+    isFeatured: false,
     videoId: 'IiFXkT6OcTg',
     trailerId: 'ZNNln7cJ5p4',
     creator: "makanaza'sproduction",
