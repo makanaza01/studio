@@ -74,6 +74,7 @@ export let MOVIES: Movie[] = [
     type: 'Movie',
     isFeatured: true,
     videoId: 'rTXqeCHakf4',
+    creator: 'jenstine',
   },
   {
     id: 'frenemies',
@@ -87,6 +88,7 @@ export let MOVIES: Movie[] = [
     type: 'Show',
     isFeatured: true,
     trailerId: '_6BoMhSvW4w',
+    creator: 'jenstine',
     episodes: [
       { title: 'Episode 1', videoId: 'mf-6w_8llF4' },
       { title: 'Episode 2', videoId: 'm1IxRAZP6Ac' },
