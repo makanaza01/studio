@@ -17,11 +17,16 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'www.roblox.com', // Added as per user request
+        hostname: 'www.roblox.com',
         port: '',
         pathname: '/**',
       },
-      // Add any other domains you might use for hero images or thumbnails
+      {
+        protocol: 'https',
+        hostname: 'youtu.be',
+        port: '',
+        pathname: '/**',
+      },
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
@@ -29,10 +34,9 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       }
     ],
-    // Allow data URIs for uploaded thumbnails in AdminForm
     dangerouslyAllowSVG: true, 
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    unoptimized: false, // Set to true if you have issues with external providers and want to serve as-is
+    unoptimized: false,
   },
 };
 
