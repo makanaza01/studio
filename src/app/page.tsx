@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { MovieCard } from '@/components/MovieCard';
 import { Button } from '@/components/ui/button';
 import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
-import { ArrowRight, Film, Star,Zap } from 'lucide-react';
+import { ArrowRight, Film, Star,Zap, PlayCircle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
 
@@ -53,18 +53,17 @@ export default function Home() {
           data-ai-hint="epic movie scene"
         />
         <div className="relative z-10 p-4 md:p-8 lg:p-12 container mx-auto">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-headline font-bold text-primary drop-shadow-lg">
-            Welcome to Roflix
-          </h1>
-          <p className="mt-4 text-lg md:text-xl lg:text-2xl text-foreground/90 max-w-2xl drop-shadow-md">
-            Discover thousands of movies and TV shows. Your next favorite binge awaits.
-          </p>
-          <div className="mt-8">
-            <Link href={`/category/${firstCategorySlug}`}>
+          <div className="flex flex-wrap gap-4">
+            <a href="https://youtu.be/_kDrZlN2tLo?si=iM7paKVEX41UGOEn" target="_blank" rel="noopener noreferrer">
               <Button size="lg" variant="default" className="text-lg px-8 py-6">
-                Explore Now <ArrowRight className="ml-2 h-5 w-5" />
+                <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
               </Button>
-            </Link>
+            </a>
+            <a href="https://youtu.be/-sWc9Y__Mkc?si=C0hhryo8kfWytp12" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2 border-white/50 hover:bg-white/10 hover:text-white">
+                 <Film className="mr-2 h-6 w-6" /> Watch Trailer
+              </Button>
+            </a>
           </div>
         </div>
       </section>
