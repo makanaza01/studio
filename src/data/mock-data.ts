@@ -21,7 +21,7 @@ export let MOVIES: Movie[] = [
     id: 'blue-beetle',
     title: 'Blue Beetle',
     description: 'An alien scarab chooses a teenager to be its symbiotic host, bestowing him with a suit of armor that\'s capable of extraordinary and unpredictable powers.',
-    thumbnailUrl: 'https://img.youtube.com/vi/ZNNln7cJ5p4/maxresdefault.jpg',
+    thumbnailUrl: 'https://media.discordapp.net/attachments/1363506576178151504/1385738903364964622/Untitled186_20250531120948.png?ex=6857296c&is=6855d7ec&hm=234880ae3dde8e681be503599d94282e17af6d558a07dc834df62fdafb1abcdd&=&format=webp&quality=lossless&width=430&height=568',
     rating: 6.0,
     category: ['Action', 'Sci-Fi', 'Adventure'],
     year: 2023,
