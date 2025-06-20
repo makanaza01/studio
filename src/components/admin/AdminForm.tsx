@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,12 +20,14 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { CATEGORIES } from '@/data/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useState, type ChangeEvent } from 'react';
+import Image from 'next/image';
 
 
 const adminFormSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  thumbnailUrl: z.string().url({ message: 'Please enter a valid URL.' }),
+  thumbnailUrl: z.string().min(1, { message: 'Thumbnail image is required.' }), // Can be a URL or data URI
   rating: z.coerce.number().min(0).max(10),
   year: z.coerce.number().min(1900).max(new Date().getFullYear() + 5),
   duration: z.string().optional(),
@@ -58,16 +61,37 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
     },
   });
 
+  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(
+    form.getValues('thumbnailUrl') // Initialize with default or current value
+  );
+
+  const handleThumbnailChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const result = reader.result as string;
+        form.setValue('thumbnailUrl', result, { shouldValidate: true });
+        setThumbnailPreview(result);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      // If no file is selected, or selection is cleared, revert to default or clear
+      // For now, let's clear it, or you could set it back to a default placeholder.
+      // form.setValue('thumbnailUrl', form.formState.defaultValues?.thumbnailUrl || '');
+      // setThumbnailPreview(form.formState.defaultValues?.thumbnailUrl || null);
+    }
+  };
+
   function onSubmit(data: AdminFormValues) {
     console.log('New movie/show data:', data);
-    // Here you would typically send data to a backend API
-    // For now, we'll just log it and show a toast
     onFormSubmit(data);
     toast({
       title: "Content Submitted!",
       description: `${data.title} has been added (simulated).`,
     });
-    form.reset(); // Reset form after submission
+    form.reset();
+    setThumbnailPreview(form.formState.defaultValues?.thumbnailUrl || 'https://placehold.co/400x600.png');
   }
 
   return (
@@ -104,10 +128,30 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
           name="thumbnailUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Thumbnail URL</FormLabel>
+              <FormLabel>Thumbnail</FormLabel>
               <FormControl>
-                <Input placeholder="https://example.com/image.png" {...field} />
+                <Input 
+                  type="file" 
+                  accept="image/*" 
+                  onChange={handleThumbnailChange} 
+                  className="file:text-sm file:font-medium file:text-foreground"
+                />
               </FormControl>
+              <FormDescription>
+                Upload an image for the thumbnail. Current value: {field.value && field.value.startsWith('data:image') ? 'Uploaded image' : field.value}
+              </FormDescription>
+              {thumbnailPreview && (
+                <div className="mt-2">
+                  <Image 
+                    src={thumbnailPreview} 
+                    alt="Thumbnail preview" 
+                    width={100} 
+                    height={150} 
+                    className="rounded-md object-cover border" 
+                    data-ai-hint="thumbnail preview"
+                  />
+                </div>
+              )}
               <FormMessage />
             </FormItem>
           )}
