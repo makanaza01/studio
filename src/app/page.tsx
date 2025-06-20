@@ -54,16 +54,16 @@ export default function Home() {
         />
         <div className="relative z-10 p-4 md:p-8 lg:p-12 container mx-auto">
           <div className="flex flex-wrap gap-4">
-            <Link href="/watch/movie" asChild>
-              <Button size="lg" variant="default" className="text-lg px-8 py-6">
+            <Button asChild size="lg" variant="default" className="text-lg px-8 py-6">
+              <Link href="/watch/movie">
                 <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
-              </Button>
-            </Link>
-            <Link href="/watch/trailer" asChild>
-              <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2 border-white/50 hover:bg-white/10 hover:text-white">
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="text-lg px-8 py-6 border-2 border-white/50 hover:bg-white/10 hover:text-white">
+              <Link href="/watch/trailer">
                  <Film className="mr-2 h-6 w-6" /> Watch Trailer
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

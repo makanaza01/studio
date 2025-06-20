@@ -30,9 +30,9 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
         <AlertTriangle className="w-16 h-16 text-destructive mb-4" />
         <h1 className="text-3xl font-headline font-bold text-destructive">Movie Not Found</h1>
         <p className="text-muted-foreground mt-2">The movie you are looking for does not exist or may have been removed.</p>
-        <Link href="/" className="mt-6">
-          <Button variant="default">Back to Home</Button>
-        </Link>
+        <Button asChild variant="default" className="mt-6">
+          <Link href="/">Back to Home</Link>
+        </Button>
       </div>
     );
   }
@@ -53,11 +53,11 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6">
-        <Link href="/" legacyBehavior={false} asChild>
-          <Button variant="outline">
+        <Button asChild variant="outline">
+          <Link href="/">
             <ChevronLeft className="mr-2 h-4 w-4" /> Back to Home
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
       
       <div className="md:flex md:space-x-8">

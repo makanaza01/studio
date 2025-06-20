@@ -50,12 +50,12 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-8 flex items-center">
-        <Link href="/" legacyBehavior={false} asChild>
-          <Button variant="outline" size="icon" className="mr-4 shrink-0">
+        <Button variant="outline" size="icon" className="mr-4 shrink-0" asChild>
+          <Link href="/">
             <ChevronLeft className="h-5 w-5" />
             <span className="sr-only">Back to Home</span>
-          </Button>
-        </Link>
+          </Link>
+        </Button>
         <h1 className="text-3xl md:text-4xl font-headline font-bold text-primary">
           {categoryDisplayName}
         </h1>
@@ -73,9 +73,9 @@ export default function CategoryPage({ params }: CategoryPageProps) {
           <p className="text-xl text-muted-foreground">
             No movies or shows found in the "{categoryDisplayName}" category yet.
           </p>
-          <Link href="/" className="mt-6 inline-block">
-            <Button variant="default">Back to Home</Button>
-          </Link>
+          <Button asChild variant="default" className="mt-6">
+            <Link href="/">Back to Home</Link>
+          </Button>
         </div>
       )}
     </div>

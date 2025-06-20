@@ -28,11 +28,11 @@ export default function WatchMoviePage() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6">
-        <Link href="/" asChild>
-          <Button variant="outline">
+        <Button asChild variant="outline">
+          <Link href="/">
             <ChevronLeft className="mr-2 h-4 w-4" /> Back to Home
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       <h1 className="text-3xl md:text-4xl font-headline font-bold text-primary mb-6">

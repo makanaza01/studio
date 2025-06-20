@@ -18,9 +18,9 @@ function SearchResultsContent() {
       <div className="text-center py-10 flex flex-col items-center">
         <Info className="w-16 h-16 text-primary mb-4" />
         <p className="text-xl text-muted-foreground font-headline">Please enter a search term.</p>
-        <Link href="/" className="mt-6 inline-block">
-            <Button variant="default">Back to Home</Button>
-        </Link>
+        <Button asChild variant="default" className="mt-6">
+          <Link href="/">Back to Home</Link>
+        </Button>
       </div>
     );
   }
@@ -51,9 +51,9 @@ function SearchResultsContent() {
             No results found for "{query}".
           </p>
           <p className="text-sm text-muted-foreground mt-2">Try a different search term or explore our categories.</p>
-          <Link href="/" className="mt-6 inline-block">
-            <Button variant="default">Back to Home</Button>
-          </Link>
+          <Button asChild variant="default" className="mt-6">
+            <Link href="/">Back to Home</Link>
+          </Button>
         </div>
       )}
     </div>
