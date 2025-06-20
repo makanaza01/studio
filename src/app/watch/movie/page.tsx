@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, Download, MonitorSmartphone, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, DownloadCloud, MonitorSmartphone, AlertTriangle, CheckCircle } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -11,16 +11,19 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { MOVIES } from '@/data/mock-data';
 import type { Movie, Episode } from '@/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
+import { addContinueWatchingId, isMovieDownloaded, addDownloadedMovieId, removeDownloadedMovieId } from '@/lib/user-data';
 
 function WatchMovieContent() {
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const videoId = searchParams.get('v') || '_kDrZlN2tLo';
+  
+  const [isDownloaded, setIsDownloaded] = useState(false);
 
   let movie: Movie | undefined;
   let episode: Episode | undefined;
@@ -41,37 +44,33 @@ function WatchMovieContent() {
     }
   }
 
-  const handleDownload = () => {
-    if (movie && movie.movieFileUrl) {
-      // Create a dummy text file to simulate the download
-      const dummyContent = `This is a placeholder for the movie "${movie.title}". In a real app, this would be the video file.`;
-      const blob = new Blob([dummyContent], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
+  useEffect(() => {
+    if (movie) {
+      addContinueWatchingId(movie.id);
+      setIsDownloaded(isMovieDownloaded(movie.id));
+    }
+  }, [movie]);
 
-      const link = document.createElement('a');
-      link.href = url;
-      
-      // Use the intended filename, but replace the extension with .txt to show it's a placeholder
-      const baseName = movie.movieFileName || `${movie.title.replace(/\s+/g, '_')}.mp4`;
-      link.download = baseName.replace(/\.(mp4|mkv|mov|webm)$/i, '.txt');
 
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+  const handleToggleDownload = () => {
+    if (!movie) return;
 
-      // Clean up the object URL
-      URL.revokeObjectURL(url);
-      
-      toast({
-        title: "Download Started (Simulated)",
-        description: `A placeholder file for "${movie.title}" is downloading.`,
-      });
+    const currentTitle = movie ? (episode ? `${movie.title}: ${episode.title}` : movie.title) : "This title";
+
+    if (isDownloaded) {
+        removeDownloadedMovieId(movie.id);
+        setIsDownloaded(false);
+        toast({
+            title: "Removed from Downloads",
+            description: `"${currentTitle}" has been removed from your list.`,
+        });
     } else {
-      toast({
-        title: "Download Not Available",
-        description: "We're sorry, this title is not available for download.",
-        variant: "destructive"
-      });
+        addDownloadedMovieId(movie.id);
+        setIsDownloaded(true);
+        toast({
+            title: "Added to Downloads",
+            description: `"${currentTitle}" is now available for offline viewing.`,
+        });
     }
   };
 
@@ -106,8 +105,7 @@ function WatchMovieContent() {
     );
   }
 
-  // A movie can be downloaded, but a single episode of a show cannot (based on current data model)
-  const isDownloadable = movie.type === 'Movie' && !!movie.movieFileUrl;
+  const isDownloadable = !!movie;
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -151,9 +149,18 @@ function WatchMovieContent() {
              </Select>
           </div>
           
-          <Button onClick={handleDownload} variant="default" size="lg" disabled={!isDownloadable}>
-            <Download className="mr-2 h-5 w-5" />
-            Download Movie
+          <Button onClick={handleToggleDownload} variant="default" size="lg" disabled={!isDownloadable}>
+            {isDownloaded ? (
+                <>
+                    <CheckCircle className="mr-2 h-5 w-5" />
+                    Downloaded
+                </>
+            ) : (
+                <>
+                    <DownloadCloud className="mr-2 h-5 w-5" />
+                    Download
+                </>
+            )}
           </Button>
       </div>
 

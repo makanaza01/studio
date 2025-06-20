@@ -9,7 +9,7 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu, Search, LockKeyhole, X } from 'lucide-react';
+import { Menu, Search, LockKeyhole, X, Download } from 'lucide-react';
 import { MysteryModal } from '@/components/MysteryModal';
 import { cn } from '@/lib/utils';
 
@@ -82,6 +82,19 @@ export function Navbar() {
               >
                 <LockKeyhole className="h-5 w-5" />
               </Button>
+              
+              <Button
+                asChild
+                variant="ghost"
+                size="icon"
+                aria-label="View Downloads"
+                className="text-muted-foreground hover:text-primary"
+              >
+                <Link href="/downloads">
+                  <Download className="h-5 w-5" />
+                </Link>
+              </Button>
+
 
               <div className="md:hidden">
                 <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -114,7 +127,12 @@ export function Navbar() {
                         </Button>
                       </form>
                       <nav className="flex flex-col space-y-2">
-                        {/* Mobile category links removed */}
+                         <SheetClose asChild>
+                           <Link href="/downloads" className="flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+                            <Download className="h-5 w-5" />
+                            My Downloads
+                          </Link>
+                        </SheetClose>
                       </nav>
                     </div>
                   </SheetContent>

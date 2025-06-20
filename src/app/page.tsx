@@ -3,29 +3,45 @@
 import Image from 'next/image';
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES } from '@/data/mock-data';
-import { Zap, PlayCircle, Film, Rocket } from 'lucide-react';
+import { Zap, PlayCircle, Film, Rocket, ListVideo } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { getContinueWatchingIds } from '@/lib/user-data';
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>(MOVIES);
   // Default to the Final Destination trailer thumbnail, allowing localStorage to override it.
   const [heroImageUrl, setHeroImageUrl] = useState('https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
+  const [continueWatching, setContinueWatching] = useState<Movie[]>([]);
 
   useEffect(() => {
     setMovies(MOVIES); // Ensure movies are loaded on client
+
+    const handleContinueWatchingUpdate = () => {
+        const ids = getContinueWatchingIds();
+        const watchedMovies = ids
+            .map(id => MOVIES.find(movie => movie.id === id))
+            .filter((movie): movie is Movie => !!movie);
+        setContinueWatching(watchedMovies);
+    };
+
     const handleHeroImageUpdate = () => {
       const storedHeroImage = localStorage.getItem('roflixHeroImageUrl');
       // Use the stored image if it exists, otherwise use the default.
       setHeroImageUrl(storedHeroImage || 'https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
     };
-
+    
+    handleContinueWatchingUpdate();
     handleHeroImageUpdate();
+
     window.addEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
+    window.addEventListener('roflixContinueWatchingChanged', handleContinueWatchingUpdate);
+    
     return () => {
       window.removeEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
+      window.removeEventListener('roflixContinueWatchingChanged', handleContinueWatchingUpdate);
     };
   }, []);
   
@@ -72,6 +88,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {continueWatching.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-headline font-semibold text-primary flex items-center">
+              <ListVideo className="mr-2 h-6 w-6" /> Continue Watching
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {continueWatching.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {trendingMovies.length > 0 && (
         <section className="container mx-auto px-4 sm:px-6 lg:px-8">
