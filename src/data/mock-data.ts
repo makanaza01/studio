@@ -244,5 +244,57 @@ export let MOVIES: Movie[] = [
     type: 'Movie',
     isFeatured: true,
     videoId: '0aZHJ1kK-Fc'
+  },
+  {
+    id: 'chucktina',
+    title: 'Chucktina',
+    description: 'A terrifying doll with a mind of its own brings horror to an unsuspecting family.',
+    thumbnailUrl: 'https://img.youtube.com/vi/s8xwvGdg_iU/maxresdefault.jpg',
+    rating: 6.7,
+    category: ['Horror', 'Thriller'],
+    year: 2024,
+    duration: '1h 28m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 's8xwvGdg_iU'
+  },
+  {
+    id: 'chucktina-2',
+    title: 'Chucktina 2',
+    description: 'The nightmare continues as the malevolent doll returns to seek revenge.',
+    thumbnailUrl: 'https://img.youtube.com/vi/agXOH_aLAjI/maxresdefault.jpg',
+    rating: 6.5,
+    category: ['Horror', 'Thriller'],
+    year: 2024,
+    duration: '1h 35m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'agXOH_aLAjI'
+  },
+  {
+    id: 'a-red-christmas',
+    title: 'A Red Christmas',
+    description: 'Twas the night before Christmas, and not a creature was stirring... except for a killer on the loose. This holiday season, the slay bells are ringing.',
+    thumbnailUrl: 'https://img.youtube.com/vi/AURbuC9SFXQ/maxresdefault.jpg',
+    rating: 7.1,
+    category: ['Horror', 'Holidays'],
+    year: 2023,
+    duration: '1h 42m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'AURbuC9SFXQ'
+  },
+  {
+    id: 'a-red-christmas-2',
+    title: 'A Red Christmas 2',
+    description: 'The festive fear returns. A new killer, a new set of rules, but the same bloody Christmas spirit.',
+    thumbnailUrl: 'https://img.youtube.com/vi/5_2TOSiz3yc/maxresdefault.jpg',
+    rating: 6.9,
+    category: ['Horror', 'Holidays'],
+    year: 2024,
+    duration: '1h 38m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: '5_2TOSiz3yc'
   }
 ];
