@@ -221,7 +221,7 @@ export let MOVIES: Movie[] = [
   },
   {
     id: 'scream-5',
-    title: 'Scream (2022)',
+    title: 'Scream 5',
     description: '25 years after a streak of brutal murders shocked the quiet town of Woodsboro, a new killer has donned the Ghostface mask and begins targeting a group of teenagers to resurrect secrets from the town\'s deadly past.',
     thumbnailUrl: 'https://img.youtube.com/vi/nxscCZd-bp0/maxresdefault.jpg',
     rating: 6.3,
