@@ -1,15 +1,18 @@
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft } from 'lucide-react';
-import type { Metadata } from 'next';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
-export const metadata: Metadata = {
-  title: 'Watch Trailer - Roflix',
-  description: 'Watch the official trailer on Roflix.',
-};
+// Metadata cannot be exported from a client component.
+// In a real app, you might fetch this in a parent server component.
 
-export default function WatchTrailerPage() {
-  const videoId = '-sWc9Y__Mkc'; // The YouTube video ID from the user's link
+function WatchTrailerContent() {
+  const searchParams = useSearchParams();
+  // Fallback to a default video if 'v' param is not present
+  const videoId = searchParams.get('v') || '-sWc9Y__Mkc';
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -36,5 +39,13 @@ export default function WatchTrailerPage() {
         ></iframe>
       </div>
     </div>
+  );
+}
+
+export default function WatchTrailerPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto text-center py-10">Loading Trailer...</div>}>
+      <WatchTrailerContent />
+    </Suspense>
   );
 }

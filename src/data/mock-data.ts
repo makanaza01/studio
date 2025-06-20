@@ -1,9 +1,7 @@
 import type { Movie } from '@/types';
 
-export const CATEGORIES = [
-  "New", "Action", "Fantasy", "Canceled", "Comedy", "Drama", 
-  "Sci-Fi", "Horror", "Romance", "Top Rated", "Coming Soon"
-];
+// Categories are removed from navigation but can still be used for data filtering if needed later.
+export const CATEGORIES: string[] = [];
 
 export const slugify = (text: string): string => {
   if (!text) return '';
@@ -19,12 +17,24 @@ export const slugify = (text: string): string => {
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
+    id: 'jeff-the-killer',
+    title: 'Jeff the Killer',
+    description: 'A tormented soul, a horrifying transformation. Witness the chilling origin of a legend.',
+    thumbnailUrl: 'https://media.discordapp.net/attachments/1221280897446318222/1368224555302260838/IMG_20250503_102314.jpg?ex=6856b9ea&is=6855686a&hm=f2db0bae31f109f8ca72cd7b5becc868dccea4435465eb8d6acd78ed1df7e503&=&format=webp&width=262&height=394',
+    rating: 8.9,
+    category: ['Horror'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: true,
+  },
+  {
     id: '1',
     title: 'Inception Point',
     description: 'A mind-bending thriller about thieves who steal information by entering people\'s dreams.',
     thumbnailUrl: 'https://placehold.co/400x600.png',
     rating: 9.2,
-    category: ['Sci-Fi', 'Action', 'New'], // Top Rated is dynamic
+    category: ['Sci-Fi', 'Action', 'New'],
     year: 2023,
     duration: '2h 28m',
     type: 'Movie',
@@ -73,7 +83,7 @@ export let MOVIES: Movie[] = [
     description: 'Epic fantasy series following the journey of a young hero destined to save the realm.',
     thumbnailUrl: 'https://placehold.co/400x604.png',
     rating: 9.0,
-    category: ['Fantasy'], // Top Rated is dynamic
+    category: ['Fantasy'],
     year: 2021,
     type: 'Show',
   },
@@ -103,80 +113,9 @@ export let MOVIES: Movie[] = [
     description: 'A group of friends spends a night in a haunted house with terrifying consequences.',
     thumbnailUrl: 'https://placehold.co/400x607.png',
     rating: 6.9,
-    category: ['Horror'], // Top Rated is dynamic (rating >= 6.8)
+    category: ['Horror'],
     year: 2024,
     type: 'Movie',
-    isFeatured: true,
-  },
-  {
-    id: '9',
-    title: 'Parisian Love Story',
-    description: 'Two strangers find love in the most romantic city in the world.',
-    thumbnailUrl: 'https://placehold.co/400x608.png',
-    rating: 8.0,
-    category: ['Romance'],
-    year: 2023,
-    type: 'Movie',
-  },
-  {
-    id: '10',
-    title: 'Project Chimera',
-    description: 'A cancelled sci-fi show that gained a cult following.',
-    thumbnailUrl: 'https://placehold.co/400x609.png',
-    rating: 8.8,
-    category: ['Canceled', 'Sci-Fi'], // Top Rated is dynamic
-    year: 2019,
-    type: 'Show',
-  },
-  {
-    id: '11',
-    title: 'Future Shock X',
-    description: 'A mind-bending anthology series exploring near-future technologies.',
-    thumbnailUrl: 'https://placehold.co/400x610.png',
-    rating: 8.2,
-    category: ['Sci-Fi', 'New'],
-    year: 2024,
-    type: 'Show',
-    isFeatured: true,
-  },
-  {
-    id: '12',
-    title: 'The Crimson Peak',
-    description: 'A gothic romance with a dark secret.',
-    thumbnailUrl: 'https://placehold.co/400x611.png',
-    rating: 7.2,
-    category: ['Horror', 'Romance', 'Drama'], // Top Rated is dynamic
-    year: 2021,
-    type: 'Movie',
-  },
-  {
-    id: '13',
-    title: 'Void Watchers',
-    description: 'An elite team defends Earth from interdimensional threats.',
-    thumbnailUrl: 'https://placehold.co/400x612.png',
-    rating: 8.9,
-    category: ['Action', 'Sci-Fi'], // Top Rated is dynamic
-    year: 2023,
-    type: 'Show',
-  },
-  {
-    id: '14',
-    title: 'Comedy Central Presents: Stand Up Kings',
-    description: 'A collection of the best stand-up comedy specials.',
-    thumbnailUrl: 'https://placehold.co/400x613.png',
-    rating: 8.4,
-    category: ['Comedy'],
-    year: 2022,
-    type: 'Show',
-  },
-  {
-    id: '15',
-    title: 'Starlight Odyssey',
-    description: 'A grand space opera coming soon to Roflix.',
-    thumbnailUrl: 'https://placehold.co/400x614.png',
-    rating: 0, // Not yet rated
-    category: ['Coming Soon', 'Sci-Fi', 'Fantasy'],
-    year: 2025,
-    type: 'Movie',
+    isFeatured: false,
   },
 ];

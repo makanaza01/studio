@@ -10,12 +10,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 
-// Note: Metadata export is removed as this is now a Client Component.
-// For SEO in a real app, you might fetch data in a parent server component and pass it down.
-
-export default function WatchMoviePage() {
-  const videoId = '_kDrZlN2tLo'; // The YouTube video ID from the user's link
+function WatchMovieContent() {
+  const searchParams = useSearchParams();
+  // Fallback to a default video if 'v' param is not present
+  const videoId = searchParams.get('v') || '_kDrZlN2tLo';
 
   const handleDownload = () => {
     alert("Simulating movie download...\n\nIn a real app, this would start the file download process.");
@@ -74,5 +75,13 @@ export default function WatchMoviePage() {
       </div>
 
     </div>
+  )
+}
+
+export default function WatchMoviePage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto text-center py-10">Loading Player...</div>}>
+      <WatchMovieContent />
+    </Suspense>
   );
 }
