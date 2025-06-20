@@ -1,83 +1,115 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Sparkles, Users, Settings } from "lucide-react";
-import Image from "next/image";
-import { AppFooter } from "@/components/app-footer";
+import Image from 'next/image';
+import Link from 'next/link';
+import { MovieCard } from '@/components/MovieCard';
+import { Button } from '@/components/ui/button';
+import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
+import { ArrowRight, Film } from 'lucide-react';
 
 export default function Home() {
+  const featuredMovies = MOVIES.filter(movie => movie.isFeatured).slice(0, 5); // Show up to 5 featured
+  const newReleases = MOVIES.filter(movie => movie.category.includes('New')).slice(0, 10);
+  const topRated = MOVIES.filter(movie => movie.category.includes('Top Rated')).slice(0, 10);
+
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
-      {/* Header/Hero Section */}
-      <header className="container mx-auto px-4 py-16 text-center">
-        <h1 className="text-5xl font-bold mb-4 text-primary">
-          Welcome to Your Awesome App!
-        </h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          A starting point for your next big idea. Built with Next.js, Tailwind CSS, and ShadCN UI.
-        </p>
-        <div className="flex justify-center mb-8">
-          <Image
-            src="https://placehold.co/800x400.png"
-            alt="Placeholder hero image"
-            width={800}
-            height={400}
-            className="rounded-lg shadow-lg"
-            data-ai-hint="modern abstract"
-            priority
-          />
+    <div className="space-y-12 md:space-y-16">
+      {/* Hero Section */}
+      <section className="relative h-[60vh] md:h-[70vh] lg:h-[80vh] w-full flex items-center justify-center text-center">
+        <Image
+          src="https://placehold.co/1920x1080.png" // Replace with a dynamic hero image if possible
+          alt="Roflix Hero Banner"
+          fill
+          priority
+          className="object-cover opacity-40"
+          data-ai-hint="epic movie scene"
+        />
+        <div className="relative z-10 p-4 md:p-8">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground drop-shadow-lg">
+            Welcome to Roflix
+          </h1>
+          <p className="mt-4 text-lg md:text-xl lg:text-2xl text-primary-foreground/90 max-w-2xl mx-auto drop-shadow-md">
+            Discover thousands of movies and TV shows. Your next favorite binge awaits.
+          </p>
+          <div className="mt-8">
+            <Link href={`/category/${slugify(CATEGORIES[0])}`}>
+              <Button size="lg" variant="default" className="text-lg px-8 py-6">
+                Browse {CATEGORIES[0]} <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
         </div>
-        <Button size="lg">Get Started</Button>
-      </header>
+      </section>
 
-      {/* Features Section */}
-      <main className="container mx-auto px-4 py-16">
-        <h2 className="text-3xl font-bold text-center mb-12">
-          Core Features
-        </h2>
-        <div className="grid md:grid-cols-3 gap-8">
-          <Card className="shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium">
-                AI Powered
-              </CardTitle>
-              <Sparkles className="h-6 w-6 text-primary" />
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Leverage the power of AI to enhance your application's capabilities.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium">
-                User Friendly
-              </CardTitle>
-              <Users className="h-6 w-6 text-primary" />
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Designed with a focus on intuitive and seamless user experience.
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="shadow-lg">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium">
-                Highly Customizable
-              </CardTitle>
-              <Settings className="h-6 w-6 text-primary" />
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Easily adapt and extend the app to fit your unique needs.
-              </p>
-            </CardContent>
-          </Card>
+      {/* Featured Movies Section */}
+      {featuredMovies.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">Featured Content</h2>
+            <Link href="/category/top-rated">
+              <Button variant="link" className="text-primary hover:text-primary/80">
+                View All <ArrowRight className="ml-1 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {featuredMovies.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* New Releases Section */}
+      {newReleases.length > 0 && (
+         <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">New Releases</h2>
+             <Link href={`/category/${slugify("New")}`}>
+              <Button variant="link" className="text-primary hover:text-primary/80">
+                View All <ArrowRight className="ml-1 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {newReleases.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Top Rated Section */}
+      {topRated.length > 0 && (
+         <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground">Top Rated</h2>
+            <Link href={`/category/${slugify("Top Rated")}`}>
+              <Button variant="link" className="text-primary hover:text-primary/80">
+                View All <ArrowRight className="ml-1 h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {topRated.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Browse by Category Section */}
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-6 md:mb-8">Browse by Category</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+          {CATEGORIES.map((category) => (
+            <Link key={category} href={`/category/${slugify(category)}`}>
+              <Button variant="outline" className="w-full h-16 text-base justify-start hover:bg-primary hover:text-primary-foreground transition-colors">
+                <Film className="mr-3 h-5 w-5"/>
+                {category}
+              </Button>
+            </Link>
+          ))}
         </div>
-      </main>
-
-      <AppFooter />
+      </section>
     </div>
   );
 }
