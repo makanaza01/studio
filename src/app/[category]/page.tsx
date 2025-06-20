@@ -1,3 +1,4 @@
+
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
 import type { Movie } from '@/types';
