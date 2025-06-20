@@ -11,19 +11,15 @@ import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>(MOVIES);
-  // Default to a generic placeholder, allowing localStorage to override it.
-  const [heroImageUrl, setHeroImageUrl] = useState('https://placehold.co/1920x1080.png');
+  // Default to the Final Destination trailer thumbnail, allowing localStorage to override it.
+  const [heroImageUrl, setHeroImageUrl] = useState('https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
 
   useEffect(() => {
     setMovies(MOVIES); // Ensure movies are loaded on client
     const handleHeroImageUpdate = () => {
       const storedHeroImage = localStorage.getItem('roflixHeroImageUrl');
-      if (storedHeroImage) {
-        setHeroImageUrl(storedHeroImage);
-      } else {
-        // Fallback to a generic placeholder if nothing is in local storage
-        setHeroImageUrl('https://placehold.co/1920x1080.png');
-      }
+      // Use the stored image if it exists, otherwise use the default.
+      setHeroImageUrl(storedHeroImage || 'https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
     };
 
     handleHeroImageUpdate();
