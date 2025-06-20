@@ -236,7 +236,7 @@ export let MOVIES: Movie[] = [
     id: 'scream-6',
     title: 'Scream VI',
     description: 'In the next installment, the four survivors of the Ghostface killings leave Woodsboro behind and start a fresh chapter in New York City.',
-    thumbnailUrl: 'https://img.youtube.com/vi/0aZHJ1kK-Fc/maxresdefault.jpg',
+    thumbnailUrl: 'https://img.youtube.com/vi/0aZHJ1kK-Fc/sddefault.jpg',
     rating: 6.5,
     category: ['Horror', 'Thriller'],
     year: 2024,
