@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { PlayCircle, Film, ChevronLeft } from 'lucide-react';
+import { PlayCircle, Film, ChevronLeft, User } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -16,6 +16,7 @@ export default function JeffTheKillerPage() {
     thumbnailUrl: 'https://media.discordapp.net/attachments/1221280897446318222/1368224555302260838/IMG_20250503_102314.jpg?ex=6856b9ea&is=6855686a&hm=f2db0bae31f109f8ca72cd7b5becc868dccea4435465eb8d6acd78ed1df7e503&=&format=webp&width=262&height=394',
     movieVideoId: 'TLIdWuk_qec',
     trailerVideoId: 'cqogF_7vtnk',
+    creator: 'Roblox movie maker',
   };
 
   return (
@@ -45,6 +46,11 @@ export default function JeffTheKillerPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-headline font-bold text-primary mb-2">
             {movieData.title}
           </h1>
+           <div className="flex items-center flex-wrap gap-x-4 gap-y-2 text-muted-foreground mb-4 text-sm">
+            <span className="flex items-center">
+              <User className="w-4 h-4 mr-1.5 text-primary" /> {movieData.creator}
+            </span>
+          </div>
           <p className="text-base md:text-lg text-foreground/80 mb-6">
             {movieData.description}
           </p>

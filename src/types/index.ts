@@ -20,4 +20,5 @@ export interface Movie {
   videoId?: string; // YouTube video ID for the full movie
   trailerId?: string; // YouTube video ID for the trailer
   episodes?: Episode[];
+  creator?: string;
 }

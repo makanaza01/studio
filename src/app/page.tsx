@@ -55,6 +55,7 @@ export default function Home() {
     });
 
   const sciFiMovies = movies.filter(movie => movie.category.includes('Sci-Fi'));
+  const heroMovie = movies.find(m => m.id === 'final-destination');
 
   return (
     <div className="space-y-12 md:space-y-16 pb-12">
@@ -67,26 +68,32 @@ export default function Home() {
           className="object-cover object-top opacity-30"
           data-ai-hint="movie hero"
         />
-        <div className="relative z-10 p-4 md:p-8 lg:p-12 container mx-auto">
-           <h1 className="text-4xl md:text-6xl font-headline font-bold text-white drop-shadow-lg max-w-2xl">
-            Final Destination
-          </h1>
-          <p className="mt-4 text-lg text-white/80 drop-shadow-md max-w-xl">
-            You can't cheat death. Witness the chilling design of fate in this ultimate horror experience.
-          </p>
-           <div className="flex flex-wrap gap-4 mt-8">
-            <Button asChild size="lg">
-              <Link href="/watch/movie?v=_kDrZlN2tLo">
-                <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <Link href="/watch/trailer?v=-sWc9Y__Mkc">
-                <Film className="mr-2 h-6 w-6" /> Watch Trailer
-              </Link>
-            </Button>
+        {heroMovie && (
+          <div className="relative z-10 p-4 md:p-8 lg:p-12 container mx-auto">
+            <h1 className="text-4xl md:text-6xl font-headline font-bold text-white drop-shadow-lg max-w-2xl">
+              {heroMovie.title}
+            </h1>
+            <p className="mt-4 text-lg text-white/80 drop-shadow-md max-w-xl">
+              {heroMovie.description}
+            </p>
+            <div className="flex flex-wrap gap-4 mt-8">
+              {heroMovie.videoId && (
+                <Button asChild size="lg">
+                  <Link href={`/watch/movie?v=${heroMovie.videoId}`}>
+                    <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
+                  </Link>
+                </Button>
+              )}
+              {heroMovie.trailerId && (
+                <Button asChild size="lg" variant="secondary">
+                  <Link href={`/watch/trailer?v=${heroMovie.trailerId}`}>
+                    <Film className="mr-2 h-6 w-6" /> Watch Trailer
+                  </Link>
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       {continueWatching.length > 0 && (

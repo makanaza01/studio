@@ -18,6 +18,21 @@ export const slugify = (text: string): string => {
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
+    id: 'final-destination',
+    title: 'Final Destination',
+    description: 'You can\'t cheat death. Witness the chilling design of fate in this ultimate horror experience.',
+    thumbnailUrl: 'https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg',
+    rating: 7.0,
+    category: ['Horror', 'Thriller'],
+    year: 2024,
+    duration: '1h 38m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: '_kDrZlN2tLo',
+    trailerId: '-sWc9Y__Mkc',
+    creator: 'Roblox-horror-films'
+  },
+  {
     id: 'm3gan',
     title: 'M3GAN',
     description: 'A robotics engineer at a toy company builds a life-like doll that begins to take on a life of its own.',
@@ -30,6 +45,7 @@ export let MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'ar8a8NNBVLs',
     trailerId: 'FG2YRbs2xcI',
+    creator: "makanaza'sproduction",
   },
   {
     id: 'blue-beetle',
@@ -44,6 +60,7 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'IiFXkT6OcTg',
     trailerId: 'ZNNln7cJ5p4',
+    creator: "makanaza'sproduction",
   },
   {
     id: 'roblox-secret-santa',
@@ -99,6 +116,7 @@ export let MOVIES: Movie[] = [
     trailerId: 'cqogF_7vtnk',
     movieFileUrl: '/downloads/jeff-the-killer.mp4',
     movieFileName: 'jeff_the_killer_2024.mp4',
+    creator: 'Roblox movie maker',
   },
   {
     id: 'inside-out',
@@ -113,6 +131,7 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'h5RzNy5QxKg',
     trailerId: 'GrWkbS_nNuU',
+    creator: 'Slashhousproduction',
   },
   {
     id: 'evil-dead',
@@ -127,9 +146,10 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'Bef29pd3Flw',
     trailerId: 'NYp9wlAXBI0',
+    creator: 'Roblox movie maker',
   },
   {
-    id: 'rise-of-the-planet-of-the-apes',
+    id: 'fallen-kingdom',
     title: 'Fallen kingdom',
     description: 'A substance designed to help the brain repair itself gives advanced intelligence to a chimpanzee who leads an ape uprising.',
     thumbnailUrl: 'https://img.youtube.com/vi/WqeXQJ_sDqQ/maxresdefault.jpg',

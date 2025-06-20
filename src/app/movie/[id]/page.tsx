@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo } from 'lucide-react';
+import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import type { Metadata } from 'next';
@@ -84,6 +84,11 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             <span className="flex items-center text-accent">
               <Star className="w-4 h-4 mr-1.5 fill-accent" /> {movie.rating > 0 ? movie.rating.toFixed(1) : 'N/A'}
             </span>
+            {movie.creator && (
+              <span className="flex items-center">
+                <User className="w-4 h-4 mr-1.5 text-primary" /> {movie.creator}
+              </span>
+            )}
           </div>
           <p className="text-base md:text-lg text-foreground/80 mb-6">{movie.description}</p>
           
