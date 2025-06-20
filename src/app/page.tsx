@@ -54,16 +54,16 @@ export default function Home() {
         />
         <div className="relative z-10 p-4 md:p-8 lg:p-12 container mx-auto">
           <div className="flex flex-wrap gap-4">
-            <a href="https://youtu.be/_kDrZlN2tLo?si=iM7paKVEX41UGOEn" target="_blank" rel="noopener noreferrer">
+            <Link href="/watch/movie" asChild>
               <Button size="lg" variant="default" className="text-lg px-8 py-6">
                 <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
               </Button>
-            </a>
-            <a href="https://youtu.be/-sWc9Y__Mkc?si=C0hhryo8kfWytp12" target="_blank" rel="noopener noreferrer">
+            </Link>
+            <Link href="/watch/trailer" asChild>
               <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2 border-white/50 hover:bg-white/10 hover:text-white">
                  <Film className="mr-2 h-6 w-6" /> Watch Trailer
               </Button>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
