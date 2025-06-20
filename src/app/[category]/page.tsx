@@ -5,6 +5,7 @@ import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft } from 'lucide-react';
+import type { Metadata } from 'next';
 
 interface CategoryPageProps {
   params: {
@@ -12,16 +13,21 @@ interface CategoryPageProps {
   };
 }
 
-// Find category display name from slug
-function getCategoryDisplayName(slug: string): string {
-  const foundCategory = CATEGORIES.find(cat => slugify(cat) === slug);
-  return foundCategory || slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()); // Fallback to de-slugified name
-}
-
+// This function tells Next.js which dynamic segments to pre-render
 export async function generateStaticParams() {
   return CATEGORIES.map((category) => ({
     category: slugify(category),
   }));
+}
+
+// Helper function to get the display name of the category from its slug
+function getCategoryDisplayName(slug: string): string {
+  const foundCategory = CATEGORIES.find(cat => slugify(cat) === slug);
+  if (foundCategory) {
+    return foundCategory;
+  }
+  // Fallback to de-slugifying if not found (should ideally not happen with generateStaticParams)
+  return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
 export default function CategoryPage({ params }: CategoryPageProps) {
@@ -65,7 +71,7 @@ export default function CategoryPage({ params }: CategoryPageProps) {
   );
 }
 
-export async function generateMetadata({ params }: CategoryPageProps) {
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const categoryDisplayName = getCategoryDisplayName(params.category);
   return {
     title: `${categoryDisplayName} - Roflix`,
