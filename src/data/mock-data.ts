@@ -16,7 +16,8 @@ export const slugify = (text: string): string => {
 };
 
 
-export const MOVIES: Movie[] = [
+// Changed from const to let to allow direct mutation for prototype purposes
+export let MOVIES: Movie[] = [
   {
     id: '1',
     title: 'Inception Point',

@@ -1,4 +1,4 @@
-import { MOVIES } from '@/data/mock-data';
+import { MOVIES, slugify } from '@/data/mock-data'; // Import slugify
 import type { Movie } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -100,7 +100,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             </h3>
             <div className="flex flex-wrap gap-2">
               {movie.category.map(cat => (
-                <Link href={`/category/${cat.toLowerCase().replace(/\s+/g, '-')}`} key={cat}>
+                <Link href={`/category/${slugify(cat)}`} key={cat}>
                   <Badge variant="secondary" className="hover:bg-primary/20 transition-colors">{cat}</Badge>
                 </Link>
               ))}
