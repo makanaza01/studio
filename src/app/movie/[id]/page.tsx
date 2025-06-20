@@ -1,4 +1,5 @@
-import { MOVIES, slugify } from '@/data/mock-data'; // Import slugify
+
+import { MOVIES, slugify } from '@/data/mock-data'; 
 import type { Movie } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -7,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import type { Metadata } from 'next';
 
 
 interface MovieDetailsPageProps {
@@ -41,8 +43,6 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
 
   const handleWatchNow = () => {
     if (movie.movieFileUrl) {
-      // In a real app, this would navigate to a player or initiate download/streaming.
-      // For prototype, we can log or alert.
       alert(`Simulating watch now for: ${movie.title}\nFile: ${movie.movieFileName}\nURL: ${movie.movieFileUrl}\n\nNote: Actual video playback from local file paths is restricted in browsers and not implemented in this prototype.`);
       console.log("Watch Now clicked for:", movie.title, "| File:", movie.movieFileName, "| URL:", movie.movieFileUrl);
     } else {
@@ -64,7 +64,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
         <div className="md:w-1/3 mb-6 md:mb-0">
           <div className="aspect-[2/3] relative rounded-lg overflow-hidden shadow-xl">
             <Image
-              src={movie.thumbnailUrl} // This can be a placeholder, URL, or data URI
+              src={movie.thumbnailUrl} 
               alt={movie.title}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
@@ -142,7 +142,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
   );
 }
 
-export async function generateMetadata({ params }: MovieDetailsPageProps) {
+export async function generateMetadata({ params }: MovieDetailsPageProps): Promise<Metadata> {
   const movie = MOVIES.find(m => m.id === params.id);
   if (!movie) {
     return { title: 'Movie Not Found - Roflix' };
@@ -150,5 +150,10 @@ export async function generateMetadata({ params }: MovieDetailsPageProps) {
   return {
     title: `${movie.title} - Roflix`,
     description: movie.description,
+    openGraph: {
+      title: `${movie.title} - Roflix`,
+      description: movie.description,
+      images: movie.thumbnailUrl ? [movie.thumbnailUrl] : [],
+    },
   };
 }

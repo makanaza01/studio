@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { MovieCard } from '@/components/MovieCard';
@@ -6,7 +7,7 @@ import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
 import { ArrowRight, Film } from 'lucide-react';
 
 export default function Home() {
-  const featuredMovies = MOVIES.filter(movie => movie.isFeatured).slice(0, 5); // Show up to 5 featured
+  const featuredMovies = MOVIES.filter(movie => movie.isFeatured).slice(0, 5); 
   const newReleases = MOVIES.filter(movie => movie.category.includes('New')).slice(0, 10);
   const topRated = MOVIES.filter(movie => movie.category.includes('Top Rated')).slice(0, 10);
 
@@ -15,7 +16,7 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[60vh] md:h-[70vh] lg:h-[80vh] w-full flex items-center justify-center text-center">
         <Image
-          src="https://placehold.co/1920x1080.png" // Replace with a dynamic hero image if possible
+          src="https://placehold.co/1920x1080.png" 
           alt="Roflix Hero Banner"
           fill
           priority
@@ -30,9 +31,9 @@ export default function Home() {
             Discover thousands of movies and TV shows. Your next favorite binge awaits.
           </p>
           <div className="mt-8">
-            <Link href={`/category/${slugify(CATEGORIES[0])}`}>
+            <Link href={`/category/${slugify(CATEGORIES.find(c => c === "Action") || CATEGORIES[0])}`}>
               <Button size="lg" variant="default" className="text-lg px-8 py-6">
-                Browse {CATEGORIES[0]} <ArrowRight className="ml-2 h-5 w-5" />
+                Browse {CATEGORIES.find(c => c === "Action") || CATEGORIES[0]} <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
           </div>
@@ -44,7 +45,7 @@ export default function Home() {
         <section className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-6 md:mb-8">
             <h2 className="text-2xl md:text-3xl font-semibold text-foreground">Featured Content</h2>
-            <Link href="/category/top-rated">
+            <Link href={`/category/${slugify("Top Rated")}`}>
               <Button variant="link" className="text-primary hover:text-primary/80">
                 View All <ArrowRight className="ml-1 h-4 w-4" />
               </Button>

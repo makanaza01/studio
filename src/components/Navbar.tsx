@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -60,7 +61,7 @@ export function Navbar() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex md:ml-6 md:items-center md:space-x-1 lg:space-x-2">
-              {navLinks.slice(0, 7).map((link) => ( // Show first 7, rest in a "More" or scroll
+              {navLinks.slice(0, 7).map((link) => ( 
                 <Link
                   key={link.href}
                   href={link.href}
@@ -74,7 +75,7 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              {navLinks.length > 7 && ( // Simple scroll for more items on desktop for now
+              {navLinks.length > 7 && ( 
                 <div className="overflow-x-auto whitespace-nowrap scrollbar-hide max-w-xs">
                    {navLinks.slice(7).map((link) => (
                     <Link

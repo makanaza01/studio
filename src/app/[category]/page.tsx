@@ -16,7 +16,7 @@ interface CategoryPageProps {
 // This function tells Next.js which dynamic segments to pre-render
 export async function generateStaticParams() {
   return CATEGORIES.map((category) => ({
-    category: slugify(category),
+    category: slugify(category), // Ensure this key matches the folder name `[category]`
   }));
 }
 
@@ -26,7 +26,7 @@ function getCategoryDisplayName(slug: string): string {
   if (foundCategory) {
     return foundCategory;
   }
-  // Fallback to de-slugifying if not found (should ideally not happen with generateStaticParams)
+  // Fallback to de-slugifying if not found
   return slug.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 }
 
