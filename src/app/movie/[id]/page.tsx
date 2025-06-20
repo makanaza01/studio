@@ -16,7 +16,8 @@ interface MovieDetailsPageProps {
 }
 
 export async function generateStaticParams() {
-  return MOVIES.map((movie) => ({
+  // We filter out 'jeff-the-killer' because it has a dedicated page.
+  return MOVIES.filter(movie => movie.id !== 'jeff-the-killer').map((movie) => ({
     id: movie.id,
   }));
 }
@@ -39,16 +40,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
 
   const relatedMovies = MOVIES.filter(
     m => m.id !== movie.id && m.category.some(cat => movie.category.includes(cat))
-  ).slice(0, 5);
-
-  const handleWatchNow = () => {
-    if (movie.movieFileUrl) {
-      alert(`Simulating watch now for: ${movie.title}\nFile: ${movie.movieFileName}\nURL: ${movie.movieFileUrl}\n\nNote: Actual video playback is not implemented in this prototype.`);
-      console.log("Watch Now clicked for:", movie.title, "| File:", movie.movieFileName, "| URL:", movie.movieFileUrl);
-    } else {
-      alert("Video file not available for this title yet.");
-    }
-  };
+  ).slice(0, 6);
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -69,7 +61,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover"
-              data-ai-hint="movie poster detail"
+              data-ai-hint={movie.id === 'inside-out' ? "animated movie" : "movie poster detail"}
             />
           </div>
         </div>
@@ -112,12 +104,24 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             </div>
           </div>
 
-          {movie.movieFileName && movie.movieFileUrl ? (
-            <Button size="lg" className="w-full sm:w-auto" onClick={handleWatchNow}>
-              <PlayCircle className="w-6 h-6 mr-2" />
-              Watch Now
-            </Button>
-          ) : (
+          <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            {movie.videoId && (
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <Link href={`/watch/movie?v=${movie.videoId}`}>
+                  <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
+                </Link>
+              </Button>
+            )}
+            {movie.trailerId && (
+              <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
+                <Link href={`/watch/trailer?v=${movie.trailerId}`}>
+                  <Film className="mr-2 h-6 w-6" /> Watch Trailer
+                </Link>
+              </Button>
+            )}
+          </div>
+          
+          {!(movie.videoId || movie.trailerId || movie.movieFileUrl) && (
              <Alert variant="default" className="mt-4 bg-card">
               <Film className="h-5 w-5 text-primary" />
               <AlertTitle className="font-headline">Coming Soon!</AlertTitle>
@@ -126,9 +130,6 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
               </AlertDescription>
             </Alert>
           )}
-          {movie.movieFileName && (
-            <p className="text-xs text-muted-foreground mt-2">Filename (simulated): {movie.movieFileName}</p>
-          )}
 
         </div>
       </div>
@@ -136,7 +137,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
       {relatedMovies.length > 0 && (
         <div className="mt-12 md:mt-16">
           <h2 className="text-2xl md:text-3xl font-headline font-semibold text-primary mb-6 md:mb-8">Related Content</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
             {relatedMovies.map((relMovie) => (
               <MovieCard key={relMovie.id} movie={relMovie} />
             ))}

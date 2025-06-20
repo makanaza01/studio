@@ -11,4 +11,6 @@ export interface Movie {
   isFeatured?: boolean;
   movieFileName?: string; // Name of the uploaded movie file
   movieFileUrl?: string;  // Simulated URL for the movie file
+  videoId?: string; // YouTube video ID for the full movie
+  trailerId?: string; // YouTube video ID for the trailer
 }
