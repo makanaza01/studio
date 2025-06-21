@@ -3,30 +3,24 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { MovieCard } from '@/components/MovieCard';
-import { MOVIES } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { SearchX, Info, Loader2 } from 'lucide-react';
+import { useAdmin } from '@/components/admin/AdminProvider';
 
 function SearchResultsContent() {
+  const { movies } = useAdmin();
   const searchParams = useSearchParams();
   const query = searchParams.get('query');
   
   const [filteredMovies, setFilteredMovies] = useState<Movie[] | null>(null);
-  const [moviesVersion, setMoviesVersion] = useState(0);
-
-  useEffect(() => {
-    const handleMoviesUpdate = () => setMoviesVersion(v => v + 1);
-    window.addEventListener('roflixMoviesChanged', handleMoviesUpdate);
-    return () => window.removeEventListener('roflixMoviesChanged', handleMoviesUpdate);
-  }, []);
 
   useEffect(() => {
     // This effect runs when the query or the underlying movie data changes.
     if (query) {
       const normalizedQuery = query.toLowerCase();
-      const results = MOVIES.filter(movie =>
+      const results = movies.filter(movie =>
         movie.title.toLowerCase().includes(normalizedQuery) ||
         movie.description.toLowerCase().includes(normalizedQuery) ||
         movie.category.some(cat => cat.toLowerCase().includes(normalizedQuery))
@@ -35,7 +29,7 @@ function SearchResultsContent() {
     } else {
       setFilteredMovies([]);
     }
-  }, [query, moviesVersion]);
+  }, [query, movies]);
 
   // Render a loading state on the server and initial client render to avoid mismatch
   if (filteredMovies === null) {

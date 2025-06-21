@@ -12,13 +12,14 @@ import {
 } from "@/components/ui/select";
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
-import { MOVIES } from '@/data/mock-data';
 import type { Movie, Episode } from '@/types';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
 import { addContinueWatchingId, isMovieDownloaded, addDownloadedMovieId, removeDownloadedMovieId } from '@/lib/user-data';
+import { useAdmin } from '@/components/admin/AdminProvider';
 
 function WatchMovieContent() {
+  const { movies } = useAdmin();
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const movieId = searchParams.get('id');
@@ -27,7 +28,7 @@ function WatchMovieContent() {
   const [isDownloaded, setIsDownloaded] = useState(false);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
 
-  const movie = MOVIES.find(m => m.id === movieId);
+  const movie = movies.find(m => m.id === movieId);
   let episode: Episode | undefined;
 
   if (movie && movie.type === 'Show' && movie.episodes && episodeIndexStr !== null) {
@@ -44,14 +45,17 @@ function WatchMovieContent() {
       addContinueWatchingId(movie.id);
       setIsDownloaded(isMovieDownloaded(movie.id));
 
-      // Create a blob URL for uploaded movie files so they can be played
       if (movie.type === 'Movie' && movie.movieFile) {
-        objectUrl = URL.createObjectURL(movie.movieFile);
-        setVideoUrl(objectUrl);
+        try {
+          objectUrl = URL.createObjectURL(movie.movieFile);
+          setVideoUrl(objectUrl);
+        } catch (error) {
+          console.error("Error creating object URL, likely because the File object isn't available after serialization.", error);
+          setVideoUrl(null);
+        }
       }
     }
 
-    // Cleanup function to revoke the object URL on unmount to prevent memory leaks
     return () => {
       if (objectUrl) {
         URL.revokeObjectURL(objectUrl);
@@ -113,19 +117,16 @@ function WatchMovieContent() {
   const backLinkText = movie.type === 'Show' ? 'Back to Episodes' : 'Back to Home';
   const isDownloadable = !!movie;
 
-  // Determine video source
   let videoSource: { type: 'youtube'; id: string; embeddingAllowed: boolean } | { type: 'file'; url: string } | null = null;
   
-  if (episode) { // It's a show episode
+  if (episode) {
     if (episode.videoId) {
         videoSource = { type: 'youtube', id: episode.videoId, embeddingAllowed: episode.embeddingAllowed !== false };
     }
-  } else if (movie) { // It's a movie
-    if (videoUrl) { // Prioritize blob URL from an uploaded file
+  } else if (movie) {
+    if (videoUrl) {
         videoSource = { type: 'file', url: videoUrl };
-    } else if (movie.movieFileUrl) { // Fallback for hardcoded placeholder files
-      videoSource = { type: 'file', url: movie.movieFileUrl };
-    } else if (movie.videoId) { // Finally, use YouTube video ID
+    } else if (movie.videoId) {
       videoSource = { type: 'youtube', id: movie.videoId, embeddingAllowed: movie.embeddingAllowed !== false };
     }
   }
@@ -210,7 +211,6 @@ function WatchMovieContent() {
 
       {renderPlayer()}
 
-      {/* Controls Section */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 p-4 bg-card rounded-lg border border-border">
           <div className="flex items-center gap-3">
              <label htmlFor="quality-select" className="text-sm font-medium text-muted-foreground whitespace-nowrap">Video Quality:</label>

@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { MovieCard } from '@/components/MovieCard';
-import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
+import { CATEGORIES, slugify } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, SearchX } from 'lucide-react';
+import { useAdmin } from '@/components/admin/AdminProvider';
 
 interface CategoryPageProps {
   params: {
@@ -25,6 +26,7 @@ function getCategoryDisplayName(slug: string): string {
 }
 
 export default function CategoryPage({ params }: CategoryPageProps) {
+  const { movies } = useAdmin();
   const [filteredMovies, setFilteredMovies] = useState<Movie[]>([]);
   const categorySlug = params.category;
   const categoryDisplayName = getCategoryDisplayName(categorySlug);
@@ -35,30 +37,25 @@ export default function CategoryPage({ params }: CategoryPageProps) {
 
   useEffect(() => {
     const filterMovies = () => {
-      let movies: Movie[];
+      let results: Movie[];
 
       if (categoryDisplayName === "Top Rated") {
-        movies = MOVIES.filter(movie => movie.rating >= 6.8)
+        results = movies.filter(movie => movie.rating >= 6.8)
                               .sort((a, b) => b.rating - a.rating);
       } else if (categoryDisplayName === "Coming Soon") {
-        movies = MOVIES.filter(movie => movie.category.includes("Coming Soon"))
+        results = movies.filter(movie => movie.category.includes("Coming Soon"))
                               .sort((a, b) => a.year - b.year);
       } else {
-        movies = MOVIES.filter(movie => 
+        results = movies.filter(movie => 
           movie.category.some(cat => slugify(cat) === categorySlug)
         );
       }
-      setFilteredMovies(movies);
+      setFilteredMovies(results);
     };
 
     filterMovies();
 
-    // Listen for changes to the movie list and re-filter
-    window.addEventListener('roflixMoviesChanged', filterMovies);
-    return () => {
-      window.removeEventListener('roflixMoviesChanged', filterMovies);
-    };
-  }, [categorySlug, categoryDisplayName]);
+  }, [categorySlug, categoryDisplayName, movies]);
 
 
   return (

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { MOVIES, slugify, updateMovieById } from '@/data/mock-data';
+import { slugify } from '@/data/mock-data';
 import type { Movie, Episode } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,22 +19,21 @@ import { useToast } from '@/hooks/use-toast';
 export default function MovieDetailsPage() {
   const params = useParams();
   const movieId = Array.isArray(params.id) ? params.id[0] : params.id;
-  const { isGoldenAdmin, setMovieToEdit } = useAdmin();
+  const { movies, isGoldenAdmin, setMovieToEdit, updateMovie } = useAdmin();
   const { toast } = useToast();
 
-  // Use undefined for initial loading state to avoid hydration issues
   const [movie, setMovie] = useState<Movie | null | undefined>(undefined);
   const [relatedMovies, setRelatedMovies] = useState<Movie[]>([]);
 
   useEffect(() => {
     const findMovie = () => {
       if (!movieId) return;
-      const foundMovie = MOVIES.find(m => m.id === movieId);
+      const foundMovie = movies.find(m => m.id === movieId);
       setMovie(foundMovie || null);
 
       if (foundMovie) {
         document.title = `${foundMovie.title} - Roflix`;
-        const related = MOVIES.filter(
+        const related = movies.filter(
           m => m.id !== foundMovie.id && m.category.some(cat => foundMovie.category.includes(cat))
         ).slice(0, 6);
         setRelatedMovies(related);
@@ -44,25 +43,18 @@ export default function MovieDetailsPage() {
     };
 
     findMovie();
-
-    // Listen for changes to the movie list and re-run the logic
-    window.addEventListener('roflixMoviesChanged', findMovie);
-    return () => {
-      window.removeEventListener('roflixMoviesChanged', findMovie);
-    };
-  }, [movieId]);
+  }, [movieId, movies]);
 
   const handleToggleTrending = () => {
     if (!movie) return;
     const newFeaturedState = !movie.isFeatured;
-    updateMovieById(movie.id, { isFeatured: newFeaturedState });
+    updateMovie(movie.id, { isFeatured: newFeaturedState });
     toast({
       title: newFeaturedState ? "Added to Trending" : "Removed from Trending",
       description: `"${movie.title}" is ${newFeaturedState ? 'now' : 'no longer'} featured on the homepage.`,
     });
   };
 
-  // Loading State
   if (movie === undefined) {
     return (
       <div className="container mx-auto px-4 py-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
@@ -72,7 +64,6 @@ export default function MovieDetailsPage() {
     );
   }
 
-  // Not Found State
   if (!movie) {
     return (
       <div className="container mx-auto px-4 py-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
@@ -86,7 +77,6 @@ export default function MovieDetailsPage() {
     );
   }
 
-  // Found State - Render Movie Details
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6 flex justify-between items-center">
@@ -166,7 +156,7 @@ export default function MovieDetailsPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            {movie.type === 'Movie' && (movie.videoId || movie.movieFileUrl || movie.movieFile) && (
+            {movie.type === 'Movie' && (movie.videoId || movie.movieFile) && (
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href={`/watch/movie?id=${movie.id}`}>
                   <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
@@ -182,7 +172,7 @@ export default function MovieDetailsPage() {
             )}
           </div>
           
-          {!(movie.videoId || movie.trailerId || movie.movieFileUrl || movie.movieFile || (movie.episodes && movie.episodes.length > 0)) && (
+          {!(movie.videoId || movie.trailerId || movie.movieFile || (movie.episodes && movie.episodes.length > 0)) && (
              <Alert variant="default" className="mt-4 bg-card">
               <Film className="h-5 w-5 text-primary" />
               <AlertTitle className="font-headline">Coming Soon!</AlertTitle>

@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { MovieCard } from '@/components/MovieCard';
 import { getDownloadedMovieIds, removeDownloadedMovieId } from '@/lib/user-data';
-import { MOVIES } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -20,15 +19,17 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { useAdmin } from '@/components/admin/AdminProvider';
 
 export default function DownloadsPage() {
+  const { movies } = useAdmin();
   const [downloadedMovies, setDownloadedMovies] = useState<Movie[]>([]);
   const { toast } = useToast();
 
   const fetchDownloads = () => {
     const downloadedIds = getDownloadedMovieIds();
-    const movies = MOVIES.filter(movie => downloadedIds.includes(movie.id));
-    setDownloadedMovies(movies);
+    const downloaded = movies.filter(movie => downloadedIds.includes(movie.id));
+    setDownloadedMovies(downloaded);
   };
 
   useEffect(() => {
@@ -36,10 +37,14 @@ export default function DownloadsPage() {
     
     // Listen for changes to downloads from other parts of the app
     window.addEventListener('roflixDownloadsChanged', fetchDownloads);
+    // Also re-fetch if the main movie list changes (e.g., a downloaded movie is deleted)
+    window.addEventListener('roflixMoviesChanged', fetchDownloads);
+
     return () => {
       window.removeEventListener('roflixDownloadsChanged', fetchDownloads);
+      window.removeEventListener('roflixMoviesChanged', fetchDownloads);
     };
-  }, []);
+  }, [movies]);
 
   const handleRemove = (movieId: string, movieTitle: string) => {
     removeDownloadedMovieId(movieId);

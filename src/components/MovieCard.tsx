@@ -5,7 +5,6 @@ import { Star, Tv, Clapperboard, Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAdmin } from '@/components/admin/AdminProvider';
-import { deleteMovieById } from '@/data/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -25,14 +24,14 @@ interface MovieCardProps {
 }
 
 export function MovieCard({ movie }: MovieCardProps) {
-  const { isGoldenAdmin, setMovieToEdit } = useAdmin();
+  const { isGoldenAdmin, setMovieToEdit, deleteMovie } = useAdmin();
   const { toast } = useToast();
   const router = useRouter();
 
   const handleDelete = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    deleteMovieById(movie.id);
+    deleteMovie(movie.id);
     toast({
       title: "Movie Deleted",
       description: `"${movie.title}" has been removed from the library.`,
@@ -46,6 +45,8 @@ export function MovieCard({ movie }: MovieCardProps) {
   };
 
   const handleCardClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Prevent default navigation only if in admin mode to allow quick editing.
+    // Normal users will navigate directly.
     if (isGoldenAdmin) {
       e.preventDefault();
       router.push(`/movie/${movie.id}`);

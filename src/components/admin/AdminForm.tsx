@@ -17,16 +17,16 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CATEGORIES } from '@/data/mock-data';
-import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useState, type ChangeEvent, useEffect } from 'react';
 import Image from 'next/image';
 import type { Movie } from '@/types'; 
 
+// Zod schema for form validation. `movieFile` is optional and can be a File object or undefined.
 const adminFormSchema = z.object({
   title: z.string().min(2, { message: 'Title must be at least 2 characters.' }),
   description: z.string().min(10, { message: 'Description must be at least 10 characters.' }),
-  thumbnailUrl: z.string().min(1, { message: 'Thumbnail image data is required.' }),
+  thumbnailUrl: z.string().min(1, { message: 'Thumbnail image data or URL is required.' }),
   rating: z.coerce.number().min(0).max(10).default(0),
   year: z.coerce.number().min(1900).max(new Date().getFullYear() + 5).default(new Date().getFullYear()),
   duration: z.string().optional(),
@@ -44,7 +44,7 @@ const adminFormSchema = z.object({
 export type AdminFormValues = z.infer<typeof adminFormSchema>;
 
 interface AdminFormProps {
-  onFormSubmit: (data: any) => void; // Can be for adding or editing
+  onFormSubmit: (data: any) => void;
   initialData?: Movie | null;
 }
 
@@ -77,12 +77,12 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
 
   useEffect(() => {
     if (isEditing && initialData) {
-      // Filter out dynamic categories before resetting the form
       const editableCategories = initialData.category.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon");
       
       form.reset({
         ...initialData,
-        categories: editableCategories
+        categories: editableCategories,
+        // movieFile is not included here because it cannot be "re-set" from an existing object
       });
       setThumbnailPreview(initialData.thumbnailUrl);
       setMovieFileName(initialData.movieFileName || null);
@@ -120,27 +120,16 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
 
   function onSubmit(data: AdminFormValues) {
     if (isEditing) {
-      // If editing, just pass the updated data up
+      // For editing, we just pass the updated form values.
+      // The `movieFile` will be undefined unless a new file is selected.
+      // The provider will merge these updates with the existing movie data.
       onFormSubmit(data);
     } else {
-      // If adding, create a new movie object with a new ID
+      // For adding, create a new movie object with a new ID.
       const newMovie: Movie = {
+        ...data,
         id: Date.now().toString(), 
-        title: data.title,
-        description: data.description,
-        thumbnailUrl: data.thumbnailUrl,
-        rating: data.rating,
-        year: data.year,
-        duration: data.duration,
-        type: data.type,
-        category: data.categories,
-        isFeatured: data.isFeatured,
-        creator: data.creator,
-        videoId: data.videoId,
-        trailerId: data.trailerId,
-        movieFile: data.movieFile,
         movieFileName: data.movieFile?.name,
-        movieFileUrl: undefined, 
       };
       onFormSubmit(newMovie);
     }
@@ -240,7 +229,7 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
         <div className="space-y-4 rounded-md border p-4">
             <h3 className="font-medium text-lg">Or Upload Files</h3>
             <p className="text-sm text-muted-foreground">
-                Alternatively, upload files from your computer. Uploading a thumbnail will override the URL.
+                Alternatively, upload files from your computer. Uploading a thumbnail will override the URL. Uploading a movie file is disabled on edit.
             </p>
             <FormItem>
             <FormLabel>Upload Thumbnail</FormLabel>
@@ -429,5 +418,3 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
     </Form>
   );
 }
-
-    

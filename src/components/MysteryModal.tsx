@@ -15,7 +15,6 @@ import { AdminForm, type AdminFormValues } from '@/components/admin/AdminForm';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import type { Movie } from '@/types'; 
-import { MOVIES, updateMovieById } from '@/data/mock-data';
 import { useAdmin } from '@/components/admin/AdminProvider';
 
 interface MysteryModalProps {
@@ -30,7 +29,7 @@ const HERO_IMAGE_CODE = "030201";
 type UnlockStep = 'codeEntry' | 'addForm' | 'heroImageForm' | 'editForm';
 
 export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
-  const { isGoldenAdmin, login, movieToEdit, setMovieToEdit } = useAdmin();
+  const { isGoldenAdmin, login, movieToEdit, setMovieToEdit, addMovie, updateMovie } = useAdmin();
   const [code, setCode] = useState('');
   const [unlockStep, setUnlockStep] = useState<UnlockStep>('codeEntry');
   const [codeError, setCodeError] = useState('');
@@ -87,35 +86,27 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
   };
 
   const handleAddFormSubmit = (data: Movie) => {
-    MOVIES.unshift(data); 
+    addMovie(data);
     toast({
-      title: "Content Added (Locally)",
-      description: `${data.title} has been added for this session.`,
+      title: "Content Added",
+      description: `${data.title} has been added to the library.`,
     });
-    window.dispatchEvent(new Event('roflixMoviesChanged'));
     handleCloseAndReset(false);
   };
   
   const handleEditFormSubmit = (data: AdminFormValues) => {
     if (!movieToEdit) return;
 
-    // The 'data' object has all the updated fields from the form.
-    // We only need to preserve the file-related fields from the original movie object,
-    // as the form doesn't allow editing them.
     const updates: Partial<Movie> = {
         ...data,
-        movieFile: movieToEdit.movieFile,
-        movieFileName: movieToEdit.movieFileName,
-        movieFileUrl: movieToEdit.movieFileUrl,
     };
     
-    updateMovieById(movieToEdit.id, updates);
+    updateMovie(movieToEdit.id, updates);
 
     toast({
         title: "Content Updated",
         description: `${data.title} has been successfully updated.`,
     });
-    window.dispatchEvent(new Event('roflixMoviesChanged'));
     handleCloseAndReset(false);
   };
 

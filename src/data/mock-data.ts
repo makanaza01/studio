@@ -18,8 +18,8 @@ export const slugify = (text: string): string => {
     .replace(/--+/g, '-');       // Replace multiple hyphens with a single hyphen
 };
 
-// Changed from const to let to allow direct mutation for prototype purposes
-export let MOVIES: Movie[] = [
+// This is now the initial seed data. The app will use localStorage as the primary source of truth.
+export const INITIAL_MOVIES: Movie[] = [
   {
     id: 'the-caller-part-1',
     title: 'The Caller - Part 1',
@@ -60,7 +60,7 @@ export let MOVIES: Movie[] = [
     duration: '26m',
     type: 'Movie',
     isFeatured: false,
-    videoId: '_kDrZlN2tLo',
+    videoId: '_kDrZlN2xcI',
     trailerId: '-sWc9Y__Mkc',
     creator: 'Roblox-horror-films'
   },
@@ -428,27 +428,3 @@ export let MOVIES: Movie[] = [
     creator: 'Roblox Movie Maker',
   }
 ];
-
-// --- Data Mutation Functions ---
-
-export function updateMovieById(id: string, updates: Partial<Movie>) {
-  const movieIndex = MOVIES.findIndex(m => m.id === id);
-  if (movieIndex > -1) {
-    // Ensure categories are handled correctly, merging without duplicates
-    if (updates.category) {
-      updates.category = [...new Set([...MOVIES[movieIndex].category, ...updates.category])];
-    }
-    MOVIES[movieIndex] = { ...MOVIES[movieIndex], ...updates };
-    // Announce that the movie list has changed
-    window.dispatchEvent(new Event('roflixMoviesChanged'));
-  }
-}
-
-export function deleteMovieById(id: string) {
-  const initialLength = MOVIES.length;
-  MOVIES = MOVIES.filter(m => m.id !== id);
-  if (MOVIES.length < initialLength) {
-    // Announce that the movie list has changed
-    window.dispatchEvent(new Event('roflixMoviesChanged'));
-  }
-}

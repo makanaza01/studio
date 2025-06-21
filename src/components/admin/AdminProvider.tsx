@@ -2,8 +2,10 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type { Movie } from '@/types';
+import { INITIAL_MOVIES } from '@/data/mock-data';
 
 const GOLDEN_ADMIN_CODE = "010102";
+const MOVIES_STORAGE_KEY = 'roflixMovies';
 
 type AdminMode = 'none' | 'golden';
 
@@ -14,6 +16,10 @@ interface AdminContextType {
   isGoldenAdmin: boolean;
   movieToEdit: Movie | null;
   setMovieToEdit: (movie: Movie | null) => void;
+  movies: Movie[];
+  addMovie: (movie: Movie) => void;
+  updateMovie: (id: string, updates: Partial<Movie>) => void;
+  deleteMovie: (id: string) => void;
 }
 
 const AdminContext = createContext<AdminContextType | null>(null);
@@ -26,9 +32,34 @@ export function useAdmin() {
   return context;
 }
 
+// Helper to handle functions in localStorage serialization
+const replacer = (key: string, value: any) => {
+  if (typeof value === 'function') {
+    return value.toString();
+  }
+  return value;
+};
+
+const reviver = (key: string, value: any) => {
+  if (typeof value === 'string' && value.includes('function')) {
+    try {
+      return new Function(`return ${value}`)();
+    } catch (e) {
+      return value;
+    }
+  }
+  // We can't revive File objects from JSON, so we'll ignore them.
+  // The app's logic for creating blob URLs handles this.
+  if (key === 'movieFile') return undefined;
+  return value;
+};
+
+
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [adminMode, setAdminMode] = useState<AdminMode>('none');
   const [movieToEdit, setMovieToEdit] = useState<Movie | null>(null);
+  const [movies, setMovies] = useState<Movie[]>([]);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
     // Sync with localStorage on initial client-side load
@@ -36,6 +67,22 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     if (storedMode === 'golden') {
       setAdminMode('golden');
     }
+
+    try {
+      const storedMovies = localStorage.getItem(MOVIES_STORAGE_KEY);
+      if (storedMovies) {
+        setMovies(JSON.parse(storedMovies, reviver));
+      } else {
+        // If no movies in storage, initialize with default set
+        setMovies(INITIAL_MOVIES);
+        localStorage.setItem(MOVIES_STORAGE_KEY, JSON.stringify(INITIAL_MOVIES, replacer));
+      }
+    } catch (error) {
+      console.error("Failed to load movies from localStorage:", error);
+      // Fallback to initial movies if storage is corrupted
+      setMovies(INITIAL_MOVIES);
+    }
+    setIsInitialized(true);
   }, []);
   
   useEffect(() => {
@@ -46,6 +93,20 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.remove('golden-admin');
     }
   }, [adminMode]);
+
+  useEffect(() => {
+    // Persist movie changes to localStorage whenever the `movies` state updates
+    // This effect runs only after the initial hydration to avoid overwriting stored data.
+    if (isInitialized) {
+      try {
+        localStorage.setItem(MOVIES_STORAGE_KEY, JSON.stringify(movies, replacer));
+        window.dispatchEvent(new Event('roflixMoviesChanged'));
+      } catch (error) {
+        console.error("Failed to save movies to localStorage:", error);
+      }
+    }
+  }, [movies, isInitialized]);
+
 
   const login = useCallback((code: string): boolean => {
     if (code === GOLDEN_ADMIN_CODE) {
@@ -61,6 +122,20 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     setAdminMode('none');
     setMovieToEdit(null); // Also clear any movie being edited
   }, []);
+
+  const addMovie = useCallback((movie: Movie) => {
+    setMovies(currentMovies => [movie, ...currentMovies]);
+  }, []);
+
+  const updateMovie = useCallback((id: string, updates: Partial<Movie>) => {
+    setMovies(currentMovies => 
+      currentMovies.map(m => m.id === id ? { ...m, ...updates } : m)
+    );
+  }, []);
+
+  const deleteMovie = useCallback((id: string) => {
+    setMovies(currentMovies => currentMovies.filter(m => m.id !== id));
+  }, []);
   
   const value = {
     adminMode,
@@ -69,6 +144,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     isGoldenAdmin: adminMode === 'golden',
     movieToEdit,
     setMovieToEdit,
+    movies,
+    addMovie,
+    updateMovie,
+    deleteMovie,
   };
 
   return (

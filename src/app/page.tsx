@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { MovieCard } from '@/components/MovieCard';
-import { MOVIES } from '@/data/mock-data';
 import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift, Tv, Trash2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
@@ -21,52 +20,43 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { useAdmin } from '@/components/admin/AdminProvider';
 
 export default function Home() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  // Default to the Final Destination trailer thumbnail, allowing localStorage to override it.
+  const { movies } = useAdmin();
   const [heroImageUrl, setHeroImageUrl] = useState('https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
   const [continueWatching, setContinueWatching] = useState<Movie[]>([]);
   const { toast } = useToast();
 
   useEffect(() => {
-    const handleMoviesUpdate = () => {
-      // Create a new array from MOVIES to force a re-render
-      setMovies([...MOVIES]);
-      // Also update the continue watching list as it depends on MOVIES
-      handleContinueWatchingUpdate();
-    };
-
     const handleContinueWatchingUpdate = () => {
         const ids = getContinueWatchingIds();
         const watchedMovies = ids
-            .map(id => MOVIES.find(movie => movie.id === id))
+            .map(id => movies.find(movie => movie.id === id))
             .filter((movie): movie is Movie => !!movie);
         setContinueWatching(watchedMovies);
     };
 
     const handleHeroImageUpdate = () => {
       const storedHeroImage = localStorage.getItem('roflixHeroImageUrl');
-      // Use the stored image if it exists, otherwise use the default.
       setHeroImageUrl(storedHeroImage || 'https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
     };
     
     // Initial data load
-    handleMoviesUpdate();
+    handleContinueWatchingUpdate();
     handleHeroImageUpdate();
 
     // Listen for events to update the UI
-    window.addEventListener('roflixMoviesChanged', handleMoviesUpdate);
+    // 'roflixMoviesChanged' is handled by the provider state change
     window.addEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
     window.addEventListener('roflixContinueWatchingChanged', handleContinueWatchingUpdate);
     
     // Cleanup listeners on component unmount
     return () => {
-      window.removeEventListener('roflixMoviesChanged', handleMoviesUpdate);
       window.removeEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
       window.removeEventListener('roflixContinueWatchingChanged', handleContinueWatchingUpdate);
     };
-  }, []);
+  }, [movies]); // Rerun when the global movie list changes
   
   const handleClearContinueWatching = () => {
     clearContinueWatching();
@@ -76,7 +66,6 @@ export default function Home() {
     });
   };
 
-  // Sort featured movies to ensure specific movies are on top
   const trendingMovies = movies
     .filter(movie => movie.isFeatured)
     .sort((a, b) => {
