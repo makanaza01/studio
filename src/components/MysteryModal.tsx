@@ -99,14 +99,14 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
   const handleEditFormSubmit = (data: AdminFormValues) => {
     if (!movieToEdit) return;
 
-    // We can't update the file reference, but we can update everything else
+    // The 'data' object has all the updated fields from the form.
+    // We only need to preserve the file-related fields from the original movie object,
+    // as the form doesn't allow editing them.
     const updates: Partial<Movie> = {
         ...data,
-        // The form gives us a string for thumbnailUrl, we keep it
-        // The form doesn't handle video files on edit, so we don't touch them
         movieFile: movieToEdit.movieFile,
+        movieFileName: movieToEdit.movieFileName,
         movieFileUrl: movieToEdit.movieFileUrl,
-        videoId: movieToEdit.videoId,
     };
     
     updateMovieById(movieToEdit.id, updates);
