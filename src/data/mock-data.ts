@@ -309,7 +309,7 @@ export let MOVIES: Movie[] = [
     duration: '1 Season',
     type: 'Show',
     isFeatured: false,
-    creator: 'Not-So-Average-Roblox-Stories',
+    creator: 'Red Panthers Majorette',
     episodes: [
       { title: 'Episode 1', videoId: 'p_LvqSjHnCw' },
       { title: 'Episode 2', videoId: 'DfT9UyJcuEQ' },
