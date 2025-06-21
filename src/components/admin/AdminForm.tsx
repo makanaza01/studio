@@ -176,99 +176,105 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
           )}
         />
         
-        {/* URL input for Thumbnail is more flexible for editing */}
-        <FormField
-          control={form.control}
-          name="thumbnailUrl"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Thumbnail URL</FormLabel>
-              <FormControl>
-                <Input placeholder="https://example.com/image.png" {...field} onChange={(e) => {
-                  field.onChange(e);
-                  setThumbnailPreview(e.target.value);
-                }}/>
-              </FormControl>
-              <FormDescription>Enter an image URL or upload one below.</FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormItem>
-          <FormLabel>Or Upload Thumbnail</FormLabel>
-          <FormControl>
-            <Input 
-              type="file" 
-              accept="image/*" 
-              onChange={handleThumbnailChange} 
-              className="file:text-sm file:font-medium file:text-primary-foreground"
+        <div className="space-y-4 rounded-md border p-4">
+            <h3 className="font-medium text-lg">Content by Link</h3>
+            <p className="text-sm text-muted-foreground">
+                The easiest way to add content. Paste a URL for the thumbnail and YouTube IDs for videos.
+            </p>
+            <FormField
+                control={form.control}
+                name="thumbnailUrl"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>Thumbnail URL</FormLabel>
+                    <FormControl>
+                        <Input placeholder="https://.../image.png" {...field} onChange={(e) => {
+                        field.onChange(e);
+                        setThumbnailPreview(e.target.value);
+                        }}/>
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
             />
-          </FormControl>
-          {thumbnailPreview && (
-            <div className="mt-2">
-              <Image 
-                src={thumbnailPreview} 
-                alt="Thumbnail preview" 
-                width={100} 
-                height={150} 
-                className="rounded-md object-cover border"
-                data-ai-hint="thumbnail preview"
-              />
-            </div>
-          )}
-        </FormItem>
+            {thumbnailPreview && (
+                <div className="mt-2">
+                <Image 
+                    src={thumbnailPreview} 
+                    alt="Thumbnail preview" 
+                    width={100} 
+                    height={150} 
+                    className="rounded-md object-cover border"
+                    data-ai-hint="thumbnail preview"
+                />
+                </div>
+            )}
+            <FormField
+                control={form.control}
+                name="videoId"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Main Video YouTube ID (Optional)</FormLabel>
+                    <FormControl>
+                    <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="trailerId"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>Trailer YouTube ID (Optional)</FormLabel>
+                    <FormControl>
+                    <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+        </div>
 
-        <div className="space-y-2 rounded-md border p-4">
-          <h3 className="font-medium">Video Sources</h3>
-          <p className="text-sm text-muted-foreground">Provide video IDs or upload a file. YouTube ID takes precedence.</p>
-          <FormField
-            control={form.control}
-            name="videoId"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Main Video YouTube ID (Optional)</FormLabel>
-                <FormControl>
-                  <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="trailerId"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Trailer YouTube ID (Optional)</FormLabel>
-                <FormControl>
-                  <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="movieFile"
-            render={() => (
-              <FormItem>
-                <FormLabel>Or Upload Movie File (optional)</FormLabel>
-                <FormControl>
-                  <Input 
-                    type="file" 
-                    accept="video/*,.mkv" 
-                    onChange={handleMovieFileChange}
-                    className="file:text-sm file:font-medium file:text-primary-foreground"
-                    disabled={isEditing}
-                  />
-                </FormControl>
-                <FormDescription>
-                  {isEditing ? `Cannot change file on edit. Current: ${movieFileName || "None"}` : (movieFileName ? `Selected: ${movieFileName}` : "No file selected.")}
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+        <div className="space-y-4 rounded-md border p-4">
+            <h3 className="font-medium text-lg">Or Upload Files</h3>
+            <p className="text-sm text-muted-foreground">
+                Alternatively, upload files from your computer. Uploading a thumbnail will override the URL.
+            </p>
+            <FormItem>
+            <FormLabel>Upload Thumbnail</FormLabel>
+            <FormControl>
+                <Input 
+                type="file" 
+                accept="image/*" 
+                onChange={handleThumbnailChange} 
+                className="file:text-sm file:font-medium file:text-primary-foreground"
+                />
+            </FormControl>
+            </FormItem>
+            <FormField
+                control={form.control}
+                name="movieFile"
+                render={() => (
+                <FormItem>
+                    <FormLabel>Upload Movie File</FormLabel>
+                    <FormControl>
+                    <Input 
+                        type="file" 
+                        accept="video/*,.mkv" 
+                        onChange={handleMovieFileChange}
+                        className="file:text-sm file:font-medium file:text-primary-foreground"
+                        disabled={isEditing}
+                    />
+                    </FormControl>
+                    <FormDescription>
+                    {isEditing ? `Cannot change file on edit. Current: ${movieFileName || "None"}` : (movieFileName ? `Selected: ${movieFileName}` : "No file selected.")}
+                    </FormDescription>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -423,3 +429,5 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
     </Form>
   );
 }
+
+    
