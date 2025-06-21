@@ -34,7 +34,7 @@ export default function MovieDetailsPage() {
       if (foundMovie) {
         document.title = `${foundMovie.title} - Roflix`;
         const related = movies.filter(
-          m => m.id !== foundMovie.id && m.category.some(cat => foundMovie.category.includes(cat))
+          m => m.id !== foundMovie.id && Array.isArray(m.category) && Array.isArray(foundMovie.category) && m.category.some(cat => foundMovie.category.includes(cat))
         ).slice(0, 6);
         setRelatedMovies(related);
       } else {
@@ -142,7 +142,7 @@ export default function MovieDetailsPage() {
               <Tag className="w-5 h-5 mr-2" /> Categories
             </h3>
             <div className="flex flex-wrap gap-2">
-              {movie.category.map(cat => (
+              {movie.category && movie.category.map(cat => (
                 <Link href={`/category/${slugify(cat)}`} key={cat} legacyBehavior={false}>
                   <Badge 
                     variant="secondary" 
