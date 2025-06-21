@@ -368,7 +368,7 @@ export let MOVIES: Movie[] = [
     year: 2024,
     duration: 'N/A',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     creator: 'Roblox Bloxburg Movie',
   }
 ];
