@@ -1,14 +1,16 @@
 
-import { MOVIES, slugify } from '@/data/mock-data'; 
+'use client';
+
+import { MOVIES, slugify } from '@/data/mock-data';
 import type { Movie, Episode } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User } from 'lucide-react';
+import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User, Loader2 } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import type { Metadata } from 'next';
+import { useState, useEffect } from 'react';
 
 interface MovieDetailsPageProps {
   params: {
@@ -16,16 +18,47 @@ interface MovieDetailsPageProps {
   };
 }
 
-export async function generateStaticParams() {
-  // We filter out 'jeff-the-killer' because it has a dedicated page.
-  return MOVIES.filter(movie => movie.id !== 'jeff-the-killer').map((movie) => ({
-    id: movie.id,
-  }));
-}
-
 export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
-  const movie = MOVIES.find(m => m.id === params.id);
+  // Use undefined for initial loading state to avoid hydration issues
+  const [movie, setMovie] = useState<Movie | null | undefined>(undefined);
+  const [relatedMovies, setRelatedMovies] = useState<Movie[]>([]);
 
+  useEffect(() => {
+    const findMovie = () => {
+      const foundMovie = MOVIES.find(m => m.id === params.id);
+      setMovie(foundMovie || null);
+
+      if (foundMovie) {
+        document.title = `${foundMovie.title} - Roflix`;
+        const related = MOVIES.filter(
+          m => m.id !== foundMovie.id && m.category.some(cat => foundMovie.category.includes(cat))
+        ).slice(0, 6);
+        setRelatedMovies(related);
+      } else {
+        document.title = 'Movie Not Found - Roflix';
+      }
+    };
+
+    findMovie();
+
+    // Listen for changes to the movie list and re-run the logic
+    window.addEventListener('roflixMoviesChanged', findMovie);
+    return () => {
+      window.removeEventListener('roflixMoviesChanged', findMovie);
+    };
+  }, [params.id]);
+
+  // Loading State
+  if (movie === undefined) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+        <Loader2 className="w-16 h-16 text-primary animate-spin" />
+        <h1 className="text-2xl font-headline font-bold text-primary mt-4">Loading Movie...</h1>
+      </div>
+    );
+  }
+
+  // Not Found State
   if (!movie) {
     return (
       <div className="container mx-auto px-4 py-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
@@ -39,10 +72,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
     );
   }
 
-  const relatedMovies = MOVIES.filter(
-    m => m.id !== movie.id && m.category.some(cat => movie.category.includes(cat))
-  ).slice(0, 6);
-
+  // Found State - Render Movie Details
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
       <div className="mb-6">
@@ -111,7 +141,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            {movie.type === 'Movie' && (movie.videoId || movie.movieFileUrl) && (
+            {movie.type === 'Movie' && (movie.videoId || movie.movieFileUrl || movie.movieFile) && (
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href={`/watch/movie?id=${movie.id}`}>
                   <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
@@ -127,7 +157,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             )}
           </div>
           
-          {!(movie.videoId || movie.trailerId || movie.movieFileUrl || (movie.episodes && movie.episodes.length > 0)) && (
+          {!(movie.videoId || movie.trailerId || movie.movieFileUrl || movie.movieFile || (movie.episodes && movie.episodes.length > 0)) && (
              <Alert variant="default" className="mt-4 bg-card">
               <Film className="h-5 w-5 text-primary" />
               <AlertTitle className="font-headline">Coming Soon!</AlertTitle>
@@ -176,20 +206,4 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
       )}
     </div>
   );
-}
-
-export async function generateMetadata({ params }: MovieDetailsPageProps): Promise<Metadata> {
-  const movie = MOVIES.find(m => m.id === params.id);
-  if (!movie) {
-    return { title: 'Movie Not Found - Roflix' };
-  }
-  return {
-    title: `${movie.title} - Roflix`,
-    description: movie.description,
-    openGraph: {
-      title: `${movie.title} - Roflix`,
-      description: movie.description,
-      images: movie.thumbnailUrl ? [{ url: movie.thumbnailUrl, width: 400, height: 600, alt: movie.title }] : [],
-    },
-  };
 }
