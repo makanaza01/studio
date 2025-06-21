@@ -256,7 +256,8 @@ export let MOVIES: Movie[] = [
     duration: '6m',
     type: 'Movie',
     isFeatured: false,
-    videoId: 's8xwvGdg_iU'
+    videoId: 's8xwvGdg_iU',
+    creator: 'Gustav_production',
   },
   {
     id: 'chucktina-2',
@@ -269,7 +270,8 @@ export let MOVIES: Movie[] = [
     duration: '9m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'agXOH_aLAjI'
+    videoId: 'agXOH_aLAjI',
+    creator: 'Gustav_production',
   },
   {
     id: 'a-red-christmas',
@@ -282,7 +284,8 @@ export let MOVIES: Movie[] = [
     duration: '12m',
     type: 'Movie',
     isFeatured: false,
-    videoId: 'AURbuC9SFXQ'
+    videoId: 'AURbuC9SFXQ',
+    creator: 'Gustav_production',
   },
   {
     id: 'a-red-christmas-2',
@@ -296,7 +299,8 @@ export let MOVIES: Movie[] = [
     type: 'Movie',
     isFeatured: false,
     videoId: 'qVfNs80aXGU',
-    trailerId: '5_2TOSiz3yc'
+    trailerId: '5_2TOSiz3yc',
+    creator: 'Gustav_production',
   },
   {
     id: 'bad-bitches',
