@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, DownloadCloud, MonitorSmartphone, AlertTriangle, CheckCircle } from 'lucide-react';
+import { ChevronLeft, DownloadCloud, MonitorSmartphone, AlertTriangle, CheckCircle, Youtube } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -27,11 +27,13 @@ function WatchMovieContent() {
 
   let movie: Movie | undefined;
   let episode: Episode | undefined;
+  let embeddingIsAllowed = true;
 
   // Find the movie or the episode matching the videoId
   for (const m of MOVIES) {
     if (m.videoId === videoId) {
       movie = m;
+      embeddingIsAllowed = m.embeddingAllowed !== false;
       break;
     }
     if (m.type === 'Show' && m.episodes) {
@@ -39,6 +41,7 @@ function WatchMovieContent() {
       if (ep) {
         movie = m;
         episode = ep;
+        embeddingIsAllowed = ep.embeddingAllowed !== false;
         break;
       }
     }
@@ -121,16 +124,35 @@ function WatchMovieContent() {
         {movieTitle}
       </h1>
 
-      <div className="aspect-video w-full rounded-lg overflow-hidden shadow-xl mb-6">
-        <iframe
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
-          title="YouTube video player"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          className="w-full h-full"
-        ></iframe>
-      </div>
+      {embeddingIsAllowed ? (
+        <div className="aspect-video w-full rounded-lg overflow-hidden shadow-xl mb-6">
+          <iframe
+            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
+            title="YouTube video player"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="w-full h-full"
+          ></iframe>
+        </div>
+      ) : (
+        <Alert variant="default" className="bg-card mb-6 flex flex-col items-start gap-4">
+            <div className="flex items-start gap-3">
+                <AlertTriangle className="h-5 w-5 text-primary mt-1" />
+                <div>
+                    <AlertTitle className="font-headline">Embedding Disabled by Creator</AlertTitle>
+                    <AlertDescription>
+                        The owner of this video doesn't allow it to be played on other websites. You can watch it directly on YouTube instead.
+                    </AlertDescription>
+                </div>
+            </div>
+            <Button asChild className="ml-8">
+                <Link href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer">
+                    Watch on YouTube <Youtube className="ml-2 h-5 w-5" />
+                </Link>
+            </Button>
+        </Alert>
+      )}
 
       {/* Controls Section */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 p-4 bg-card rounded-lg border border-border">

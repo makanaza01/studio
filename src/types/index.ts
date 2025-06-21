@@ -2,6 +2,7 @@
 export interface Episode {
   title: string;
   videoId: string;
+  embeddingAllowed?: boolean;
 }
 
 export interface Movie {
@@ -21,4 +22,5 @@ export interface Movie {
   trailerId?: string; // YouTube video ID for the trailer
   episodes?: Episode[];
   creator?: string;
+  embeddingAllowed?: boolean;
 }
