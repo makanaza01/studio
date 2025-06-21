@@ -11,21 +11,20 @@ import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCirc
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useState, useEffect } from 'react';
+import { useParams } from 'next/navigation';
 
-interface MovieDetailsPageProps {
-  params: {
-    id: string;
-  };
-}
+export default function MovieDetailsPage() {
+  const params = useParams();
+  const movieId = Array.isArray(params.id) ? params.id[0] : params.id;
 
-export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
   // Use undefined for initial loading state to avoid hydration issues
   const [movie, setMovie] = useState<Movie | null | undefined>(undefined);
   const [relatedMovies, setRelatedMovies] = useState<Movie[]>([]);
 
   useEffect(() => {
     const findMovie = () => {
-      const foundMovie = MOVIES.find(m => m.id === params.id);
+      if (!movieId) return;
+      const foundMovie = MOVIES.find(m => m.id === movieId);
       setMovie(foundMovie || null);
 
       if (foundMovie) {
@@ -46,7 +45,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
     return () => {
       window.removeEventListener('roflixMoviesChanged', findMovie);
     };
-  }, [params.id]);
+  }, [movieId]);
 
   // Loading State
   if (movie === undefined) {
