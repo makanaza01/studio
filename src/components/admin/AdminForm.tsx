@@ -186,7 +186,7 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
                     </FormItem>
                 )}
             />
-            {thumbnailPreview && (
+            {thumbnailPreview && (thumbnailPreview.startsWith('https://') || thumbnailPreview.startsWith('http://') || thumbnailPreview.startsWith('data:image')) && (
                 <div className="mt-2">
                 <Image 
                     src={thumbnailPreview} 
