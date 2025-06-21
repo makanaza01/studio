@@ -21,6 +21,20 @@ export const slugify = (text: string): string => {
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
+    id: 'wicked',
+    title: 'Wicked',
+    description: 'Elphaba, a young woman, misunderstood because of her emerald-green skin, and her unlikely but profound friendship with Glinda, a popular blonde.',
+    thumbnailUrl: 'https://img.youtube.com/vi/fODXkoS33y8/maxresdefault.jpg',
+    rating: 0,
+    category: ['Fairy Tales', 'Coming Soon', 'Adventure', 'Drama'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: true,
+    trailerId: 'fODXkoS33y8',
+    creator: 'Universal Pictures',
+  },
+  {
     id: 'final-destination',
     title: 'Final Destination',
     description: 'You can\'t cheat death. Witness the chilling design of fate in this ultimate horror experience.',
