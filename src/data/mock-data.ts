@@ -299,6 +299,20 @@ export let MOVIES: Movie[] = [
     trailerId: '5_2TOSiz3yc'
   },
   {
+    id: 'bad-bitches',
+    title: 'Bad B*tches',
+    description: 'Rivalries ignite and friendships are tested in this gripping high school drama where lines are crossed and secrets are revealed.',
+    thumbnailUrl: 'https://img.youtube.com/vi/p_LvqSjHnCw/sddefault.jpg',
+    rating: 7.8,
+    category: ['Drama', 'High School'],
+    year: 2023,
+    duration: '18m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'p_LvqSjHnCw',
+    creator: 'Not-So-Average-Roblox-Stories',
+  },
+  {
     id: 'smile',
     title: 'Smile',
     description: "After witnessing a bizarre, traumatic incident involving a patient, Dr. Rose Cotter starts experiencing frightening occurrences that she can't explain.",
