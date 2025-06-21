@@ -147,8 +147,6 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'TLIdWuk_qec',
     trailerId: 'cqogF_7vtnk',
-    movieFileUrl: 'placeholder.mp4',
-    movieFileName: 'jeff_the_killer_2024.mp4',
     creator: 'Roblox movie maker',
   },
   {
