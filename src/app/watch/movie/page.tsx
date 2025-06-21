@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, DownloadCloud, MonitorSmartphone, AlertTriangle, CheckCircle, Youtube } from 'lucide-react';
+import { ChevronLeft, DownloadCloud, MonitorSmartphone, AlertTriangle, CheckCircle, Youtube, Film } from 'lucide-react';
 import {
   Select,
   SelectContent,
@@ -21,30 +21,19 @@ import { addContinueWatchingId, isMovieDownloaded, addDownloadedMovieId, removeD
 function WatchMovieContent() {
   const searchParams = useSearchParams();
   const { toast } = useToast();
-  const videoId = searchParams.get('v') || '_kDrZlN2tLo';
-  
+  const movieId = searchParams.get('id');
+  const episodeIndexStr = searchParams.get('ep');
+
   const [isDownloaded, setIsDownloaded] = useState(false);
 
-  let movie: Movie | undefined;
+  const movie = MOVIES.find(m => m.id === movieId);
   let episode: Episode | undefined;
-  let embeddingIsAllowed = true;
 
-  // Find the movie or the episode matching the videoId
-  for (const m of MOVIES) {
-    if (m.videoId === videoId) {
-      movie = m;
-      embeddingIsAllowed = m.embeddingAllowed !== false;
-      break;
-    }
-    if (m.type === 'Show' && m.episodes) {
-      const ep = m.episodes.find(e => e.videoId === videoId);
-      if (ep) {
-        movie = m;
-        episode = ep;
-        embeddingIsAllowed = ep.embeddingAllowed !== false;
-        break;
+  if (movie && movie.type === 'Show' && movie.episodes && episodeIndexStr !== null) {
+      const epIdx = parseInt(episodeIndexStr, 10);
+      if (!isNaN(epIdx) && epIdx >= 0 && epIdx < movie.episodes.length) {
+          episode = movie.episodes[epIdx];
       }
-    }
   }
 
   useEffect(() => {
@@ -83,20 +72,15 @@ function WatchMovieContent() {
         description: `Video quality set to ${quality}. (This is a simulation)`,
     });
   };
-
-  const movieTitle = movie ? (episode ? `${movie.title}: ${episode.title}` : movie.title) : "Now Playing";
-  const backLink = movie ? (movie.type === 'Show' ? `/movie/${movie.id}`: '/') : '/';
-  const backLinkText = movie ? (movie.type === 'Show' ? 'Back to Episodes' : 'Back to Home') : 'Back to Home';
-
-  // Handle cases where the videoId doesn't match any movie
-  if (!videoId || !movie) {
+  
+  if (!movie) {
     return (
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex flex-col items-center justify-center min-h-[60vh]">
         <Alert variant="destructive" className="max-w-md">
             <AlertTriangle className="h-4 w-4" />
-            <AlertTitle>Video Not Found</AlertTitle>
+            <AlertTitle>Content Not Found</AlertTitle>
             <AlertDescription>
-            The video you're looking for doesn't exist or has been moved.
+            The movie or show you're looking for doesn't exist or has been moved.
             </AlertDescription>
         </Alert>
          <Button asChild variant="outline" className="mt-6">
@@ -108,7 +92,89 @@ function WatchMovieContent() {
     );
   }
 
+  const movieTitle = episode ? `${movie.title}: ${episode.title}` : movie.title;
+  const backLink = movie.type === 'Show' ? `/movie/${movie.id}` : '/';
+  const backLinkText = movie.type === 'Show' ? 'Back to Episodes' : 'Back to Home';
   const isDownloadable = !!movie;
+
+  // Determine video source
+  let videoSource: { type: 'youtube'; id: string; embeddingAllowed: boolean } | { type: 'file'; url: string } | null = null;
+  
+  if (episode) { // It's a show episode
+    if (episode.videoId) {
+        videoSource = { type: 'youtube', id: episode.videoId, embeddingAllowed: episode.embeddingAllowed !== false };
+    }
+  } else { // It's a movie
+    if (movie.movieFileUrl) {
+      videoSource = { type: 'file', url: movie.movieFileUrl };
+    } else if (movie.videoId) {
+      videoSource = { type: 'youtube', id: movie.videoId, embeddingAllowed: movie.embeddingAllowed !== false };
+    }
+  }
+
+  const renderPlayer = () => {
+    if (!videoSource) {
+      return (
+        <Alert variant="default" className="bg-card mb-6">
+            <Film className="h-5 w-5 text-primary" />
+            <AlertTitle className="font-headline">Video Not Available</AlertTitle>
+            <AlertDescription>
+              The video for this title is not yet available. Check back later!
+            </AlertDescription>
+        </Alert>
+      );
+    }
+
+    if (videoSource.type === 'file') {
+      return (
+        <div className="aspect-video w-full rounded-lg overflow-hidden shadow-xl mb-6 bg-black">
+          <video
+            src={videoSource.url}
+            controls
+            autoPlay
+            className="w-full h-full"
+          ></video>
+        </div>
+      );
+    }
+    
+    if (videoSource.type === 'youtube') {
+      if (videoSource.embeddingAllowed) {
+        return (
+          <div className="aspect-video w-full rounded-lg overflow-hidden shadow-xl mb-6">
+            <iframe
+              src={`https://www.youtube.com/embed/${videoSource.id}?autoplay=1&rel=0`}
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="w-full h-full"
+            ></iframe>
+          </div>
+        );
+      } else {
+         return (
+           <Alert variant="default" className="bg-card mb-6 flex flex-col items-start gap-4">
+               <div className="flex items-start gap-3">
+                   <AlertTriangle className="h-5 w-5 text-primary mt-1" />
+                   <div>
+                       <AlertTitle className="font-headline">Embedding Disabled by Creator</AlertTitle>
+                       <AlertDescription>
+                           The owner of this video doesn't allow it to be played on other websites. You can watch it directly on YouTube instead.
+                       </AlertDescription>
+                   </div>
+               </div>
+               <Button asChild className="ml-8">
+                   <Link href={`https://www.youtube.com/watch?v=${videoSource.id}`} target="_blank" rel="noopener noreferrer">
+                       Watch on YouTube <Youtube className="ml-2 h-5 w-5" />
+                   </Link>
+               </Button>
+           </Alert>
+         );
+      }
+    }
+    return null;
+  };
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -124,35 +190,7 @@ function WatchMovieContent() {
         {movieTitle}
       </h1>
 
-      {embeddingIsAllowed ? (
-        <div className="aspect-video w-full rounded-lg overflow-hidden shadow-xl mb-6">
-          <iframe
-            src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
-            title="YouTube video player"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="w-full h-full"
-          ></iframe>
-        </div>
-      ) : (
-        <Alert variant="default" className="bg-card mb-6 flex flex-col items-start gap-4">
-            <div className="flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-primary mt-1" />
-                <div>
-                    <AlertTitle className="font-headline">Embedding Disabled by Creator</AlertTitle>
-                    <AlertDescription>
-                        The owner of this video doesn't allow it to be played on other websites. You can watch it directly on YouTube instead.
-                    </AlertDescription>
-                </div>
-            </div>
-            <Button asChild className="ml-8">
-                <Link href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer">
-                    Watch on YouTube <Youtube className="ml-2 h-5 w-5" />
-                </Link>
-            </Button>
-        </Alert>
-      )}
+      {renderPlayer()}
 
       {/* Controls Section */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 p-4 bg-card rounded-lg border border-border">

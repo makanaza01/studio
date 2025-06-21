@@ -14,7 +14,6 @@ export default function JeffTheKillerPage() {
     title: 'Jeff the Killer',
     description: 'A tormented soul, a horrifying transformation. Witness the chilling origin of a legend.',
     thumbnailUrl: 'https://media.discordapp.net/attachments/1221280897446318222/1368224555302260838/IMG_20250503_102314.jpg?ex=6856b9ea&is=6855686a&hm=f2db0bae31f109f8ca72cd7b5becc868dccea4435465eb8d6acd78ed1df7e503&=&format=webp&width=262&height=394',
-    movieVideoId: 'TLIdWuk_qec',
     trailerVideoId: 'cqogF_7vtnk',
     creator: 'Roblox movie maker',
   };
@@ -57,7 +56,7 @@ export default function JeffTheKillerPage() {
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
             <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link href={`/watch/movie?v=${movieData.movieVideoId}`}>
+              <Link href={`/watch/movie?id=jeff-the-killer`}>
                 <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
               </Link>
             </Button>

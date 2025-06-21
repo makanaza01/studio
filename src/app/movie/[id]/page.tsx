@@ -111,9 +111,9 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            {movie.type === 'Movie' && movie.videoId && (
+            {movie.type === 'Movie' && (movie.videoId || movie.movieFileUrl) && (
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link href={`/watch/movie?v=${movie.videoId}`}>
+                <Link href={`/watch/movie?id=${movie.id}`}>
                   <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
                 </Link>
               </Button>
@@ -149,7 +149,7 @@ export default function MovieDetailsPage({ params }: MovieDetailsPageProps) {
             <div className="space-y-3 max-h-[60vh] overflow-y-auto pr-2 bg-card p-4 rounded-lg border border-border">
                 {movie.episodes.map((episode: Episode, index: number) => (
                     <Link 
-                        href={`/watch/movie?v=${episode.videoId}`} 
+                        href={`/watch/movie?id=${movie.id}&ep=${index}`} 
                         key={index} 
                         className="flex items-center justify-between p-3 rounded-md bg-background hover:bg-secondary/20 transition-colors group"
                     >

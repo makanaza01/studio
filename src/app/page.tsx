@@ -82,9 +82,9 @@ export default function Home() {
               {heroMovie.description}
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
-              {heroMovie.videoId && (
+              {(heroMovie.videoId || heroMovie.movieFileUrl) && (
                 <Button asChild size="lg">
-                  <Link href={`/watch/movie?v=${heroMovie.videoId}`}>
+                  <Link href={`/watch/movie?id=${heroMovie.id}`}>
                     <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
                   </Link>
                 </Button>
