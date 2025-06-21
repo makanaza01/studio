@@ -66,6 +66,8 @@ export function MysteryModal({ isOpen, onOpenChange }: MysteryModalProps) {
       title: "Content Added (Locally)",
       description: `${data.title} has been added for this session.`,
     });
+    // Dispatch a custom event that other components can listen to
+    window.dispatchEvent(new Event('roflixMoviesChanged'));
     router.refresh(); // Refresh the current route to reflect changes
     handleCloseAndReset();
   };

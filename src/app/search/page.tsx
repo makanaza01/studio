@@ -14,10 +14,16 @@ function SearchResultsContent() {
   const query = searchParams.get('query');
   
   const [filteredMovies, setFilteredMovies] = useState<Movie[] | null>(null);
+  const [moviesVersion, setMoviesVersion] = useState(0);
 
   useEffect(() => {
-    // By waiting until the component has mounted on the client, we ensure our
-    // MOVIES array is the most up-to-date version before filtering.
+    const handleMoviesUpdate = () => setMoviesVersion(v => v + 1);
+    window.addEventListener('roflixMoviesChanged', handleMoviesUpdate);
+    return () => window.removeEventListener('roflixMoviesChanged', handleMoviesUpdate);
+  }, []);
+
+  useEffect(() => {
+    // This effect runs when the query or the underlying movie data changes.
     if (query) {
       const normalizedQuery = query.toLowerCase();
       const results = MOVIES.filter(movie =>
@@ -27,9 +33,9 @@ function SearchResultsContent() {
       );
       setFilteredMovies(results);
     } else {
-      setFilteredMovies([]); // Set to empty array if no query
+      setFilteredMovies([]);
     }
-  }, [query]);
+  }, [query, moviesVersion]);
 
   // Render a loading state on the server and initial client render to avoid mismatch
   if (filteredMovies === null) {

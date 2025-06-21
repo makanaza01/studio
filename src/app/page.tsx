@@ -17,10 +17,12 @@ export default function Home() {
   const [continueWatching, setContinueWatching] = useState<Movie[]>([]);
 
   useEffect(() => {
-    // We set the movies in a useEffect to ensure the client-side state
-    // is the single source of truth, preventing hydration errors when
-    // new movies are added dynamically.
-    setMovies(MOVIES);
+    const handleMoviesUpdate = () => {
+      // Create a new array from MOVIES to force a re-render
+      setMovies([...MOVIES]);
+      // Also update the continue watching list as it depends on MOVIES
+      handleContinueWatchingUpdate();
+    };
 
     const handleContinueWatchingUpdate = () => {
         const ids = getContinueWatchingIds();
@@ -36,13 +38,18 @@ export default function Home() {
       setHeroImageUrl(storedHeroImage || 'https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
     };
     
-    handleContinueWatchingUpdate();
+    // Initial data load
+    handleMoviesUpdate();
     handleHeroImageUpdate();
 
+    // Listen for events to update the UI
+    window.addEventListener('roflixMoviesChanged', handleMoviesUpdate);
     window.addEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
     window.addEventListener('roflixContinueWatchingChanged', handleContinueWatchingUpdate);
     
+    // Cleanup listeners on component unmount
     return () => {
+      window.removeEventListener('roflixMoviesChanged', handleMoviesUpdate);
       window.removeEventListener('roflixHeroImageChanged', handleHeroImageUpdate);
       window.removeEventListener('roflixContinueWatchingChanged', handleContinueWatchingUpdate);
     };

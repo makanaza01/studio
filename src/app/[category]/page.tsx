@@ -1,22 +1,17 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES, CATEGORIES, slugify } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, SearchX } from 'lucide-react';
-import type { Metadata } from 'next';
 
 interface CategoryPageProps {
   params: {
     category: string; // This will be the slugified category name
   };
-}
-
-// This function tells Next.js which dynamic routes to pre-render at build time.
-export async function generateStaticParams() {
-  return CATEGORIES.map((categoryName) => ({
-    category: slugify(categoryName),
-  }));
 }
 
 // Helper function to get the display name of a category from its slug
@@ -30,22 +25,41 @@ function getCategoryDisplayName(slug: string): string {
 }
 
 export default function CategoryPage({ params }: CategoryPageProps) {
+  const [filteredMovies, setFilteredMovies] = useState<Movie[]>([]);
   const categorySlug = params.category;
   const categoryDisplayName = getCategoryDisplayName(categorySlug);
 
-  let filteredMovies: Movie[];
+  useEffect(() => {
+    document.title = `${categoryDisplayName} - Roflix`;
+  }, [categoryDisplayName]);
 
-  if (categoryDisplayName === "Top Rated") {
-    filteredMovies = MOVIES.filter(movie => movie.rating >= 6.8)
-                           .sort((a, b) => b.rating - a.rating);
-  } else if (categoryDisplayName === "Coming Soon") {
-    filteredMovies = MOVIES.filter(movie => movie.category.includes("Coming Soon"))
-                           .sort((a, b) => a.year - b.year); // Or by release date if available
-  } else {
-    filteredMovies = MOVIES.filter(movie => 
-      movie.category.some(cat => slugify(cat) === categorySlug)
-    );
-  }
+  useEffect(() => {
+    const filterMovies = () => {
+      let movies: Movie[];
+
+      if (categoryDisplayName === "Top Rated") {
+        movies = MOVIES.filter(movie => movie.rating >= 6.8)
+                              .sort((a, b) => b.rating - a.rating);
+      } else if (categoryDisplayName === "Coming Soon") {
+        movies = MOVIES.filter(movie => movie.category.includes("Coming Soon"))
+                              .sort((a, b) => a.year - b.year);
+      } else {
+        movies = MOVIES.filter(movie => 
+          movie.category.some(cat => slugify(cat) === categorySlug)
+        );
+      }
+      setFilteredMovies(movies);
+    };
+
+    filterMovies();
+
+    // Listen for changes to the movie list and re-filter
+    window.addEventListener('roflixMoviesChanged', filterMovies);
+    return () => {
+      window.removeEventListener('roflixMoviesChanged', filterMovies);
+    };
+  }, [categorySlug, categoryDisplayName]);
+
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -80,12 +94,4 @@ export default function CategoryPage({ params }: CategoryPageProps) {
       )}
     </div>
   );
-}
-
-export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-  const categoryDisplayName = getCategoryDisplayName(params.category);
-  return {
-    title: `${categoryDisplayName} - Roflix`,
-    description: `Browse ${categoryDisplayName} movies and TV shows on Roflix.`,
-  };
 }
