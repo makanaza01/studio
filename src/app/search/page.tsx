@@ -23,7 +23,7 @@ function SearchResultsContent() {
       const results = movies.filter(movie =>
         movie.title.toLowerCase().includes(normalizedQuery) ||
         movie.description.toLowerCase().includes(normalizedQuery) ||
-        movie.category.some(cat => cat.toLowerCase().includes(normalizedQuery))
+        (Array.isArray(movie.category) && movie.category.some(cat => cat.toLowerCase().includes(normalizedQuery)))
       );
       setFilteredMovies(results);
     } else {

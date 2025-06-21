@@ -77,8 +77,8 @@ export default function Home() {
     });
 
   const shows = movies.filter(movie => movie.type === 'Show');
-  const sciFiMovies = movies.filter(movie => movie.category.includes('Sci-Fi'));
-  const holidayMovies = movies.filter(movie => movie.category.includes('Holidays'));
+  const sciFiMovies = movies.filter(movie => Array.isArray(movie.category) && movie.category.includes('Sci-Fi'));
+  const holidayMovies = movies.filter(movie => Array.isArray(movie.category) && movie.category.includes('Holidays'));
   const heroMovie = movies.find(m => m.id === 'final-destination');
 
   return (
@@ -101,7 +101,7 @@ export default function Home() {
               {heroMovie.description}
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
-              {(heroMovie.videoId || heroMovie.movieFileUrl) && (
+              {(heroMovie.videoId || (heroMovie as any).movieFileUrl) && (
                 <Button asChild size="lg">
                   <Link href={`/watch/movie?id=${heroMovie.id}`}>
                     <PlayCircle className="mr-2 h-6 w-6" /> Watch Movie
