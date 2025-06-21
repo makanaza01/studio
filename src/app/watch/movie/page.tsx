@@ -25,6 +25,7 @@ function WatchMovieContent() {
   const episodeIndexStr = searchParams.get('ep');
 
   const [isDownloaded, setIsDownloaded] = useState(false);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
 
   const movie = MOVIES.find(m => m.id === movieId);
   let episode: Episode | undefined;
@@ -37,10 +38,25 @@ function WatchMovieContent() {
   }
 
   useEffect(() => {
+    let objectUrl: string | undefined;
+
     if (movie) {
       addContinueWatchingId(movie.id);
       setIsDownloaded(isMovieDownloaded(movie.id));
+
+      // Create a blob URL for uploaded movie files so they can be played
+      if (movie.type === 'Movie' && movie.movieFile) {
+        objectUrl = URL.createObjectURL(movie.movieFile);
+        setVideoUrl(objectUrl);
+      }
     }
+
+    // Cleanup function to revoke the object URL on unmount to prevent memory leaks
+    return () => {
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
   }, [movie]);
 
 
@@ -104,10 +120,12 @@ function WatchMovieContent() {
     if (episode.videoId) {
         videoSource = { type: 'youtube', id: episode.videoId, embeddingAllowed: episode.embeddingAllowed !== false };
     }
-  } else { // It's a movie
-    if (movie.movieFileUrl) {
+  } else if (movie) { // It's a movie
+    if (videoUrl) { // Prioritize blob URL from an uploaded file
+        videoSource = { type: 'file', url: videoUrl };
+    } else if (movie.movieFileUrl) { // Fallback for hardcoded placeholder files
       videoSource = { type: 'file', url: movie.movieFileUrl };
-    } else if (movie.videoId) {
+    } else if (movie.videoId) { // Finally, use YouTube video ID
       videoSource = { type: 'youtube', id: movie.videoId, embeddingAllowed: movie.embeddingAllowed !== false };
     }
   }

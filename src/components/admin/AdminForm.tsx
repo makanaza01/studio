@@ -103,8 +103,9 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
       type: data.type,
       category: data.categories.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon"), // Remove dynamic categories
       isFeatured: data.isFeatured,
+      movieFile: data.movieFile,
       movieFileName: data.movieFile?.name,
-      movieFileUrl: data.movieFile ? `simulated/local-path/${encodeURIComponent(data.movieFile.name)}` : undefined,
+      movieFileUrl: undefined, // Rely on movieFile to generate a blob URL
     };
     
     onFormSubmit(newMovie);

@@ -16,6 +16,7 @@ export interface Movie {
   duration?: string; // e.g., "2h 15m" or "1 Season"
   type: 'Movie' | 'Show'; // To distinguish between movies and TV shows
   isFeatured?: boolean;
+  movieFile?: File; // The actual uploaded file object
   movieFileName?: string; // Name of the uploaded movie file
   movieFileUrl?: string;  // Simulated URL for the movie file
   videoId?: string; // YouTube video ID for the full movie
