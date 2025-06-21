@@ -55,10 +55,12 @@ export default function Home() {
     };
   }, []);
   
-  // Sort featured movies to ensure "Jeff the Killer" is always first
+  // Sort featured movies to ensure specific movies are on top
   const trendingMovies = movies
     .filter(movie => movie.isFeatured)
     .sort((a, b) => {
+      if (a.id === 'the-caller-part-1') return -1;
+      if (b.id === 'the-caller-part-1') return 1;
       if (a.id === 'jeff-the-killer') return -1;
       if (b.id === 'jeff-the-killer') return 1;
       return 0;
