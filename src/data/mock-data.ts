@@ -21,6 +21,20 @@ export const slugify = (text: string): string => {
 // Changed from const to let to allow direct mutation for prototype purposes
 export let MOVIES: Movie[] = [
   {
+    id: 'the-caller-part-1',
+    title: 'The Caller - Part 1',
+    description: "As the small town of Brookhaven gets an unwelcome killer who calls people before killing them, a teenage group is set to survive the attacks, but what they don't know is that the killer is one of them.",
+    thumbnailUrl: 'https://img.youtube.com/vi/BgYHV96de2A/maxresdefault.jpg',
+    rating: 0,
+    category: ['Horror', 'Thriller'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: true,
+    videoId: 'BgYHV96de2A',
+    trailerId: 'HuGO7EYMUjs',
+  },
+  {
     id: 'wicked',
     title: 'Wicked',
     description: 'Elphaba, a young woman, misunderstood because of her emerald-green skin, and her unlikely but profound friendship with Glinda, a popular blonde.',
