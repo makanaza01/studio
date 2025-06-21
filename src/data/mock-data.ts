@@ -334,5 +334,29 @@ export let MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'oldyS-Ftekc',
     trailerId: 'IeKJB7jx3fQ',
+  },
+  {
+    id: 'ok-my-little-maid',
+    title: 'Ok My Little Maid',
+    description: 'Follow the dramatic and comedic adventures of a young maid navigating life, love, and challenges.',
+    thumbnailUrl: 'https://img.youtube.com/vi/QiTtW-cfYiQ/sddefault.jpg',
+    rating: 7.0,
+    category: ['Drama', 'High School', 'Comedy', 'Show'],
+    year: 2024,
+    duration: '1 Season',
+    type: 'Show',
+    isFeatured: false,
+    episodes: [
+      { title: 'Episode 1', videoId: 'QiTtW-cfYiQ' },
+      { title: 'Episode 2', videoId: '9xo8uCdA_To' },
+      { title: 'Episode 3', videoId: 'BodqYBO-atc' },
+      { title: 'Episode 4', videoId: 'WqxOBMd7hvg' },
+      { title: 'Episode 5', videoId: 'hmGmSAmpi_Q' },
+      { title: 'Episode 6', videoId: 'ioxQ9dhNgzo' },
+      { title: 'Episode 7', videoId: 'VV2wNurEn-c' },
+      { title: 'Episode 8', videoId: 'J9faIlQ3vKQ' },
+      { title: 'Episode 9', videoId: 'vTL37MdgA-0' },
+    ],
   }
 ];
+
