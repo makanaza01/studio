@@ -297,5 +297,19 @@ export let MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'qVfNs80aXGU',
     trailerId: '5_2TOSiz3yc'
+  },
+  {
+    id: 'smile',
+    title: 'Smile',
+    description: "After witnessing a bizarre, traumatic incident involving a patient, Dr. Rose Cotter starts experiencing frightening occurrences that she can't explain.",
+    thumbnailUrl: 'https://img.youtube.com/vi/IeKJB7jx3fQ/sddefault.jpg',
+    rating: 6.6,
+    category: ['Horror', 'Thriller'],
+    year: 2022,
+    duration: '1h 55m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'oldyS-Ftekc',
+    trailerId: 'IeKJB7jx3fQ',
   }
 ];
