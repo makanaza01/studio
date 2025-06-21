@@ -3,18 +3,31 @@
 import Image from 'next/image';
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES } from '@/data/mock-data';
-import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift, Tv } from 'lucide-react';
+import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift, Tv, Trash2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getContinueWatchingIds } from '@/lib/user-data';
+import { getContinueWatchingIds, clearContinueWatching } from '@/lib/user-data';
+import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([]);
   // Default to the Final Destination trailer thumbnail, allowing localStorage to override it.
   const [heroImageUrl, setHeroImageUrl] = useState('https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
   const [continueWatching, setContinueWatching] = useState<Movie[]>([]);
+  const { toast } = useToast();
 
   useEffect(() => {
     const handleMoviesUpdate = () => {
@@ -55,6 +68,14 @@ export default function Home() {
     };
   }, []);
   
+  const handleClearContinueWatching = () => {
+    clearContinueWatching();
+    toast({
+      title: "History Cleared",
+      description: "Your 'Continue Watching' list has been cleared.",
+    });
+  };
+
   // Sort featured movies to ensure specific movies are on top
   const trendingMovies = movies
     .filter(movie => movie.isFeatured)
@@ -116,6 +137,26 @@ export default function Home() {
             <h2 className="text-2xl md:text-3xl font-headline font-semibold text-primary flex items-center">
               <ListVideo className="mr-2 h-6 w-6" /> Continue Watching
             </h2>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  Clear
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will clear your entire "Continue Watching" history. This action cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleClearContinueWatching} className="bg-destructive hover:bg-destructive/90">Clear History</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
             {continueWatching.map((movie) => (

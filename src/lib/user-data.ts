@@ -13,6 +13,11 @@ const safeLocalStorage = {
       localStorage.setItem(key, value);
     }
   },
+  removeItem: (key: string) => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(key);
+    }
+  },
 };
 
 const CONTINUE_WATCHING_KEY = 'roflixContinueWatching';
@@ -34,6 +39,11 @@ export function addContinueWatchingId(movieId: string): void {
   ids.unshift(movieId);
   // Limit the list to a reasonable number, e.g., 10
   safeLocalStorage.setItem(CONTINUE_WATCHING_KEY, JSON.stringify(ids.slice(0, 10)));
+  window.dispatchEvent(new Event('roflixContinueWatchingChanged'));
+}
+
+export function clearContinueWatching(): void {
+  safeLocalStorage.removeItem(CONTINUE_WATCHING_KEY);
   window.dispatchEvent(new Event('roflixContinueWatchingChanged'));
 }
 

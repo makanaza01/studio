@@ -45,6 +45,7 @@ export let MOVIES: Movie[] = [
     duration: 'N/A',
     type: 'Movie',
     isFeatured: true,
+    videoId: 'lPssE30hBKM',
     trailerId: 'lPssE30hBKM',
     creator: 'Universal Pictures',
   },
