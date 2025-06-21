@@ -3,7 +3,7 @@ import type { Movie, Episode } from '@/types';
 
 // Categories are now populated to ensure all category pages can be generated.
 export const CATEGORIES: string[] = [
-  'Action', 'Adventure', 'Animation', 'Comedy', 'Drama', 'Family', 'High School', 
+  'Action', 'Adventure', 'Animation', 'Comedy', 'Drama', 'Family', 'Fairy Tales', 'High School', 
   'Holidays', 'Horror', 'Podcast', 'Sci-Fi', 'Show', 'Thriller', 'Top Rated', 'Coming Soon'
 ];
 
@@ -392,7 +392,7 @@ export let MOVIES: Movie[] = [
     description: 'A classic fairytale of a kind-hearted girl, her wicked stepmother, and a magical night at the royal ball.',
     thumbnailUrl: 'https://img.youtube.com/vi/Cphe6kfy4kw/maxresdefault.jpg',
     rating: 7.5,
-    category: ['Family', 'Animation', 'Comedy'],
+    category: ['Family', 'Animation', 'Comedy', 'Fairy Tales'],
     year: 2024,
     duration: '15m',
     type: 'Movie',
