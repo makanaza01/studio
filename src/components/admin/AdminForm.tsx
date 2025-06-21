@@ -48,6 +48,28 @@ interface AdminFormProps {
   initialData?: Movie | null;
 }
 
+// Helper to extract YouTube video ID from various URL formats or an ID string.
+function getYouTubeId(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  
+  // Regex to capture video ID from various YouTube URL formats
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+  const match = url.match(regExp);
+
+  if (match && match[2].length === 11) {
+    return match[2];
+  }
+
+  // It might be just the ID itself (11 characters, no invalid chars)
+  if (url.length === 11 && !/[^a-zA-Z0-9_-]/.test(url)) {
+    return url;
+  }
+  
+  // Return undefined if no valid ID is found, so it doesn't save a bad link
+  return undefined;
+}
+
+
 export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) {
   const form = useForm<AdminFormValues>({
     resolver: zodResolver(adminFormSchema),
@@ -77,7 +99,7 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
 
   useEffect(() => {
     if (isEditing && initialData) {
-      const editableCategories = initialData.category.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon");
+      const editableCategories = initialData.category ? initialData.category.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon") : [];
       
       form.reset({
         ...initialData,
@@ -119,15 +141,19 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
   };
 
   function onSubmit(data: AdminFormValues) {
+    const processedData = {
+      ...data,
+      videoId: getYouTubeId(data.videoId),
+      trailerId: getYouTubeId(data.trailerId),
+    };
+    
     if (isEditing) {
-      // For editing, we just pass the updated form values.
-      // The `movieFile` will be undefined unless a new file is selected.
-      // The provider will merge these updates with the existing movie data.
-      onFormSubmit(data);
+      // For editing, we pass the processed form values.
+      onFormSubmit(processedData);
     } else {
-      // For adding, create a new movie object with a new ID.
+      // For adding, create a new movie object with the processed data.
       const newMovie: Movie = {
-        ...data,
+        ...processedData,
         id: Date.now().toString(), 
         movieFileName: data.movieFile?.name,
       };
@@ -168,7 +194,7 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
         <div className="space-y-4 rounded-md border p-4">
             <h3 className="font-medium text-lg">Content by Link</h3>
             <p className="text-sm text-muted-foreground">
-                The easiest way to add content. Paste a URL for the thumbnail and YouTube IDs for videos.
+                The easiest way to add content. Paste a URL for the thumbnail and YouTube URLs or IDs for videos.
             </p>
             <FormField
                 control={form.control}
@@ -203,9 +229,9 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
                 name="videoId"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Main Video YouTube ID (Optional)</FormLabel>
+                    <FormLabel>Main Video YouTube URL or ID (Optional)</FormLabel>
                     <FormControl>
-                    <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
+                    <Input placeholder="e.g., https://youtu.be/dQw4w9WgXcQ" {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
@@ -216,9 +242,9 @@ export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) 
                 name="trailerId"
                 render={({ field }) => (
                 <FormItem>
-                    <FormLabel>Trailer YouTube ID (Optional)</FormLabel>
+                    <FormLabel>Trailer YouTube URL or ID (Optional)</FormLabel>
                     <FormControl>
-                    <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
+                    <Input placeholder="e.g., https://youtu.be/dQw4w9WgXcQ" {...field} />
                     </FormControl>
                     <FormMessage />
                 </FormItem>
