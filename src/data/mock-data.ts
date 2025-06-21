@@ -385,5 +385,19 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     creator: 'Roblox Bloxburg Movie',
     videoId: 'yHh20c4QSeE',
+  },
+  {
+    id: 'cinderella',
+    title: 'Cinderella',
+    description: 'A classic fairytale of a kind-hearted girl, her wicked stepmother, and a magical night at the royal ball.',
+    thumbnailUrl: 'https://img.youtube.com/vi/Cphe6kfy4kw/maxresdefault.jpg',
+    rating: 7.5,
+    category: ['Family', 'Animation', 'Comedy'],
+    year: 2024,
+    duration: '15m',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'Cphe6kfy4kw',
+    creator: 'Roblox Movie Maker',
   }
 ];
