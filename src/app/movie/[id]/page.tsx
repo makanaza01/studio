@@ -1,21 +1,26 @@
 
 'use client';
 
-import { MOVIES, slugify } from '@/data/mock-data';
+import { MOVIES, slugify, updateMovieById } from '@/data/mock-data';
 import type { Movie, Episode } from '@/types';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User, Loader2 } from 'lucide-react';
+import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User, Loader2, ZapOff, Zap } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import { useAdmin } from '@/components/admin/AdminProvider';
+import { useToast } from '@/hooks/use-toast';
+
 
 export default function MovieDetailsPage() {
   const params = useParams();
   const movieId = Array.isArray(params.id) ? params.id[0] : params.id;
+  const { isGoldenAdmin, setMovieToEdit } = useAdmin();
+  const { toast } = useToast();
 
   // Use undefined for initial loading state to avoid hydration issues
   const [movie, setMovie] = useState<Movie | null | undefined>(undefined);
@@ -47,6 +52,16 @@ export default function MovieDetailsPage() {
     };
   }, [movieId]);
 
+  const handleToggleTrending = () => {
+    if (!movie) return;
+    const newFeaturedState = !movie.isFeatured;
+    updateMovieById(movie.id, { isFeatured: newFeaturedState });
+    toast({
+      title: newFeaturedState ? "Added to Trending" : "Removed from Trending",
+      description: `"${movie.title}" is ${newFeaturedState ? 'now' : 'no longer'} featured on the homepage.`,
+    });
+  };
+
   // Loading State
   if (movie === undefined) {
     return (
@@ -74,12 +89,23 @@ export default function MovieDetailsPage() {
   // Found State - Render Movie Details
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-      <div className="mb-6">
+      <div className="mb-6 flex justify-between items-center">
         <Button asChild variant="outline">
           <Link href="/">
             <ChevronLeft className="mr-2 h-4 w-4" /> Back to Home
           </Link>
         </Button>
+        {isGoldenAdmin && (
+          <div className="flex gap-2">
+            <Button onClick={handleToggleTrending} variant="secondary">
+              {movie.isFeatured ? <ZapOff className="mr-2 h-4 w-4" /> : <Zap className="mr-2 h-4 w-4" />}
+              {movie.isFeatured ? 'Remove from Trending' : 'Add to Trending'}
+            </Button>
+             <Button onClick={() => setMovieToEdit(movie)} variant="default">
+              Edit Movie
+            </Button>
+          </div>
+        )}
       </div>
       
       <div className="md:flex md:space-x-8">

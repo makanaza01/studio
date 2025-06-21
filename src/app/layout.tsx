@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Navbar } from '@/components/Navbar';
 import { AppFooter } from '@/components/app-footer';
 import { Inter, Space_Grotesk } from 'next/font/google';
+import { AdminProvider } from '@/components/admin/AdminProvider';
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -42,12 +43,14 @@ export default function RootLayout({
         */}
       </head>
       <body className="font-body antialiased bg-background text-foreground flex flex-col min-h-screen selection:bg-primary selection:text-primary-foreground">
-        <Navbar />
-        <main className="flex-grow pt-16 md:pt-20"> 
-          {children}
-        </main>
-        <AppFooter />
-        <Toaster />
+        <AdminProvider>
+          <Navbar />
+          <main className="flex-grow pt-16 md:pt-20"> 
+            {children}
+          </main>
+          <AppFooter />
+          <Toaster />
+        </AdminProvider>
       </body>
     </html>
   );

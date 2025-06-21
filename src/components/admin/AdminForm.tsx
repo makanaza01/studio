@@ -19,7 +19,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { CATEGORIES } from '@/data/mock-data';
 import { useToast } from '@/hooks/use-toast';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent, useEffect } from 'react';
 import Image from 'next/image';
 import type { Movie } from '@/types'; 
 
@@ -36,16 +36,19 @@ const adminFormSchema = z.object({
   }),
   isFeatured: z.boolean().default(false).optional(),
   movieFile: z.custom<File>((val) => val === undefined || val instanceof File, "Please upload a valid movie file or leave empty.").optional(),
+  creator: z.string().optional(),
+  videoId: z.string().optional(),
+  trailerId: z.string().optional(),
 });
 
 export type AdminFormValues = z.infer<typeof adminFormSchema>;
 
 interface AdminFormProps {
-  onFormSubmit: (data: Movie) => void;
+  onFormSubmit: (data: any) => void; // Can be for adding or editing
+  initialData?: Movie | null;
 }
 
-export function AdminForm({ onFormSubmit }: AdminFormProps) {
-  const { toast } = useToast();
+export function AdminForm({ onFormSubmit, initialData = null }: AdminFormProps) {
   const form = useForm<AdminFormValues>({
     resolver: zodResolver(adminFormSchema),
     defaultValues: {
@@ -59,6 +62,9 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
       categories: [],
       isFeatured: false,
       movieFile: undefined,
+      creator: '',
+      videoId: '',
+      trailerId: '',
     },
   });
 
@@ -66,6 +72,27 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
     form.getValues('thumbnailUrl')
   );
   const [movieFileName, setMovieFileName] = useState<string | null>(null);
+  
+  const isEditing = !!initialData;
+
+  useEffect(() => {
+    if (isEditing && initialData) {
+      // Filter out dynamic categories before resetting the form
+      const editableCategories = initialData.category.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon");
+      
+      form.reset({
+        ...initialData,
+        categories: editableCategories
+      });
+      setThumbnailPreview(initialData.thumbnailUrl);
+      setMovieFileName(initialData.movieFileName || null);
+    } else {
+      form.reset();
+      setThumbnailPreview('https://placehold.co/400x600.png');
+      setMovieFileName(null);
+    }
+  }, [initialData, form, isEditing]);
+
 
   const handleThumbnailChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -92,30 +119,31 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
   };
 
   function onSubmit(data: AdminFormValues) {
-    const newMovie: Movie = {
-      id: Date.now().toString(), 
-      title: data.title,
-      description: data.description,
-      thumbnailUrl: data.thumbnailUrl,
-      rating: data.rating,
-      year: data.year,
-      duration: data.duration,
-      type: data.type,
-      category: data.categories.filter(cat => cat !== "Top Rated" && cat !== "Coming Soon"), // Remove dynamic categories
-      isFeatured: data.isFeatured,
-      movieFile: data.movieFile,
-      movieFileName: data.movieFile?.name,
-      movieFileUrl: undefined, // Rely on movieFile to generate a blob URL
-    };
-    
-    onFormSubmit(newMovie);
-    toast({
-      title: "Content Submitted!",
-      description: `${newMovie.title} has been added (simulated).`,
-    });
-    form.reset();
-    setThumbnailPreview(form.formState.defaultValues?.thumbnailUrl || 'https://placehold.co/400x600.png');
-    setMovieFileName(null);
+    if (isEditing) {
+      // If editing, just pass the updated data up
+      onFormSubmit(data);
+    } else {
+      // If adding, create a new movie object with a new ID
+      const newMovie: Movie = {
+        id: Date.now().toString(), 
+        title: data.title,
+        description: data.description,
+        thumbnailUrl: data.thumbnailUrl,
+        rating: data.rating,
+        year: data.year,
+        duration: data.duration,
+        type: data.type,
+        category: data.categories,
+        isFeatured: data.isFeatured,
+        creator: data.creator,
+        videoId: data.videoId,
+        trailerId: data.trailerId,
+        movieFile: data.movieFile,
+        movieFileName: data.movieFile?.name,
+        movieFileUrl: undefined, 
+      };
+      onFormSubmit(newMovie);
+    }
   }
 
   return (
@@ -147,61 +175,101 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
             </FormItem>
           )}
         />
+        
+        {/* URL input for Thumbnail is more flexible for editing */}
         <FormField
           control={form.control}
           name="thumbnailUrl"
-          render={() => ( 
+          render={({ field }) => (
             <FormItem>
-              <FormLabel>Thumbnail Image</FormLabel>
+              <FormLabel>Thumbnail URL</FormLabel>
               <FormControl>
-                <Input 
-                  type="file" 
-                  accept="image/*" 
-                  onChange={handleThumbnailChange} 
-                  className="file:text-sm file:font-medium file:text-primary-foreground"
-                />
+                <Input placeholder="https://example.com/image.png" {...field} onChange={(e) => {
+                  field.onChange(e);
+                  setThumbnailPreview(e.target.value);
+                }}/>
               </FormControl>
-              <FormDescription>
-                Upload an image for the thumbnail. Current: {form.getValues('thumbnailUrl') && form.getValues('thumbnailUrl').startsWith('data:image/') ? 'Uploaded image' : 'Placeholder/URL'}
-              </FormDescription>
-              {thumbnailPreview && (
-                <div className="mt-2">
-                  <Image 
-                    src={thumbnailPreview} 
-                    alt="Thumbnail preview" 
-                    width={100} 
-                    height={150} 
-                    className="rounded-md object-cover border"
-                    data-ai-hint="thumbnail preview"
-                  />
-                </div>
-              )}
+              <FormDescription>Enter an image URL or upload one below.</FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
+        <FormItem>
+          <FormLabel>Or Upload Thumbnail</FormLabel>
+          <FormControl>
+            <Input 
+              type="file" 
+              accept="image/*" 
+              onChange={handleThumbnailChange} 
+              className="file:text-sm file:font-medium file:text-primary-foreground"
+            />
+          </FormControl>
+          {thumbnailPreview && (
+            <div className="mt-2">
+              <Image 
+                src={thumbnailPreview} 
+                alt="Thumbnail preview" 
+                width={100} 
+                height={150} 
+                className="rounded-md object-cover border"
+                data-ai-hint="thumbnail preview"
+              />
+            </div>
+          )}
+        </FormItem>
 
-        <FormField
-          control={form.control}
-          name="movieFile"
-          render={() => (
-            <FormItem>
-              <FormLabel>Movie File (Optional)</FormLabel>
-              <FormControl>
-                <Input 
-                  type="file" 
-                  accept="video/*,.mkv" 
-                  onChange={handleMovieFileChange}
-                  className="file:text-sm file:font-medium file:text-primary-foreground"
-                />
-              </FormControl>
-              <FormDescription>
-                Upload the movie/show video file. {movieFileName ? `Selected: ${movieFileName}` : "No file selected."}
-              </FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="space-y-2 rounded-md border p-4">
+          <h3 className="font-medium">Video Sources</h3>
+          <p className="text-sm text-muted-foreground">Provide video IDs or upload a file. YouTube ID takes precedence.</p>
+          <FormField
+            control={form.control}
+            name="videoId"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Main Video YouTube ID (Optional)</FormLabel>
+                <FormControl>
+                  <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="trailerId"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Trailer YouTube ID (Optional)</FormLabel>
+                <FormControl>
+                  <Input placeholder="e.g., dQw4w9WgXcQ" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="movieFile"
+            render={() => (
+              <FormItem>
+                <FormLabel>Or Upload Movie File (optional)</FormLabel>
+                <FormControl>
+                  <Input 
+                    type="file" 
+                    accept="video/*,.mkv" 
+                    onChange={handleMovieFileChange}
+                    className="file:text-sm file:font-medium file:text-primary-foreground"
+                    disabled={isEditing}
+                  />
+                </FormControl>
+                <FormDescription>
+                  {isEditing ? `Cannot change file on edit. Current: ${movieFileName || "None"}` : (movieFileName ? `Selected: ${movieFileName}` : "No file selected.")}
+                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormField
@@ -237,7 +305,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Type</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder="Select content type" />
@@ -252,19 +320,34 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
               </FormItem>
             )}
           />
-        <FormField
-          control={form.control}
-          name="duration"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Duration (optional)</FormLabel>
-              <FormControl>
-                <Input placeholder="e.g., 2h 15m or 3 Seasons" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <FormField
+            control={form.control}
+            name="duration"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Duration</FormLabel>
+                <FormControl>
+                  <Input placeholder="e.g., 2h 15m or 3 Seasons" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="creator"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Creator</FormLabel>
+                <FormControl>
+                  <Input placeholder="e.g., Universal Pictures" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
         <FormField
           control={form.control}
           name="categories"
@@ -334,7 +417,7 @@ export function AdminForm({ onFormSubmit }: AdminFormProps) {
           )}
         />
         <Button type="submit" className="w-full" variant="default">
-          Add Content
+          {isEditing ? 'Update Content' : 'Add Content'}
         </Button>
       </form>
     </Form>

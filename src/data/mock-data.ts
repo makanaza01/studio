@@ -415,3 +415,27 @@ export let MOVIES: Movie[] = [
     creator: 'Roblox Movie Maker',
   }
 ];
+
+// --- Data Mutation Functions ---
+
+export function updateMovieById(id: string, updates: Partial<Movie>) {
+  const movieIndex = MOVIES.findIndex(m => m.id === id);
+  if (movieIndex > -1) {
+    // Ensure categories are handled correctly, merging without duplicates
+    if (updates.category) {
+      updates.category = [...new Set([...MOVIES[movieIndex].category, ...updates.category])];
+    }
+    MOVIES[movieIndex] = { ...MOVIES[movieIndex], ...updates };
+    // Announce that the movie list has changed
+    window.dispatchEvent(new Event('roflixMoviesChanged'));
+  }
+}
+
+export function deleteMovieById(id: string) {
+  const initialLength = MOVIES.length;
+  MOVIES = MOVIES.filter(m => m.id !== id);
+  if (MOVIES.length < initialLength) {
+    // Announce that the movie list has changed
+    window.dispatchEvent(new Event('roflixMoviesChanged'));
+  }
+}

@@ -9,9 +9,11 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu, Search, LockKeyhole, X, Download } from 'lucide-react';
+import { Menu, Search, LockKeyhole, X, Download, LockOpen } from 'lucide-react';
 import { MysteryModal } from '@/components/MysteryModal';
 import { cn } from '@/lib/utils';
+import { useAdmin } from '@/components/admin/AdminProvider';
+import { useToast } from '@/hooks/use-toast';
 
 export function Navbar() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -20,6 +22,8 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const { isGoldenAdmin, logout } = useAdmin();
+  const { toast } = useToast();
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -41,6 +45,18 @@ export function Navbar() {
   useEffect(() => {
     setIsSheetOpen(false); 
   }, [pathname]);
+
+  const handleLockClick = () => {
+    if (isGoldenAdmin) {
+      logout();
+      toast({
+        title: "Admin Mode Deactivated",
+        description: "You have returned to normal user mode.",
+      });
+    } else {
+      setIsMysteryModalOpen(true);
+    }
+  };
 
   return (
     <>
@@ -76,11 +92,14 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={() => setIsMysteryModalOpen(true)}
-                aria-label="Open Admin Panel"
-                className="text-muted-foreground hover:text-primary"
+                onClick={handleLockClick}
+                aria-label={isGoldenAdmin ? "Exit Admin Panel" : "Open Admin Panel"}
+                className={cn(
+                  "text-muted-foreground hover:text-primary",
+                  isGoldenAdmin && "text-primary hover:text-primary/80"
+                )}
               >
-                <LockKeyhole className="h-5 w-5" />
+                {isGoldenAdmin ? <LockOpen className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />}
               </Button>
               
               <Button
