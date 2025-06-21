@@ -357,5 +357,18 @@ export let MOVIES: Movie[] = [
       { title: 'Episode 8', videoId: 'J9faIlQ3vKQ' },
       { title: 'Episode 9', videoId: 'vTL37MdgA-0' },
     ],
+  },
+  {
+    id: 'the-boy-next-door',
+    title: 'The Boy Next Door',
+    description: 'A Roblox Bloxburg movie about the secrets that lie behind closed doors when a mysterious new neighbor arrives.',
+    thumbnailUrl: 'https://placehold.co/400x600.png',
+    rating: 0,
+    category: ['Drama', 'Thriller', 'High School'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: false,
+    creator: 'Roblox Bloxburg Movie',
   }
 ];
