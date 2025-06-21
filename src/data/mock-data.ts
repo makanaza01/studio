@@ -268,7 +268,7 @@ export let MOVIES: Movie[] = [
     year: 2024,
     duration: '9m',
     type: 'Movie',
-    isFeatured: false,
+    isFeatured: true,
     videoId: 'agXOH_aLAjI'
   },
   {
