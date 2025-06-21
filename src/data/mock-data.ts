@@ -336,8 +336,8 @@ export let MOVIES: Movie[] = [
     trailerId: 'IeKJB7jx3fQ',
   },
   {
-    id: 'ok-my-little-maid',
-    title: 'Ok My Little Maid',
+    id: 'my-little-maid',
+    title: 'My Little Maid',
     description: 'Follow the dramatic and comedic adventures of a young maid navigating life, love, and challenges.',
     thumbnailUrl: 'https://img.youtube.com/vi/QiTtW-cfYiQ/sddefault.jpg',
     rating: 7.0,
@@ -359,4 +359,3 @@ export let MOVIES: Movie[] = [
     ],
   }
 ];
-
