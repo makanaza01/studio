@@ -4,7 +4,7 @@ import type { Movie, Episode } from '@/types';
 // Categories are now populated to ensure all category pages can be generated.
 export const CATEGORIES: string[] = [
   'Action', 'Adventure', 'Animation', 'Comedy', 'Drama', 'Family', 'High School', 
-  'Holidays', 'Horror', 'Podcast', 'Sci-Fi', 'Thriller', 'Top Rated', 'Coming Soon'
+  'Holidays', 'Horror', 'Podcast', 'Sci-Fi', 'Show', 'Thriller', 'Top Rated', 'Coming Soon'
 ];
 
 export const slugify = (text: string): string => {
@@ -85,7 +85,7 @@ export let MOVIES: Movie[] = [
     description: 'The complete saga of the Frenemies podcast, a cultural phenomenon starring Trisha Paytas and Ethan Klein.',
     thumbnailUrl: 'https://img.youtube.com/vi/_6BoMhSvW4w/sddefault.jpg',
     rating: 9.5,
-    category: ['Podcast', 'Comedy', 'High School'],
+    category: ['Podcast', 'Comedy', 'High School', 'Show'],
     year: 2021,
     duration: '1 Season',
     type: 'Show',
@@ -304,7 +304,7 @@ export let MOVIES: Movie[] = [
     description: 'Rivalries ignite and friendships are tested in this gripping high school drama where lines are crossed and secrets are revealed.',
     thumbnailUrl: 'https://img.youtube.com/vi/p_LvqSjHnCw/sddefault.jpg',
     rating: 7.8,
-    category: ['Drama', 'High School'],
+    category: ['Drama', 'High School', 'Show'],
     year: 2023,
     duration: '1 Season',
     type: 'Show',

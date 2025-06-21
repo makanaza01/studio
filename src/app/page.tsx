@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES } from '@/data/mock-data';
-import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift } from 'lucide-react';
+import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift, Tv } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
 import Link from 'next/link';
@@ -11,13 +11,16 @@ import { Button } from '@/components/ui/button';
 import { getContinueWatchingIds } from '@/lib/user-data';
 
 export default function Home() {
-  const [movies, setMovies] = useState<Movie[]>(MOVIES);
+  const [movies, setMovies] = useState<Movie[]>([]);
   // Default to the Final Destination trailer thumbnail, allowing localStorage to override it.
   const [heroImageUrl, setHeroImageUrl] = useState('https://img.youtube.com/vi/-sWc9Y__Mkc/maxresdefault.jpg');
   const [continueWatching, setContinueWatching] = useState<Movie[]>([]);
 
   useEffect(() => {
-    setMovies(MOVIES); // Ensure movies are loaded on client
+    // We set the movies in a useEffect to ensure the client-side state
+    // is the single source of truth, preventing hydration errors when
+    // new movies are added dynamically.
+    setMovies(MOVIES);
 
     const handleContinueWatchingUpdate = () => {
         const ids = getContinueWatchingIds();
@@ -54,6 +57,7 @@ export default function Home() {
       return 0;
     });
 
+  const shows = movies.filter(movie => movie.type === 'Show');
   const sciFiMovies = movies.filter(movie => movie.category.includes('Sci-Fi'));
   const holidayMovies = movies.filter(movie => movie.category.includes('Holidays'));
   const heroMovie = movies.find(m => m.id === 'final-destination');
@@ -121,6 +125,21 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
             {trendingMovies.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {shows.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-headline font-semibold text-primary flex items-center">
+              <Tv className="mr-2 h-6 w-6" /> TV Shows
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {shows.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>
