@@ -16,7 +16,7 @@ export function AppFooter() {
         <div className="flex justify-center mb-4">
           <Logo />
         </div>
-        <p className="text-sm">&copy; {year !== null ? year : new Date().getFullYear()} Roflix. All rights reserved.</p>
+        <p className="text-sm">&copy; {year || ''} Roflix. All rights reserved.</p>
         <p className="text-xs mt-1">Your ultimate destination for movies and shows. Built for fun.</p>
       </div>
     </footer>

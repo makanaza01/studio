@@ -1,17 +1,45 @@
 'use client'; 
 
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { MovieCard } from '@/components/MovieCard';
 import { MOVIES } from '@/data/mock-data';
 import type { Movie } from '@/types';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { SearchX, Info } from 'lucide-react';
+import { SearchX, Info, Loader2 } from 'lucide-react';
 
 function SearchResultsContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get('query');
+  
+  const [filteredMovies, setFilteredMovies] = useState<Movie[] | null>(null);
+
+  useEffect(() => {
+    // By waiting until the component has mounted on the client, we ensure our
+    // MOVIES array is the most up-to-date version before filtering.
+    if (query) {
+      const normalizedQuery = query.toLowerCase();
+      const results = MOVIES.filter(movie =>
+        movie.title.toLowerCase().includes(normalizedQuery) ||
+        movie.description.toLowerCase().includes(normalizedQuery) ||
+        movie.category.some(cat => cat.toLowerCase().includes(normalizedQuery))
+      );
+      setFilteredMovies(results);
+    } else {
+      setFilteredMovies([]); // Set to empty array if no query
+    }
+  }, [query]);
+
+  // Render a loading state on the server and initial client render to avoid mismatch
+  if (filteredMovies === null) {
+    return (
+        <div className="container mx-auto px-4 py-8 text-center font-headline text-lg flex justify-center items-center min-h-[50vh]">
+            <Loader2 className="mr-2 h-6 w-6 animate-spin" />
+            <span>Searching...</span>
+        </div>
+    );
+  }
 
   if (!query) {
     return (
@@ -24,13 +52,6 @@ function SearchResultsContent() {
       </div>
     );
   }
-
-  const normalizedQuery = query.toLowerCase();
-  const filteredMovies = MOVIES.filter(movie =>
-    movie.title.toLowerCase().includes(normalizedQuery) ||
-    movie.description.toLowerCase().includes(normalizedQuery) ||
-    movie.category.some(cat => cat.toLowerCase().includes(normalizedQuery))
-  );
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
