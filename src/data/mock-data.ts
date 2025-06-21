@@ -371,5 +371,19 @@ export let MOVIES: Movie[] = [
     isFeatured: true,
     creator: 'Roblox Bloxburg Movie',
     videoId: 'iQxNMrEuV9M',
+  },
+  {
+    id: 'the-boy-next-door-2',
+    title: 'The Boy Next Door 2',
+    description: 'The story continues as new secrets and dangers emerge in the neighborhood. Will trust be a deadly mistake?',
+    thumbnailUrl: 'https://img.youtube.com/vi/yHh20c4QSeE/maxresdefault.jpg',
+    rating: 0,
+    category: ['Drama', 'Thriller', 'High School'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: true,
+    creator: 'Roblox Bloxburg Movie',
+    videoId: 'yHh20c4QSeE',
   }
 ];
