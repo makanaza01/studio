@@ -24,7 +24,7 @@ export const INITIAL_MOVIES: Movie[] = [
     id: 'bloody-slasher',
     title: 'Bloody Slasher',
     description: "A friend group decided to drop a party in summer since school is done, then a killer starts to attack everyone who went to the party.",
-    thumbnailUrl: 'https://img.youtube.com/vi/gZX1-1LDTy4/maxresdefault.jpg',
+    thumbnailUrl: 'https://img.youtube.com/vi/gZX1-1LDTy4/sddefault.jpg',
     rating: 0,
     category: ['Horror', 'Thriller'],
     year: 2025,
