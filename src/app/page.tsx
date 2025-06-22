@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { MovieCard } from '@/components/MovieCard';
-import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift, Tv, Trash2 } from 'lucide-react';
+import { Zap, PlayCircle, Film, Rocket, ListVideo, Gift, Tv, Trash2, ThumbsDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Movie } from '@/types';
 import Link from 'next/link';
@@ -79,6 +79,7 @@ export default function Home() {
   const shows = movies.filter(movie => movie.type === 'Show');
   const sciFiMovies = movies.filter(movie => Array.isArray(movie.category) && movie.category.includes('Sci-Fi'));
   const holidayMovies = movies.filter(movie => Array.isArray(movie.category) && movie.category.includes('Holidays'));
+  const worstMovies = movies.filter(movie => Array.isArray(movie.category) && movie.category.includes('Worst Movie of the Year'));
   const heroMovie = movies.find(m => m.id === 'final-destination');
 
   return (
@@ -209,6 +210,21 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
             {holidayMovies.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {worstMovies.length > 0 && (
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-headline font-semibold text-primary flex items-center">
+              <ThumbsDown className="mr-2 h-6 w-6" /> Worst Movie of the Year
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {worstMovies.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>

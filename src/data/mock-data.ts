@@ -4,7 +4,7 @@ import type { Movie, Episode } from '@/types';
 // Categories are now populated to ensure all category pages can be generated.
 export const CATEGORIES: string[] = [
   'Action', 'Adventure', 'Animation', 'Comedy', 'Drama', 'Family', 'Fairy Tales', 'High School', 
-  'Holidays', 'Horror', 'Podcast', 'Sci-Fi', 'Show', 'Thriller', 'Top Rated', 'Coming Soon'
+  'Holidays', 'Horror', 'Podcast', 'Sci-Fi', 'Show', 'Thriller', 'Top Rated', 'Coming Soon', 'Worst Movie of the Year'
 ];
 
 export const slugify = (text: string): string => {
@@ -439,5 +439,31 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'Cphe6kfy4kw',
     creator: 'Roblox Movie Maker',
+  },
+  {
+    id: 'stalker',
+    title: 'Stalker',
+    description: "A terrifying look into obsession as someone's life is turned upside down by an unwelcome follower who won't take no for an answer.",
+    thumbnailUrl: 'https://img.youtube.com/vi/PI5AQKKRF0M/maxresdefault.jpg',
+    rating: 1.2,
+    category: ['Worst Movie of the Year', 'Thriller'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'PI5AQKKRF0M',
+  },
+  {
+    id: 'the-shadow',
+    title: 'The Shadow',
+    description: "A figure lurks in the darkness, watching every move. Is it a trick of the light, or something far more sinister?",
+    thumbnailUrl: 'https://img.youtube.com/vi/I_6ckwwQIF4/maxresdefault.jpg',
+    rating: 1.5,
+    category: ['Worst Movie of the Year', 'Horror'],
+    year: 2024,
+    duration: 'N/A',
+    type: 'Movie',
+    isFeatured: false,
+    videoId: 'I_6ckwwQIF4',
   }
 ];
