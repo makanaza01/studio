@@ -69,16 +69,28 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     }
 
     try {
-      const storedMovies = localStorage.getItem(MOVIES_STORAGE_KEY);
-      if (storedMovies) {
-        setMovies(JSON.parse(storedMovies, reviver));
+      const storedMoviesJSON = localStorage.getItem(MOVIES_STORAGE_KEY);
+      let loadedMovies: Movie[] = [];
+      if (storedMoviesJSON) {
+        loadedMovies = JSON.parse(storedMoviesJSON, reviver);
       } else {
-        // If no movies in storage, initialize with default set
-        setMovies(INITIAL_MOVIES);
-        localStorage.setItem(MOVIES_STORAGE_KEY, JSON.stringify(INITIAL_MOVIES, replacer));
+        // If localStorage is empty, just use the initial list
+        loadedMovies = INITIAL_MOVIES;
       }
+      
+      // Ensure that all movies from the initial seed data are present.
+      // This adds new movies from updates without overwriting user's existing data.
+      const loadedMovieIds = new Set(loadedMovies.map(m => m.id));
+      const missingInitialMovies = INITIAL_MOVIES.filter(
+        initialMovie => !loadedMovieIds.has(initialMovie.id)
+      );
+
+      const finalMovies = [...missingInitialMovies, ...loadedMovies];
+      
+      setMovies(finalMovies);
+
     } catch (error) {
-      console.error("Failed to load movies from localStorage:", error);
+      console.error("Failed to load or sync movies from localStorage:", error);
       // Fallback to initial movies if storage is corrupted
       setMovies(INITIAL_MOVIES);
     }
