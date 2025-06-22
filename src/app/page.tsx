@@ -69,6 +69,8 @@ export default function Home() {
   const trendingMovies = movies
     .filter(movie => movie.isFeatured)
     .sort((a, b) => {
+      if (a.id === 'bloody-slasher') return -1;
+      if (b.id === 'bloody-slasher') return 1;
       if (a.id === 'the-caller-part-1') return -1;
       if (b.id === 'the-caller-part-1') return 1;
       if (a.id === 'jeff-the-killer') return -1;
