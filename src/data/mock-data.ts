@@ -21,6 +21,20 @@ export const slugify = (text: string): string => {
 // This is now the initial seed data. The app will use localStorage as the primary source of truth.
 export const INITIAL_MOVIES: Movie[] = [
   {
+    id: 'bloody-slasher',
+    title: 'Bloody Slasher',
+    description: "A friend group decided to drop a party in summer since school is done, then a killer starts to attack everyone who went to the party.",
+    thumbnailUrl: 'https://img.youtube.com/vi/gZX1-1LDTy4/maxresdefault.jpg',
+    rating: 0,
+    category: ['Horror', 'Thriller'],
+    year: 2025,
+    duration: '22m',
+    type: 'Movie',
+    isFeatured: true,
+    videoId: 'gZX1-1LDTy4',
+    trailerId: 'fKWHxs4zPEI',
+  },
+  {
     id: 'the-caller-part-1',
     title: 'The Caller - Part 1',
     description: "As the small town of Brookhaven gets an unwelcome killer who calls people before killing them, a teenage group is set to survive the attacks, but what they don't know is that the killer is one of them.",
