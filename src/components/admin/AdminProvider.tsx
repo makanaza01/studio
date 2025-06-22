@@ -70,22 +70,26 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
     try {
       const storedMoviesJSON = localStorage.getItem(MOVIES_STORAGE_KEY);
-      let loadedMovies: Movie[] = [];
+      let finalMovies: Movie[];
+
       if (storedMoviesJSON) {
-        loadedMovies = JSON.parse(storedMoviesJSON, reviver);
+        const storedMovies: Movie[] = JSON.parse(storedMoviesJSON, reviver);
+        const initialMovieIds = new Set(INITIAL_MOVIES.map(m => m.id));
+        
+        // Filter out any stored movies that are part of the initial seed data.
+        // This ensures the initial data is always the source of truth for those movies.
+        const userAddedMovies = storedMovies.filter(
+          storedMovie => !initialMovieIds.has(storedMovie.id)
+        );
+
+        // The final list is the canonical initial list plus any movies the user added themselves.
+        // This ensures developer updates to seed movies are always reflected.
+        finalMovies = [...INITIAL_MOVIES, ...userAddedMovies];
+
       } else {
         // If localStorage is empty, just use the initial list
-        loadedMovies = INITIAL_MOVIES;
+        finalMovies = INITIAL_MOVIES;
       }
-      
-      // Ensure that all movies from the initial seed data are present.
-      // This adds new movies from updates without overwriting user's existing data.
-      const loadedMovieIds = new Set(loadedMovies.map(m => m.id));
-      const missingInitialMovies = INITIAL_MOVIES.filter(
-        initialMovie => !loadedMovieIds.has(initialMovie.id)
-      );
-
-      const finalMovies = [...missingInitialMovies, ...loadedMovies];
       
       setMovies(finalMovies);
 
