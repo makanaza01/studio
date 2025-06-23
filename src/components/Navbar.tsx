@@ -9,7 +9,7 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu, Search, LockKeyhole, X, Download, LockOpen } from 'lucide-react';
+import { Menu, Search, LockKeyhole, X, Download, LockOpen, LogOut } from 'lucide-react';
 import { MysteryModal } from '@/components/MysteryModal';
 import { cn } from '@/lib/utils';
 import { useAdmin } from '@/components/admin/AdminProvider';
@@ -22,7 +22,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-  const { isGoldenAdmin, logout } = useAdmin();
+  const { isGoldenAdmin, logout: logoutAdmin } = useAdmin();
   const { toast } = useToast();
 
   const handleSearchSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -46,9 +46,9 @@ export function Navbar() {
     setIsSheetOpen(false); 
   }, [pathname]);
 
-  const handleLockClick = () => {
+  const handleAdminLockClick = () => {
     if (isGoldenAdmin) {
-      logout();
+      logoutAdmin();
       toast({
         title: "Admin Mode Deactivated",
         description: "You have returned to normal user mode.",
@@ -56,6 +56,18 @@ export function Navbar() {
     } else {
       setIsMysteryModalOpen(true);
     }
+  };
+
+  const handleLogout = () => {
+    // AuthGuard will listen for this and handle the redirect.
+    localStorage.removeItem('roflixUser');
+    logoutAdmin(); // Also log out of admin mode if active
+    toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+    });
+    // Manually trigger a storage event for the AuthGuard in the same tab to pick it up.
+    window.dispatchEvent(new Event("storage"));
   };
 
   return (
@@ -90,19 +102,6 @@ export function Navbar() {
               </form>
 
               <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleLockClick}
-                aria-label={isGoldenAdmin ? "Exit Admin Panel" : "Open Admin Panel"}
-                className={cn(
-                  "text-muted-foreground hover:text-primary",
-                  isGoldenAdmin && "text-primary hover:text-primary/80"
-                )}
-              >
-                {isGoldenAdmin ? <LockOpen className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />}
-              </Button>
-              
-              <Button
                 asChild
                 variant="ghost"
                 size="icon"
@@ -112,6 +111,29 @@ export function Navbar() {
                 <Link href="/downloads">
                   <Download className="h-5 w-5" />
                 </Link>
+              </Button>
+              
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleAdminLockClick}
+                aria-label={isGoldenAdmin ? "Exit Admin Panel" : "Open Admin Panel"}
+                className={cn(
+                  "text-muted-foreground hover:text-primary",
+                  isGoldenAdmin && "text-primary hover:text-primary/80"
+                )}
+              >
+                {isGoldenAdmin ? <LockOpen className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />}
+              </Button>
+
+               <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleLogout}
+                aria-label="Logout"
+                className="text-muted-foreground hover:text-destructive"
+              >
+                <LogOut className="h-5 w-5" />
               </Button>
 
 
@@ -152,6 +174,10 @@ export function Navbar() {
                             My Downloads
                           </Link>
                         </SheetClose>
+                        <button onClick={() => { handleLogout(); setIsSheetOpen(false); }} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-destructive hover:text-destructive-foreground">
+                            <LogOut className="h-5 w-5" />
+                            Logout
+                        </button>
                       </nav>
                     </div>
                   </SheetContent>
