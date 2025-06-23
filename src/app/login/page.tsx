@@ -18,7 +18,8 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email && password) {
+    // Check against specific credentials for demo purposes
+    if (email === 'admin@roflix.com' && password === 'password') {
       // Simulate successful login
       localStorage.setItem('roflixUser', 'true');
       toast({
@@ -31,7 +32,7 @@ export default function LoginPage() {
     } else {
       toast({
         title: 'Login Failed',
-        description: 'Please enter both email and password.',
+        description: 'Invalid email or password. Please try again.',
         variant: 'destructive',
       });
     }
@@ -110,6 +111,15 @@ export default function LoginPage() {
             Add Account
           </Button>
         </CardFooter>
+      </Card>
+      <Card className="w-full max-w-lg mt-4 bg-card border-primary/20">
+        <CardHeader>
+            <CardTitle className="text-base font-semibold text-center text-primary">Demo Credentials</CardTitle>
+        </CardHeader>
+        <CardContent className="text-sm text-center text-muted-foreground">
+          <p>Email: <span className="font-mono text-primary/90">admin@roflix.com</span></p>
+          <p>Password: <span className="font-mono text-primary/90">password</span></p>
+        </CardContent>
       </Card>
     </div>
   );
