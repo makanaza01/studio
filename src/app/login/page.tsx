@@ -10,6 +10,15 @@ import { Logo } from '@/components/Logo';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 
+// We'll check against accounts stored in localStorage
+interface UserAccount {
+  email: string;
+  // In a real app, this would be a securely generated hash.
+  // Here we just prepend a string to simulate it.
+  passwordHash: string;
+}
+
+
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
@@ -18,23 +27,49 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Check against specific credentials for demo purposes
+    
+    // First, check for the hardcoded admin credentials
     if (email === 'admin@roflix.com' && password === 'password') {
-      // Simulate successful login
       localStorage.setItem('roflixUser', 'true');
       toast({
         title: 'Login Successful',
-        description: 'Welcome back to Roflix!',
+        description: 'Welcome back, Admin!',
       });
-      // Dispatch a storage event to notify the AuthGuard in the same tab
       window.dispatchEvent(new Event("storage"));
       router.push('/');
-    } else {
-      toast({
-        title: 'Login Failed',
-        description: 'Invalid email or password. Please try again.',
-        variant: 'destructive',
-      });
+      return;
+    }
+
+    // Next, check against accounts created via the signup page
+    try {
+        const storedUsersRaw = localStorage.getItem('roflixAccounts');
+        const storedUsers: UserAccount[] = storedUsersRaw ? JSON.parse(storedUsersRaw) : [];
+
+        const user = storedUsers.find(u => u.email === email);
+
+        // Simulate checking the "hashed" password
+        if (user && user.passwordHash === `sim_hash_${password}`) {
+            localStorage.setItem('roflixUser', 'true');
+            toast({
+                title: 'Login Successful',
+                description: 'Welcome back to Roflix!',
+            });
+            window.dispatchEvent(new Event("storage"));
+            router.push('/');
+        } else {
+            toast({
+                title: 'Login Failed',
+                description: 'Invalid email or password. Please try again.',
+                variant: 'destructive',
+            });
+        }
+    } catch (error) {
+        console.error("Login error:", error);
+        toast({
+            title: 'An Error Occurred',
+            description: 'Could not log you in. Please try again later.',
+            variant: 'destructive',
+        });
     }
   };
 
