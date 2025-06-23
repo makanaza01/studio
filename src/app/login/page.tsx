@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -9,6 +10,15 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Logo } from '@/components/Logo';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 // We'll check against accounts stored in localStorage
 interface UserAccount {
@@ -24,6 +34,8 @@ export default function LoginPage() {
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
+  const [resetEmail, setResetEmail] = useState('');
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,6 +85,47 @@ export default function LoginPage() {
     }
   };
 
+  const handlePasswordReset = () => {
+    if (!resetEmail) {
+        toast({ title: 'Email Required', description: 'Please enter your email address.', variant: 'destructive'});
+        return;
+    }
+
+    try {
+        const storedUsersRaw = localStorage.getItem('roflixAccounts');
+        let storedUsers: UserAccount[] = storedUsersRaw ? JSON.parse(storedUsersRaw) : [];
+
+        const userIndex = storedUsers.findIndex(u => u.email === resetEmail);
+
+        if (userIndex !== -1) {
+            const newPassword = 'password123';
+            storedUsers[userIndex].passwordHash = `sim_hash_${newPassword}`;
+            localStorage.setItem('roflixAccounts', JSON.stringify(storedUsers));
+            
+            toast({
+                title: 'Password "Reset"',
+                description: `The password for ${resetEmail} has been reset to "${newPassword}".`,
+            });
+            setIsResetDialogOpen(false); // Close the dialog
+            setResetEmail(''); // Clear the input
+        } else {
+            toast({
+                title: 'User Not Found',
+                description: 'No account found with that email address.',
+                variant: 'destructive',
+            });
+        }
+    } catch (error) {
+        console.error("Password reset error:", error);
+        toast({
+            title: 'An Error Occurred',
+            description: 'Could not reset password. Please try again later.',
+            variant: 'destructive',
+        });
+    }
+  };
+
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="absolute top-8 left-8">
@@ -117,9 +170,35 @@ export default function LoginPage() {
             <div className="space-y-2">
                 <div className="flex items-center justify-between">
                     <Label htmlFor="password">Password</Label>
-                    <Link href="#" className="text-sm text-primary hover:underline">
-                        Forgot Password?
-                    </Link>
+                     <Dialog open={isResetDialogOpen} onOpenChange={setIsResetDialogOpen}>
+                      <DialogTrigger asChild>
+                        <Button variant="link" type="button" className="text-sm p-0 h-auto text-primary hover:underline">
+                          Forgot Password?
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="sm:max-w-md">
+                          <DialogHeader>
+                              <DialogTitle>Reset Password (Demo)</DialogTitle>
+                              <DialogDescription>
+                                  Enter your email to reset your password to a default value ('password123'). In a real app, this would send a reset link.
+                              </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-2">
+                              <Label htmlFor="reset-email" className="sr-only">Email</Label>
+                              <Input
+                                  id="reset-email"
+                                  type="email"
+                                  placeholder="you@example.com"
+                                  value={resetEmail}
+                                  onChange={(e) => setResetEmail(e.target.value)}
+                              />
+                          </div>
+                          <DialogFooter>
+                              <Button type="button" variant="outline" onClick={() => setIsResetDialogOpen(false)}>Cancel</Button>
+                              <Button type="button" onClick={handlePasswordReset}>Reset Password</Button>
+                          </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
                 </div>
               <Input 
                 id="password" 
