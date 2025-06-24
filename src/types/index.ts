@@ -5,6 +5,15 @@ export interface Episode {
   embeddingAllowed?: boolean;
 }
 
+export interface Comment {
+  id: string;
+  movieId: string;
+  author: string;
+  text: string;
+  timestamp: number;
+  avatarUrl: string;
+}
+
 export interface Movie {
   id: string;
   title: string;

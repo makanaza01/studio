@@ -14,6 +14,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { useAdmin } from '@/components/admin/AdminProvider';
 import { useToast } from '@/hooks/use-toast';
+import { CommentsSection } from '@/components/CommentsSection';
 
 
 export default function MovieDetailsPage() {
@@ -219,6 +220,8 @@ export default function MovieDetailsPage() {
           </div>
         </div>
       )}
+      
+      <CommentsSection movieId={movie.id} />
     </div>
   );
 }
