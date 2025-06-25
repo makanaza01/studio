@@ -209,15 +209,6 @@ export default function LoginPage() {
           </Button>
         </CardFooter>
       </Card>
-      <Card className="w-full max-w-sm mt-4 bg-card border-primary/20">
-        <CardHeader>
-            <CardTitle className="text-base font-semibold text-center text-primary">Demo Credentials</CardTitle>
-        </CardHeader>
-        <CardContent className="text-sm text-center text-muted-foreground">
-          <p>Email: <span className="font-mono text-primary/90">admin@roflix.com</span></p>
-          <p>Password: <span className="font-mono text-primary/90">password</span></p>
-        </CardContent>
-      </Card>
     </div>
   );
 }
