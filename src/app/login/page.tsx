@@ -131,31 +131,14 @@ export default function LoginPage() {
       <div className="absolute top-8 left-8">
         <Logo />
       </div>
-      <Card className="w-full max-w-lg shadow-2xl">
+      <Card className="w-full max-w-sm shadow-2xl">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-headline text-primary">
-            🔥 Welcome to Roflix 🔥
+            Roflix
           </CardTitle>
-          <CardDescription className="pt-2 text-base text-muted-foreground">
-            Your Roblox Movie & Series Streaming Hub
-          </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="text-sm text-foreground/80 space-y-3 text-left">
-            <p>
-              Sign in to explore epic Roblox content — from thrillers and comedies to mystery-packed series made by creators like Tan Feelz, Makanaza, and more.
-            </p>
-            <p>
-              🎮 Whether you're watching solo or sharing the screen with your squad, Roflix lets you stream, save favorites, and pick up right where you left off.
-            </p>
-            <p>
-              ➕ Use "Add Account" to switch between profiles — perfect for friends or family using the same device.
-            </p>
-             <p>
-              Ready to get started? Log in below or create a free account to start streaming!
-            </p>
-          </div>
-          <form onSubmit={handleLogin} className="space-y-4 pt-4">
+        <CardContent>
+          <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -226,7 +209,7 @@ export default function LoginPage() {
           </Button>
         </CardFooter>
       </Card>
-      <Card className="w-full max-w-lg mt-4 bg-card border-primary/20">
+      <Card className="w-full max-w-sm mt-4 bg-card border-primary/20">
         <CardHeader>
             <CardTitle className="text-base font-semibold text-center text-primary">Demo Credentials</CardTitle>
         </CardHeader>
