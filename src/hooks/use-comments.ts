@@ -5,31 +5,13 @@ import { useState, useEffect, useCallback } from 'react';
 import type { Comment } from '@/types';
 import { useToast } from './use-toast';
 import type { UserProfile } from './use-user-profile';
+import { moderateText } from '@/ai/flows/moderate-text-flow';
 
 const COMMENTS_STORAGE_KEY_PREFIX = 'roflixComments_';
 const USER_PROFILE_KEY = 'roflixUserProfile';
 
 const DEFAULT_AVATAR = 'https://i.pravatar.cc/40?u=guest';
 const DEFAULT_NAME = 'Guest User';
-
-// Simulated list of inappropriate words for local moderation
-const blocklist = ['spam', 'spoiler', 'profanity', 'harassment'];
-
-// Simulated moderation function to replace the AI service call
-function simulatedModerateText(text: string): { isAppropriate: boolean; reason: string } {
-  const lowerCaseText = text.toLowerCase();
-  const foundWord = blocklist.find(word => lowerCaseText.includes(word));
-
-  if (foundWord) {
-    return {
-      isAppropriate: false,
-      reason: `Your comment was blocked because it contains prohibited content.`,
-    };
-  }
-
-  return { isAppropriate: true, reason: '' };
-}
-
 
 function getComments(movieId: string): Comment[] {
   if (typeof window === 'undefined') {
@@ -121,13 +103,9 @@ export function useComments(movieId: string) {
   const postComment = useCallback(async (text: string) => {
     if (!text.trim()) return;
     setIsPosting(true);
-
-    // Simulate a brief delay to mimic an API call
-    await new Promise(resolve => setTimeout(resolve, 500));
     
     try {
-      // Use the simulated local moderation instead of the AI service
-      const moderationResult = simulatedModerateText(text);
+      const moderationResult = await moderateText(text);
 
       if (!moderationResult.isAppropriate) {
         toast({
@@ -147,7 +125,7 @@ export function useComments(movieId: string) {
       console.error('Error posting comment:', error);
       toast({
         title: "Error",
-        description: "Could not post comment.",
+        description: "Could not post comment. The moderation service may be unavailable.",
         variant: 'destructive',
       });
     } finally {
