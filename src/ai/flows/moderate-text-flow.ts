@@ -9,7 +9,9 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-const ModerateTextInputSchema = z.string();
+const ModerateTextInputSchema = z.object({
+  text: z.string(),
+});
 
 const ModerateTextOutputSchema = z.object({
   isAppropriate: z.boolean().describe('Whether the text is appropriate or not.'),
@@ -19,7 +21,7 @@ export type ModerateTextOutput = z.infer<typeof ModerateTextOutputSchema>;
 
 
 export async function moderateText(text: string): Promise<ModerateTextOutput> {
-  return moderateTextFlow(text);
+  return moderateTextFlow({ text });
 }
 
 const moderationPrompt = ai.definePrompt({
@@ -37,7 +39,7 @@ The following are STRICTLY PROHIBITED:
 
 Evaluate the following comment and determine if it violates any of these rules. If it does, set isAppropriate to false and provide a brief, user-friendly reason. If it is appropriate, set isAppropriate to true.
 
-Comment: {{{input}}}`,
+Comment: {{{text}}}`,
   // We relax the safety settings here so the model can evaluate potentially
   // inappropriate content without being blocked by the default safety filters.
   config: {
