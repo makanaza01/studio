@@ -5,7 +5,6 @@ import { useState, useEffect, useCallback } from 'react';
 import type { Comment } from '@/types';
 import { useToast } from './use-toast';
 import type { UserProfile } from './use-user-profile';
-// Removed: import { moderateText } from '@/ai/flows/moderate-text-flow';
 
 const COMMENTS_STORAGE_KEY_PREFIX = 'roflixComments_';
 const USER_PROFILE_KEY = 'roflixUserProfile';
@@ -104,28 +103,15 @@ export function useComments(movieId: string) {
     if (!text.trim()) return;
     setIsPosting(true);
 
-    // --- Simulated Moderation ---
-    const inappropriateWords = ['badword', 'curse', 'offensive', 'stupid', 'idiot', 'hate', 'kill', 'die'];
-    const isAppropriate = !inappropriateWords.some(word => text.toLowerCase().includes(word));
-    // --- End Simulated Moderation ---
-
     // Using a short delay to simulate network latency for a better UX
     await new Promise(resolve => setTimeout(resolve, 500));
-
-    if (!isAppropriate) {
-      toast({
-        title: "Comment Blocked",
-        description: "Your comment contains inappropriate language and was not posted.",
-        variant: 'destructive',
-      });
-    } else {
-      saveComment(movieId, text);
-      fetchComments();
-      toast({
-        title: "Comment Posted",
-        description: "Your comment has been added successfully.",
-      });
-    }
+    
+    saveComment(movieId, text);
+    fetchComments(); // Re-fetch to update the UI immediately
+    toast({
+      title: "Comment Posted",
+      description: "Your comment has been added successfully.",
+    });
     
     setIsPosting(false);
   }, [movieId, fetchComments, toast]);
