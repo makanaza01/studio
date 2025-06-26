@@ -8,7 +8,7 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu, Search, LockKeyhole, X, Download, LockOpen, LogOut, User } from 'lucide-react';
+import { Menu, Search, LockKeyhole, X, Download, LockOpen, LogOut, User, Heart } from 'lucide-react';
 import { MysteryModal } from '@/components/MysteryModal';
 import { cn } from '@/lib/utils';
 import { useAdmin } from '@/components/admin/AdminProvider';
@@ -138,6 +138,9 @@ export function Navbar() {
                   <DropdownMenuItem asChild>
                     <Link href="/downloads"><Download className="mr-2 h-4 w-4" />My Downloads</Link>
                   </DropdownMenuItem>
+                   <DropdownMenuItem asChild>
+                    <Link href="/liked"><Heart className="mr-2 h-4 w-4" />My Liked Videos</Link>
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
                     <LogOut className="mr-2 h-4 w-4" />
@@ -188,6 +191,12 @@ export function Navbar() {
                            <Link href="/downloads" className="flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
                             <Download className="h-5 w-5" />
                             My Downloads
+                          </Link>
+                        </SheetClose>
+                         <SheetClose asChild>
+                           <Link href="/liked" className="flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+                            <Heart className="h-5 w-5" />
+                            My Liked Videos
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
