@@ -1,11 +1,16 @@
+
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
 import type { Comment } from '@/types';
 import { useToast } from './use-toast';
-// import { moderateText } from '@/ai/flows/moderate-text-flow'; // AI moderation is disabled due to service suspension
+import type { UserProfile } from './use-user-profile';
 
 const COMMENTS_STORAGE_KEY_PREFIX = 'roflixComments_';
+const USER_PROFILE_KEY = 'roflixUserProfile';
+
+const DEFAULT_AVATAR = 'https://i.pravatar.cc/40?u=guest';
+const DEFAULT_NAME = 'Guest User';
 
 // Simulated list of inappropriate words for local moderation
 const blocklist = ['spam', 'spoiler', 'profanity', 'harassment'];
@@ -42,11 +47,28 @@ function getComments(movieId: string): Comment[] {
 }
 
 function saveComment(movieId: string, text: string): Comment {
+  let author = DEFAULT_NAME;
+  let avatarUrl = DEFAULT_AVATAR;
+
+  // Read profile directly from storage for the comment action
+  if (typeof window !== 'undefined') {
+      try {
+          const profileData = localStorage.getItem(USER_PROFILE_KEY);
+          if (profileData) {
+              const profile: UserProfile = JSON.parse(profileData);
+              author = profile.name || DEFAULT_NAME;
+              avatarUrl = profile.avatarDataUrl || DEFAULT_AVATAR;
+          }
+      } catch (e) {
+          console.error("Could not get user profile for comment", e);
+      }
+  }
+
   const newComment: Comment = {
     id: Date.now().toString(),
     movieId,
-    author: 'Guest User', // Simple author for now
-    avatarUrl: `https://i.pravatar.cc/40?u=${Date.now()}`, // Random avatar for variety
+    author,
+    avatarUrl,
     text,
     timestamp: Date.now(),
   };

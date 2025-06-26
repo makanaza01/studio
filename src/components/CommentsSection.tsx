@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MessageSquare, Send, Loader2 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
+import { useUserProfile } from '@/hooks/use-user-profile';
 
 interface CommentsSectionProps {
   movieId: string;
@@ -16,6 +17,7 @@ interface CommentsSectionProps {
 
 export function CommentsSection({ movieId }: CommentsSectionProps) {
   const { comments, postComment, isPosting } = useComments(movieId);
+  const { profile } = useUserProfile(); // Get current user's profile
   const [newCommentText, setNewCommentText] = useState('');
   
   const handleSubmit = (e: React.FormEvent) => {
@@ -38,8 +40,8 @@ export function CommentsSection({ movieId }: CommentsSectionProps) {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 mb-8">
           <div className="flex gap-4 items-start">
              <Avatar>
-                <AvatarImage src="https://i.pravatar.cc/40?u=guest" alt="Guest Avatar" data-ai-hint="user avatar" />
-                <AvatarFallback>G</AvatarFallback>
+                <AvatarImage src={profile.avatarDataUrl} alt="Your Avatar" data-ai-hint="user avatar" />
+                <AvatarFallback>{profile.name.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
             <Textarea
               placeholder="Add a public comment..."

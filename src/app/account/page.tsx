@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, ChangeEvent, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,6 +20,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useUserProfile } from '@/hooks/use-user-profile';
 
 interface UserAccount {
   email: string;
@@ -28,12 +30,43 @@ interface UserAccount {
 
 export default function AccountPage() {
   const { toast } = useToast();
-  const [currentUserEmail, setCurrentUserEmail] = useState('user@example.com'); // Placeholder
+  const { profile, updateUserProfile } = useUserProfile();
+  const [currentUserEmail] = useState('user@example.com'); // Placeholder
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
-  // In a real app, you'd get the current user's email from your auth context.
-  // We'll just use a placeholder for this demo.
+  // Local state for form inputs, initialized from the profile hook
+  const [userName, setUserName] = useState(profile.name);
+  const [avatarPreview, setAvatarPreview] = useState(profile.avatarDataUrl);
+
+  // Effect to sync local state if the profile changes from another tab/component
+  useEffect(() => {
+    setUserName(profile.name);
+    setAvatarPreview(profile.avatarDataUrl);
+  }, [profile]);
+
+
+  const handleProfileUpdate = () => {
+    // Only update if there are changes
+    if (userName !== profile.name || avatarPreview !== profile.avatarDataUrl) {
+      updateUserProfile({ name: userName, avatarDataUrl: avatarPreview });
+      toast({
+        title: 'Profile Updated',
+        description: 'Your name and profile picture have been saved.',
+      });
+    }
+  };
+
+  const handleAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAvatarPreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handlePasswordChange = () => {
     if (newPassword !== confirmPassword) {
@@ -48,9 +81,6 @@ export default function AccountPage() {
     try {
         const storedUsersRaw = localStorage.getItem('roflixAccounts');
         let storedUsers: UserAccount[] = storedUsersRaw ? JSON.parse(storedUsersRaw) : [];
-
-        // This demo assumes we're changing the password for the *first* created user.
-        // A real implementation would require the current password or a secure token.
         const userIndex = 0; // Simplified for demo
 
         if (userIndex !== -1 && storedUsers.length > 0) {
@@ -92,15 +122,33 @@ export default function AccountPage() {
       <Card>
         <CardHeader>
           <CardTitle>Profile Information</CardTitle>
-          <CardDescription>Your personal account details.</CardDescription>
+          <CardDescription>Update your public profile details. Your name and picture will appear in comments.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-6">
+            <div className="flex items-center gap-6">
+                <Avatar className="h-24 w-24">
+                    <AvatarImage src={avatarPreview} alt="User avatar" data-ai-hint="user avatar" />
+                    <AvatarFallback>{userName.charAt(0).toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <div className="flex-grow space-y-2">
+                    <Label htmlFor="avatar-upload">Profile Picture</Label>
+                    <Input id="avatar-upload" type="file" accept="image/*" onChange={handleAvatarChange} />
+                    <p className="text-xs text-muted-foreground">Upload a new image for your profile.</p>
+                </div>
+            </div>
+            <div className="space-y-2">
+                <Label htmlFor="username">Display Name</Label>
+                <Input id="username" type="text" value={userName} onChange={(e) => setUserName(e.target.value)} />
+            </div>
           <div className="space-y-2">
             <Label htmlFor="email">Email Address</Label>
             <Input id="email" type="email" value={currentUserEmail} disabled />
             <p className="text-xs text-muted-foreground">Email addresses cannot be changed in this demo.</p>
           </div>
         </CardContent>
+        <CardFooter className="flex justify-end">
+            <Button onClick={handleProfileUpdate}>Save Profile</Button>
+        </CardFooter>
       </Card>
       
       <Separator className="my-8" />
