@@ -32,4 +32,5 @@ export interface Movie {
   episodes?: Episode[];
   creator?: string;
   embeddingAllowed?: boolean;
+  likes?: number;
 }

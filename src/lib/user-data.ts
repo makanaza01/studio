@@ -1,3 +1,4 @@
+
 'use client';
 
 // Helper to safely access localStorage
@@ -22,6 +23,7 @@ const safeLocalStorage = {
 
 const CONTINUE_WATCHING_KEY = 'roflixContinueWatching';
 const DOWNLOADED_MOVIES_KEY = 'roflixDownloadedMovies';
+const LIKED_MOVIES_KEY = 'roflixLikedMovies';
 
 // --- Continue Watching ---
 
@@ -75,4 +77,34 @@ export function removeDownloadedMovieId(movieId: string): void {
   ids = ids.filter(id => id !== movieId);
   safeLocalStorage.setItem(DOWNLOADED_MOVIES_KEY, JSON.stringify(ids));
   window.dispatchEvent(new Event('roflixDownloadsChanged'));
+}
+
+
+// --- Likes ---
+
+export function getLikedMovieIds(): string[] {
+  const data = safeLocalStorage.getItem(LIKED_MOVIES_KEY);
+  return data ? JSON.parse(data) : [];
+}
+
+export function isMovieLiked(movieId: string): boolean {
+  if (!movieId) return false;
+  const ids = getLikedMovieIds();
+  return ids.includes(movieId);
+}
+
+export function addLikedMovieId(movieId: string): void {
+  if (isMovieLiked(movieId) || !movieId) return;
+  const ids = getLikedMovieIds();
+  ids.push(movieId);
+  safeLocalStorage.setItem(LIKED_MOVIES_KEY, JSON.stringify(ids));
+  window.dispatchEvent(new Event('roflixLikesChanged'));
+}
+
+export function removeLikedMovieId(movieId: string): void {
+  if (!movieId) return;
+  let ids = getLikedMovieIds();
+  ids = ids.filter(id => id !== movieId);
+  safeLocalStorage.setItem(LIKED_MOVIES_KEY, JSON.stringify(ids));
+  window.dispatchEvent(new Event('roflixLikesChanged'));
 }

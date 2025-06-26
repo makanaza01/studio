@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
@@ -20,6 +21,7 @@ interface AdminContextType {
   addMovie: (movie: Movie) => void;
   updateMovie: (id: string, updates: Partial<Movie>) => void;
   deleteMovie: (id: string) => void;
+  toggleLike: (movieId: string, isLiked: boolean) => void;
 }
 
 const AdminContext = createContext<AdminContextType | null>(null);
@@ -140,8 +142,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addMovie = useCallback((movie: Movie) => {
-    setMovies(currentMovies => [movie, ...currentMovies]);
+    const newMovie = { ...movie, likes: movie.likes || 0 };
+    setMovies(currentMovies => [newMovie, ...currentMovies]);
   }, []);
+  
 
   const updateMovie = useCallback((id: string, updates: Partial<Movie>) => {
     setMovies(currentMovies => 
@@ -151,6 +155,20 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   const deleteMovie = useCallback((id: string) => {
     setMovies(currentMovies => currentMovies.filter(m => m.id !== id));
+  }, []);
+
+  const toggleLike = useCallback((movieId: string, isLiked: boolean) => {
+    setMovies(currentMovies =>
+      currentMovies.map(m => {
+        if (m.id === movieId) {
+          const currentLikes = m.likes || 0;
+          // if isLiked is true, it means we are adding a like
+          const newLikes = isLiked ? currentLikes + 1 : Math.max(0, currentLikes - 1);
+          return { ...m, likes: newLikes };
+        }
+        return m;
+      })
+    );
   }, []);
   
   const value = {
@@ -164,6 +182,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     addMovie,
     updateMovie,
     deleteMovie,
+    toggleLike,
   };
 
   return (

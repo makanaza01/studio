@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Link from 'next/link';
@@ -9,11 +8,20 @@ import { Logo } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu, Search, LockKeyhole, X, Download, LockOpen, LogOut } from 'lucide-react';
+import { Menu, Search, LockKeyhole, X, Download, LockOpen, LogOut, User } from 'lucide-react';
 import { MysteryModal } from '@/components/MysteryModal';
 import { cn } from '@/lib/utils';
 import { useAdmin } from '@/components/admin/AdminProvider';
 import { useToast } from '@/hooks/use-toast';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
 
 export function Navbar() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -100,18 +108,6 @@ export function Navbar() {
                   <Search className="h-4 w-4" />
                 </Button>
               </form>
-
-              <Button
-                asChild
-                variant="ghost"
-                size="icon"
-                aria-label="View Downloads"
-                className="text-muted-foreground hover:text-primary"
-              >
-                <Link href="/downloads">
-                  <Download className="h-5 w-5" />
-                </Link>
-              </Button>
               
               <Button
                 variant="ghost"
@@ -119,22 +115,36 @@ export function Navbar() {
                 onClick={handleAdminLockClick}
                 aria-label={isGoldenAdmin ? "Exit Admin Panel" : "Open Admin Panel"}
                 className={cn(
-                  "text-muted-foreground hover:text-primary",
+                  "hidden sm:inline-flex text-muted-foreground hover:text-primary",
                   isGoldenAdmin && "text-primary hover:text-primary/80"
                 )}
               >
                 {isGoldenAdmin ? <LockOpen className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />}
               </Button>
 
-               <Button
-                variant="ghost"
-                size="icon"
-                onClick={handleLogout}
-                aria-label="Logout"
-                className="text-muted-foreground hover:text-destructive"
-              >
-                <LogOut className="h-5 w-5" />
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">Open user menu</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="/account"><User className="mr-2 h-4 w-4" />Manage Account</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/downloads"><Download className="mr-2 h-4 w-4" />My Downloads</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
 
 
               <div className="md:hidden">
@@ -168,11 +178,23 @@ export function Navbar() {
                         </Button>
                       </form>
                       <nav className="flex flex-col space-y-2">
+                        <SheetClose asChild>
+                           <Link href="/account" className="flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+                            <User className="h-5 w-5" />
+                            Manage Account
+                          </Link>
+                        </SheetClose>
                          <SheetClose asChild>
                            <Link href="/downloads" className="flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
                             <Download className="h-5 w-5" />
                             My Downloads
                           </Link>
+                        </SheetClose>
+                        <SheetClose asChild>
+                           <button onClick={handleAdminLockClick} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-accent hover:text-accent-foreground">
+                            {isGoldenAdmin ? <LockOpen className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />}
+                            {isGoldenAdmin ? "Exit Admin Mode" : "Admin Panel"}
+                          </button>
                         </SheetClose>
                         <button onClick={() => { handleLogout(); setIsSheetOpen(false); }} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-muted-foreground hover:bg-destructive hover:text-destructive-foreground">
                             <LogOut className="h-5 w-5" />

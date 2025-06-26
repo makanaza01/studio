@@ -7,29 +7,22 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { MessageSquare, Send } from 'lucide-react';
+import { MessageSquare, Send, Loader2 } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import { useToast } from '@/hooks/use-toast';
-
 
 interface CommentsSectionProps {
   movieId: string;
 }
 
 export function CommentsSection({ movieId }: CommentsSectionProps) {
-  const { comments, postComment } = useComments(movieId);
+  const { comments, postComment, isPosting } = useComments(movieId);
   const [newCommentText, setNewCommentText] = useState('');
-  const { toast } = useToast();
-
+  
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newCommentText.trim()) {
+    if (newCommentText.trim() && !isPosting) {
       postComment(newCommentText);
       setNewCommentText('');
-      toast({
-        title: "Comment Posted",
-        description: "Your comment has been added successfully.",
-      });
     }
   };
 
@@ -54,12 +47,22 @@ export function CommentsSection({ movieId }: CommentsSectionProps) {
               onChange={(e) => setNewCommentText(e.target.value)}
               rows={2}
               className="flex-grow bg-input"
+              disabled={isPosting}
             />
           </div>
           <div className="flex justify-end">
-            <Button type="submit" disabled={!newCommentText.trim()}>
-              <Send className="mr-2 h-4 w-4" />
-              Comment
+            <Button type="submit" disabled={!newCommentText.trim() || isPosting}>
+              {isPosting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Checking...
+                </>
+              ) : (
+                 <>
+                  <Send className="mr-2 h-4 w-4" />
+                  Comment
+                </>
+              )}
             </Button>
           </div>
         </form>

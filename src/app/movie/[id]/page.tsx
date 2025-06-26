@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User, Loader2, ZapOff, Zap } from 'lucide-react';
+import { Star, CalendarDays, Clock, Tv, Clapperboard, Tag, ChevronLeft, PlayCircle, Film, AlertTriangle, ListVideo, User, Loader2, ZapOff, Zap, Heart } from 'lucide-react';
 import { MovieCard } from '@/components/MovieCard';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useState, useEffect } from 'react';
@@ -15,17 +15,21 @@ import { useParams } from 'next/navigation';
 import { useAdmin } from '@/components/admin/AdminProvider';
 import { useToast } from '@/hooks/use-toast';
 import { CommentsSection } from '@/components/CommentsSection';
+import { isMovieLiked, addLikedMovieId, removeLikedMovieId } from '@/lib/user-data';
+import { cn } from '@/lib/utils';
 
 
 export default function MovieDetailsPage() {
   const params = useParams();
   const movieId = Array.isArray(params.id) ? params.id[0] : params.id;
-  const { movies, isGoldenAdmin, setMovieToEdit, updateMovie } = useAdmin();
+  const { movies, isGoldenAdmin, setMovieToEdit, updateMovie, toggleLike } = useAdmin();
   const { toast } = useToast();
 
   const [movie, setMovie] = useState<Movie | null | undefined>(undefined);
   const [relatedMovies, setRelatedMovies] = useState<Movie[]>([]);
+  const [isLiked, setIsLiked] = useState(false);
 
+  // Effect to find the movie and set related content
   useEffect(() => {
     const findMovie = () => {
       if (!movieId) return;
@@ -46,6 +50,20 @@ export default function MovieDetailsPage() {
     findMovie();
   }, [movieId, movies]);
 
+  // Effect to check liked status
+  useEffect(() => {
+    if (movieId) {
+      setIsLiked(isMovieLiked(movieId));
+    }
+     const handleLikeChange = () => {
+        if(movieId) setIsLiked(isMovieLiked(movieId));
+    };
+    window.addEventListener('roflixLikesChanged', handleLikeChange);
+    return () => {
+        window.removeEventListener('roflixLikesChanged', handleLikeChange);
+    };
+  }, [movieId]);
+
   const handleToggleTrending = () => {
     if (!movie) return;
     const newFeaturedState = !movie.isFeatured;
@@ -55,6 +73,19 @@ export default function MovieDetailsPage() {
       description: `"${movie.title}" is ${newFeaturedState ? 'now' : 'no longer'} featured on the homepage.`,
     });
   };
+
+  const handleToggleLike = () => {
+    if (!movie) return;
+    const newLikedState = !isLiked;
+    setIsLiked(newLikedState);
+    if (newLikedState) {
+      addLikedMovieId(movie.id);
+    } else {
+      removeLikedMovieId(movie.id);
+    }
+    toggleLike(movie.id, newLikedState);
+  };
+
 
   if (movie === undefined) {
     return (
@@ -135,6 +166,9 @@ export default function MovieDetailsPage() {
                 <User className="w-4 h-4 mr-1.5 text-primary" /> {movie.creator}
               </span>
             )}
+             <span className="flex items-center text-accent">
+                <Heart className="w-4 h-4 mr-1.5" /> {(movie.likes || 0).toLocaleString()}
+            </span>
           </div>
           <p className="text-base md:text-lg text-foreground/80 mb-6">{movie.description}</p>
           
@@ -171,6 +205,10 @@ export default function MovieDetailsPage() {
                 </Link>
               </Button>
             )}
+             <Button onClick={handleToggleLike} size="lg" variant="outline" className="w-full sm:w-auto">
+                <Heart className={cn("mr-2 h-6 w-6", isLiked && "fill-destructive text-destructive")} />
+                {isLiked ? 'Liked' : 'Like'}
+            </Button>
           </div>
           
           {!(movie.videoId || movie.trailerId || movie.movieFile || (movie.episodes && movie.episodes.length > 0)) && (

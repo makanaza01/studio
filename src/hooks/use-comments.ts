@@ -3,6 +3,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import type { Comment } from '@/types';
+import { moderateText } from '@/ai/flows/moderate-text-flow';
+import { useToast } from './use-toast';
 
 const COMMENTS_STORAGE_KEY_PREFIX = 'roflixComments_';
 
@@ -21,7 +23,7 @@ function getComments(movieId: string): Comment[] {
   }
 }
 
-function addComment(movieId: string, text: string): Comment {
+function saveComment(movieId: string, text: string): Comment {
   const newComment: Comment = {
     id: Date.now().toString(),
     movieId,
@@ -44,6 +46,8 @@ function addComment(movieId: string, text: string): Comment {
 
 export function useComments(movieId: string) {
   const [comments, setComments] = useState<Comment[]>([]);
+  const [isPosting, setIsPosting] = useState(false);
+  const { toast } = useToast();
 
   const fetchComments = useCallback(() => {
     setComments(getComments(movieId));
@@ -74,11 +78,36 @@ export function useComments(movieId: string) {
     };
   }, [movieId, fetchComments]);
 
-  const postComment = useCallback((text: string) => {
+  const postComment = useCallback(async (text: string) => {
     if (!text.trim()) return;
-    addComment(movieId, text);
-    fetchComments(); // Immediately update the state for the current component
-  }, [movieId, fetchComments]);
+    setIsPosting(true);
+    try {
+      const moderationResult = await moderateText(text);
+      if (moderationResult.isAppropriate) {
+        saveComment(movieId, text);
+        fetchComments(); // Immediately update the state for the current component
+         toast({
+          title: "Comment Posted",
+          description: "Your comment has been added successfully.",
+        });
+      } else {
+        toast({
+          title: "Comment Blocked",
+          description: `Reason: ${moderationResult.reason || 'This comment violates our community guidelines.'}`,
+          variant: 'destructive',
+        });
+      }
+    } catch (error) {
+      console.error('Error moderating comment:', error);
+      toast({
+        title: "Error",
+        description: "Could not post comment due to an unexpected error.",
+        variant: 'destructive',
+      });
+    } finally {
+      setIsPosting(false);
+    }
+  }, [movieId, fetchComments, toast]);
 
-  return { comments, postComment };
+  return { comments, postComment, isPosting };
 }

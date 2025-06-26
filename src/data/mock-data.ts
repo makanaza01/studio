@@ -33,6 +33,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'gZX1-1LDTy4',
     trailerId: 'fKWHxs4zPEI',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'the-caller-part-1',
@@ -47,6 +48,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'BgYHV96de2A',
     trailerId: 'HuGO7EYMUjs',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'the-caller-part-2',
@@ -60,6 +62,7 @@ export const INITIAL_MOVIES: Movie[] = [
     type: 'Movie',
     isFeatured: true,
     videoId: 'ibDiMGXPZ0w',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'wicked',
@@ -75,6 +78,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'lPssE30hBKM',
     trailerId: 'lPssE30hBKM',
     creator: 'Universal Pictures',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'final-destination',
@@ -89,7 +93,8 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: '_kDrZlN2xcI',
     trailerId: '-sWc9Y__Mkc',
-    creator: 'Roblox-horror-films'
+    creator: 'Roblox-horror-films',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'm3gan',
@@ -105,6 +110,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'FG2YRbs2xcI',
     trailerId: 'ar8a8NNBVLs',
     creator: "makanaza'sproduction",
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'blue-beetle',
@@ -120,6 +126,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'IiFXkT6OcTg',
     trailerId: 'ZNNln7cJ5p4',
     creator: "makanaza'sproduction",
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'roblox-secret-santa',
@@ -134,6 +141,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'rTXqeCHakf4',
     creator: 'jenstine',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'frenemies',
@@ -148,6 +156,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     trailerId: '_6BoMhSvW4w',
     creator: 'jenstine',
+    likes: Math.floor(Math.random() * 1000),
     episodes: [
       { title: 'Episode 1', videoId: 'mf-6w_8llF4' },
       { title: 'Episode 2', videoId: 'm1IxRAZP6Ac' },
@@ -176,6 +185,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'TLIdWuk_qec',
     trailerId: 'cqogF_7vtnk',
     creator: 'Roblox movie maker',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'inside-out',
@@ -191,6 +201,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'h5RzNy5QxKg',
     trailerId: 'GrWkbS_nNuU',
     creator: 'Slashhousproduction',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'evil-dead',
@@ -206,6 +217,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'Bef29pd3Flw',
     trailerId: 'NYp9wlAXBI0',
     creator: 'Roblox movie maker',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'fallen-kingdom',
@@ -220,6 +232,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'WqeXQJ_sDqQ',
     trailerId: 'dBd0G4fDY10',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'scream-1',
@@ -232,7 +245,8 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '1h 51m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'uUfBHTOs7Zw'
+    videoId: 'uUfBHTOs7Zw',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'scream-2',
@@ -245,7 +259,8 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '2h 0m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'G5vLVSSQ34Y'
+    videoId: 'G5vLVSSQ34Y',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'scream-3',
@@ -258,7 +273,8 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '1h 56m',
     type: 'Movie',
     isFeatured: true,
-    videoId: '67Gt3CkIrPA'
+    videoId: '67Gt3CkIrPA',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'scream-4',
@@ -271,7 +287,8 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '1h 51m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'dWdk9VOK71g'
+    videoId: 'dWdk9VOK71g',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'scream-5',
@@ -284,7 +301,8 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '1h 54m',
     type: 'Movie',
     isFeatured: true,
-    videoId: 'nxscCZd-bp0'
+    videoId: 'nxscCZd-bp0',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'scream-6',
@@ -297,7 +315,8 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '2h 2m',
     type: 'Movie',
     isFeatured: true,
-    videoId: '0aZHJ1kK-Fc'
+    videoId: '0aZHJ1kK-Fc',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'chucktina',
@@ -312,6 +331,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 's8xwvGdg_iU',
     creator: 'Gustav_production',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'chucktina-2',
@@ -326,6 +346,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     videoId: 'agXOH_aLAjI',
     creator: 'Gustav_production',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'a-red-christmas',
@@ -340,6 +361,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'AURbuC9SFXQ',
     creator: 'Gustav_production',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'a-red-christmas-2',
@@ -355,6 +377,7 @@ export const INITIAL_MOVIES: Movie[] = [
     videoId: 'qVfNs80aXGU',
     trailerId: '5_2TOSiz3yc',
     creator: 'Gustav_production',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'bad-bitches',
@@ -368,6 +391,7 @@ export const INITIAL_MOVIES: Movie[] = [
     type: 'Show',
     isFeatured: false,
     creator: 'Red Panthers Majorette',
+    likes: Math.floor(Math.random() * 1000),
     episodes: [
       { title: 'Episode 1', videoId: 'p_LvqSjHnCw', embeddingAllowed: false },
       { title: 'Episode 2', videoId: 'DfT9UyJcuEQ', embeddingAllowed: false },
@@ -388,6 +412,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'oldyS-Ftekc',
     trailerId: 'IeKJB7jx3fQ',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'my-little-maid',
@@ -400,6 +425,7 @@ export const INITIAL_MOVIES: Movie[] = [
     duration: '1 Season',
     type: 'Show',
     isFeatured: false,
+    likes: Math.floor(Math.random() * 1000),
     episodes: [
       { title: 'Episode 1', videoId: 'QiTtW-cfYiQ' },
       { title: 'Episode 2', videoId: '9xo8uCdA_To' },
@@ -425,6 +451,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     creator: 'Roblox Bloxburg Movie',
     videoId: 'iQxNMrEuV9M',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'the-boy-next-door-2',
@@ -439,6 +466,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: true,
     creator: 'Roblox Bloxburg Movie',
     videoId: 'yHh20c4QSeE',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'cinderella',
@@ -453,6 +481,7 @@ export const INITIAL_MOVIES: Movie[] = [
     isFeatured: false,
     videoId: 'Cphe6kfy4kw',
     creator: 'Roblox Movie Maker',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'stalker',
@@ -466,6 +495,7 @@ export const INITIAL_MOVIES: Movie[] = [
     type: 'Movie',
     isFeatured: false,
     videoId: 'PI5AQKKRF0M',
+    likes: Math.floor(Math.random() * 1000),
   },
   {
     id: 'the-shadow',
@@ -479,5 +509,6 @@ export const INITIAL_MOVIES: Movie[] = [
     type: 'Movie',
     isFeatured: false,
     videoId: 'I_6ckwwQIF4',
+    likes: Math.floor(Math.random() * 1000),
   }
 ];
