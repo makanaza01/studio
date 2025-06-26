@@ -11,7 +11,7 @@ import { z } from 'zod';
 
 const ModerateTextInputSchema = z.string();
 
-export const ModerateTextOutputSchema = z.object({
+const ModerateTextOutputSchema = z.object({
   isAppropriate: z.boolean().describe('Whether the text is appropriate or not.'),
   reason: z.string().describe('The reason why the text was flagged as inappropriate. If it is appropriate, this should be an empty string.'),
 });
