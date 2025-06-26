@@ -3,9 +3,28 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Comment } from '@/types';
 import { useToast } from './use-toast';
-import { moderateText } from '@/ai/flows/moderate-text-flow';
+// import { moderateText } from '@/ai/flows/moderate-text-flow'; // AI moderation is disabled due to service suspension
 
 const COMMENTS_STORAGE_KEY_PREFIX = 'roflixComments_';
+
+// Simulated list of inappropriate words for local moderation
+const blocklist = ['spam', 'spoiler', 'profanity', 'harassment'];
+
+// Simulated moderation function to replace the AI service call
+function simulatedModerateText(text: string): { isAppropriate: boolean; reason: string } {
+  const lowerCaseText = text.toLowerCase();
+  const foundWord = blocklist.find(word => lowerCaseText.includes(word));
+
+  if (foundWord) {
+    return {
+      isAppropriate: false,
+      reason: `Your comment was blocked because it contains prohibited content.`,
+    };
+  }
+
+  return { isAppropriate: true, reason: '' };
+}
+
 
 function getComments(movieId: string): Comment[] {
   if (typeof window === 'undefined') {
@@ -80,13 +99,18 @@ export function useComments(movieId: string) {
   const postComment = useCallback(async (text: string) => {
     if (!text.trim()) return;
     setIsPosting(true);
+
+    // Simulate a brief delay to mimic an API call
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
     try {
-      const moderationResult = await moderateText(text);
+      // Use the simulated local moderation instead of the AI service
+      const moderationResult = simulatedModerateText(text);
 
       if (!moderationResult.isAppropriate) {
         toast({
           title: "Comment Blocked",
-          description: moderationResult.reason || "Your comment was found to be inappropriate.",
+          description: moderationResult.reason,
           variant: 'destructive',
         });
       } else {
@@ -100,8 +124,8 @@ export function useComments(movieId: string) {
     } catch (error) {
       console.error('Error posting comment:', error);
       toast({
-        title: "Moderation Error",
-        description: "Could not post comment. The AI moderation service may be unavailable.",
+        title: "Error",
+        description: "Could not post comment.",
         variant: 'destructive',
       });
     } finally {
