@@ -19,6 +19,7 @@ export function AppFooter() {
           <Logo />
         </div>
         <p className="text-sm">&copy; {year || ''} Roflix. All rights reserved.</p>
+        <p className="text-xs mt-1">Created by idemudia Cristiano</p>
         <p className="text-xs mt-1">Your ultimate destination for movies and shows. Built for fun.</p>
         <div className="mt-4">
           <FeedbackDialog />
